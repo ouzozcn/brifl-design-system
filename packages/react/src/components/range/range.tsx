@@ -1,0 +1,54 @@
+"use client";
+
+import { Slider } from "@base-ui/react/slider";
+import { cn } from "cn";
+import type { ReactElement } from "react";
+
+import type { WithClassName } from "../../lib/types";
+
+export type RangeProps<Value extends number | readonly number[]> = Omit<
+  WithClassName<Slider.Root.Props<Value>>,
+  "children" | "orientation"
+> & {
+  /** Names each handle, for a range with two values. */
+  thumbLabels?: readonly string[];
+};
+
+/** Lets people drag to a value that does not have to be exact. Pass two numbers to choose a start and an end. */
+export function Range<Value extends number | readonly number[]>({
+  thumbLabels,
+  "aria-label": label,
+  className,
+  ...props
+}: RangeProps<Value>): ReactElement {
+  const values = props.value ?? props.defaultValue;
+  const count = Array.isArray(values) ? values.length : 1;
+  return (
+    <Slider.Root
+      data-slot="range"
+      thumbAlignment="edge"
+      aria-label={count > 1 ? label : undefined}
+      {...props}
+      className={cn("group/range w-full", className)}
+    >
+      <Slider.Control className="flex h-8 cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed">
+        <Slider.Track className="h-4 w-full rounded-full bg-muted forced-colors:border">
+          <Slider.Indicator className="rounded-full bg-primary data-disabled:bg-disabled-foreground forced-colors:bg-[Highlight]" />
+          {Array.from({ length: count }, (_, index) => (
+            <Slider.Thumb
+              key={index}
+              index={index}
+              aria-label={thumbLabels?.[index] ?? (count === 1 ? label : undefined)}
+              className={cn(
+                "size-8 rounded-full border border-input bg-background shadow-soft",
+                "transition-colors hover:border-primary data-dragging:border-primary motion-reduce:transition-none",
+                "outline-2 outline-offset-2 outline-transparent has-[:focus-visible]:border-primary has-[:focus-visible]:outline-ring",
+                "data-disabled:border-border",
+              )}
+            />
+          ))}
+        </Slider.Track>
+      </Slider.Control>
+    </Slider.Root>
+  );
+}

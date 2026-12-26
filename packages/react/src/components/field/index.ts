@@ -16,3 +16,4 @@ export {
   Form,
   type FormProps,
 } from "./field";
+export { ChoiceField, type ChoiceFieldProps } from "./choice-field";

@@ -125,6 +125,17 @@
   --color-brifl-secondary-11: #c7ecee;
   --color-brifl-secondary-12: #f6e58d;
 
+  /* A Progress bar whose end is not known. */
+  --animate-brifl-slide: brifl-slide 1.5s ease-in-out infinite;
+  @keyframes brifl-slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+
   --font-brifl: "Readex Pro Variable", "Readex Pro", ui-sans-serif, system-ui, sans-serif;
 
   /*

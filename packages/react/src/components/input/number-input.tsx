@@ -1,0 +1,60 @@
+"use client";
+
+import { NumberField } from "@base-ui/react/number-field";
+import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react";
+import { cn } from "cn";
+import type { ReactElement } from "react";
+
+import { fieldBox } from "../../lib/styles";
+import type { WithClassName } from "../../lib/types";
+
+export interface NumberInputProps extends Omit<WithClassName<NumberField.Root.Props>, "children" | "render"> {
+  placeholder?: string;
+  "aria-label"?: string;
+  /** Names the button that adds one step. */
+  increaseLabel?: string;
+  /** Names the button that takes one step off. */
+  decreaseLabel?: string;
+}
+
+/** A field for a number, with buttons for one step up or down. `format` adds units or a currency. */
+export function NumberInput({
+  placeholder,
+  "aria-label": label,
+  increaseLabel = "Increase",
+  decreaseLabel = "Decrease",
+  className,
+  ...props
+}: NumberInputProps): ReactElement {
+  const step = cn(
+    "group/step flex flex-1 cursor-pointer items-center justify-center text-placeholder select-none hover:bg-accent hover:text-foreground active:bg-accent-active",
+    "data-disabled:cursor-not-allowed data-disabled:bg-transparent data-disabled:text-disabled-foreground",
+  );
+  return (
+    <NumberField.Root data-slot="number-input" {...props} className={cn("w-32.5", className)}>
+      <NumberField.Group
+        className={cn(
+          fieldBox,
+          "group/number flex h-12 overflow-hidden not-data-disabled:hover:border-ring",
+          "outline-1 outline-transparent focus-within:border-ring focus-within:outline-ring",
+          "data-invalid:border-destructive data-invalid:focus-within:outline-destructive",
+          "data-disabled:border-border data-disabled:bg-disabled data-disabled:text-muted-foreground",
+        )}
+      >
+        <NumberField.Input
+          aria-label={label}
+          placeholder={placeholder}
+          className="h-full min-w-0 flex-1 bg-transparent px-[15px] tabular-nums outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
+        />
+        <div className="flex w-9 shrink-0 flex-col divide-y divide-border border-l border-border">
+          <NumberField.Increment aria-label={increaseLabel} className={step}>
+            <CaretUpIcon aria-hidden size={12} weight="bold" />
+          </NumberField.Increment>
+          <NumberField.Decrement aria-label={decreaseLabel} className={step}>
+            <CaretDownIcon aria-hidden size={12} weight="bold" />
+          </NumberField.Decrement>
+        </div>
+      </NumberField.Group>
+    </NumberField.Root>
+  );
+}
