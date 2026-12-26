@@ -2,5 +2,11 @@
   "plugins": ["react", "typescript", "jsx-a11y", "import"],
   "categories": { "correctness": "error", "suspicious": "warn" },
   "rules": { "react/react-in-jsx-scope": "off", "import/no-unassigned-import": "off", "jsx-a11y/prefer-tag-over-role": "off" },
-  "ignorePatterns": ["**/dist/**", "**/storybook-static/**", "packages/icons/src/**"]
+  "overrides": [
+    {
+      "files": ["apps/website/src/examples/**"],
+      "rules": { "jsx-a11y/control-has-associated-label": "off", "jsx-a11y/anchor-has-content": "off" }
+    }
+  ],
+  "ignorePatterns": ["**/dist/**", "**/dist-*/**", "**/storybook-static/**", "packages/icons/src/**"]
 }

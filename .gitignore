@@ -1,5 +1,7 @@
 node_modules
 dist
+dist-server
+dist-preview
 storybook-static
 packages/icons/src
 *.tgz

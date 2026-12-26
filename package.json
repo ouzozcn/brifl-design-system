@@ -6,6 +6,8 @@
   "engines": { "node": ">=22.13" },
   "scripts": {
     "build": "pnpm --filter @brifl/icons build && pnpm --filter @brifl/react build",
+    "website": "pnpm build && pnpm --filter website dev",
+    "build:website": "pnpm build && pnpm --filter website build",
     "storybook": "pnpm build:icons && pnpm --filter @brifl/react storybook",
     "build:icons": "pnpm --filter @brifl/icons build",
     "lint": "oxlint --deny-warnings",

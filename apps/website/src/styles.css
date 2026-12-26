@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "@brifl/react/theme.css";
+@import "@brifl/react/font.css";
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-background font-brifl text-base text-foreground antialiased;
+  }
+
+  .shiki {
+    @apply overflow-x-auto p-4 text-sm leading-relaxed outline-2 -outline-offset-2 outline-transparent focus-visible:outline-ring;
+    background-color: transparent !important;
+  }
+}

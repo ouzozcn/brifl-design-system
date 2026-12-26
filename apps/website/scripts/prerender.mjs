@@ -1,0 +1,22 @@
+// Writes one HTML file per page, so pages show before JavaScript loads and search engines can read them.
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+
+const dist = new URL("../dist/", import.meta.url);
+const server = new URL("../dist-server/", import.meta.url);
+
+const { pages, render } = await import(new URL("entry-server.js", server));
+const template = await readFile(new URL("index.html", dist), "utf8");
+const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+
+for (const { file, path, title, description } of pages) {
+  const html = template
+    .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + escape(description))
+    .replace("<!--app-->", () => render(path));
+  const target = new URL(file, dist);
+  await mkdir(dirname(target.pathname), { recursive: true });
+  await writeFile(target, html);
+}
+await rm(server, { recursive: true });
+console.log(`Wrote ${pages.length} pages`);
