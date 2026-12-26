@@ -11,10 +11,10 @@ export default function IconGrid({ query }: { query: string }) {
   const found = all.filter(([name]) => words.every((word) => name.toLowerCase().includes(word)));
   return (
     <>
-      <p role="status" className="text-sm text-muted-foreground">
+      <p role="status" className="mt-4 mb-4 text-sm text-quiet">
         {copied ? "Import copied" : `${found.length} icons`}
       </p>
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2">
         {found.map(([name, IconComponent]) => {
           const code = `import { ${name} } from "@brifl/icons";`;
           return (
@@ -22,9 +22,9 @@ export default function IconGrid({ query }: { query: string }) {
               <button
                 type="button"
                 onClick={() => copy(code)}
-                className="flex size-full cursor-pointer flex-col items-center gap-3 rounded-md px-2 py-5 text-xs outline-2 outline-transparent hover:bg-accent focus-visible:outline-ring"
+                className="focusable flex size-full cursor-pointer flex-col items-center gap-3 rounded-xl px-2 py-5 text-xs text-quiet transition-colors hover:bg-panel hover:text-ink"
               >
-                <IconComponent size={24} />
+                <IconComponent size={24} className="text-ink" />
                 <span className="[overflow-wrap:anywhere]">
                   {copied === code ? "Copied" : name.replace(/Icon$/, "")}
                 </span>

@@ -2,7 +2,7 @@ import { Field, FieldDescription, FieldError, FieldLabel, Input } from "@brifl/r
 
 export default function FieldStates() {
   return (
-    <div className="flex max-w-102 flex-col gap-6">
+    <div className="flex w-full max-w-102 flex-col gap-6">
       <Field>
         <FieldLabel>Brief name</FieldLabel>
         <Input placeholder="Creative campaign" />

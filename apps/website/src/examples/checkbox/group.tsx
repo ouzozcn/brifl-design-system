@@ -7,7 +7,7 @@ export default function SelectAll() {
   const [selected, setSelected] = useState(["Source files"]);
 
   return (
-    <Field>
+    <Field className="w-fit">
       <CheckboxGroup aria-label="Files" value={selected} onValueChange={setSelected} allValues={files}>
         <FieldItem>
           <FieldLabel>

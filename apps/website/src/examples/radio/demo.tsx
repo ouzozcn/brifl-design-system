@@ -1,8 +1,8 @@
 import { Field, FieldItem, FieldLabel, Radio, RadioGroup } from "@brifl/react";
 
-export default function RadioStates() {
+export default function RadioDemo() {
   return (
-    <Field>
+    <Field className="w-fit">
       <RadioGroup aria-label="Plan" defaultValue="free">
         <FieldItem>
           <FieldLabel>
@@ -12,11 +12,6 @@ export default function RadioStates() {
         <FieldItem>
           <FieldLabel>
             <Radio value="team" /> Team
-          </FieldLabel>
-        </FieldItem>
-        <FieldItem disabled>
-          <FieldLabel>
-            <Radio value="company" /> Company, not available yet
           </FieldLabel>
         </FieldItem>
       </RadioGroup>

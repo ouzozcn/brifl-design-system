@@ -1,23 +1,32 @@
 import { CheckIcon, CopyIcon } from "@brifl/icons";
-import { IconButton } from "@brifl/react";
+import type { ReactNode } from "react";
 
 import { useCopy } from "../lib/copy";
+import type { Code } from "../lib/examples";
+import { SiteIconButton } from "./icon-button";
 
-export function CodeBlock({ source, html }: { source: string; html: string }) {
+export function CopyButton({ text, className }: { text: string; className?: string }) {
   const [copied, copy] = useCopy();
   return (
-    <div className="relative">
-      {/* The HTML comes from Shiki at build time, from files in this repository. */}
-      <div dangerouslySetInnerHTML={{ __html: html }} />
-      <IconButton
-        size="sm"
-        variant="secondary"
-        aria-label={copied ? "Copied" : "Copy code"}
-        onClick={() => copy(source)}
-        className="absolute top-2 right-2 bg-background hover:bg-muted"
-      >
-        {copied ? <CheckIcon /> : <CopyIcon />}
-      </IconButton>
-    </div>
+    <SiteIconButton aria-label={copied ? "Copied" : "Copy code"} onClick={() => copy(text)} className={className}>
+      {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+    </SiteIconButton>
+  );
+}
+
+/** Code from this repository, highlighted by Shiki at build time. */
+export function HighlightedCode({ html }: { html: string }) {
+  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+export function CodeBlock({ source, html, title }: Code & { title: ReactNode }) {
+  return (
+    <figure className="overflow-hidden rounded-xl border border-line bg-panel">
+      <figcaption className="flex h-10 items-center justify-between border-b border-line pr-0.5 pl-4 font-mono text-xs text-quiet">
+        {title}
+        <CopyButton text={source} />
+      </figcaption>
+      <HighlightedCode html={html} />
+    </figure>
   );
 }

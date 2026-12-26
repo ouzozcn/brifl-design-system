@@ -3,7 +3,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@brifl/react";
 
 export default function InputsWithIcon() {
   return (
-    <div className="flex max-w-125 flex-col gap-6">
+    <div className="flex w-full max-w-125 flex-col gap-6">
       <InputGroup>
         <InputGroupAddon>
           <SearchIcon />

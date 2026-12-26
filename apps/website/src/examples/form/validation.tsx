@@ -5,7 +5,7 @@ export default function InviteForm() {
   const [invited, setInvited] = useState("");
 
   return (
-    <Form className="max-w-102" onFormSubmit={(values) => setInvited(String(values.email))}>
+    <Form className="w-full max-w-102" onFormSubmit={(values) => setInvited(String(values.email))}>
       <Field name="name">
         <FieldLabel>Name</FieldLabel>
         <Input required />

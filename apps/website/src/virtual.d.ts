@@ -4,13 +4,14 @@ declare module "*?example-code" {
 }
 
 declare module "virtual:component-props" {
-  interface ComponentProp {
+  export interface ComponentProp {
     name: string;
-    type?: string;
+    type: string;
     required: boolean;
-    defaultValue?: unknown;
+    /** Only plain values, such as `"md"` or `false`. */
+    defaultValue?: string;
     description: string;
   }
-  const props: Record<string, ComponentProp[]>;
-  export default props;
+  const docs: Record<string, { description: string; props: ComponentProp[] }>;
+  export default docs;
 }

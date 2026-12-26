@@ -1,13 +1,17 @@
 import { TooltipProvider } from "@brifl/react";
 import { Route, Routes } from "react-router";
 
+import { DocsLayout } from "./layout/docs-layout";
 import { Layout } from "./layout/layout";
 import { components } from "./lib/pages";
 import { ColorPage } from "./pages/color";
 import { ComponentPage } from "./pages/component";
+import { GalleryPage } from "./pages/gallery";
+import { HomePage } from "./pages/home";
 import { IconsPage } from "./pages/icons";
+import { InstallationPage } from "./pages/installation";
 import { NotFoundPage } from "./pages/not-found";
-import { OverviewPage } from "./pages/overview";
+import { ThemingPage } from "./pages/theming";
 import { TypographyPage } from "./pages/typography";
 
 export function App() {
@@ -15,13 +19,18 @@ export function App() {
     <TooltipProvider>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<OverviewPage />} />
-          <Route path="color" element={<ColorPage />} />
-          <Route path="typography" element={<TypographyPage />} />
-          <Route path="icons" element={<IconsPage />} />
-          {components.map((page) => (
-            <Route key={page.slug} path={page.slug} element={<ComponentPage key={page.slug} page={page} />} />
-          ))}
+          <Route index element={<HomePage />} />
+          <Route element={<DocsLayout />}>
+            <Route path="installation" element={<InstallationPage />} />
+            <Route path="theming" element={<ThemingPage />} />
+            <Route path="color" element={<ColorPage />} />
+            <Route path="typography" element={<TypographyPage />} />
+            <Route path="icons" element={<IconsPage />} />
+            <Route path="components" element={<GalleryPage />} />
+            {components.map((page) => (
+              <Route key={page.slug} path={page.slug} element={<ComponentPage key={page.slug} page={page} />} />
+            ))}
+          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
