@@ -9,6 +9,20 @@ import { Children, type ComponentProps, type ReactElement } from "react";
 export type AvatarSize = "sm" | "md" | "lg";
 export type AvatarStatus = "online" | "notification";
 
+export type AvatarColor =
+  | "teal"
+  | "indigo"
+  | "peach"
+  | "lime"
+  | "rose"
+  | "aqua"
+  | "navy"
+  | "violet"
+  | "coral"
+  | "amber"
+  | "ice"
+  | "lemon";
+
 // The secondary palette from Figma, each with the text color that stays readable on it.
 const colors = {
   teal: "bg-brifl-secondary-1 text-foreground",
@@ -23,9 +37,7 @@ const colors = {
   amber: "bg-brifl-secondary-10 text-foreground",
   ice: "bg-brifl-secondary-11 text-foreground",
   lemon: "bg-brifl-secondary-12 text-foreground",
-};
-
-export type AvatarColor = keyof typeof colors;
+} satisfies Record<AvatarColor, string>;
 
 const colorNames = Object.keys(colors) as AvatarColor[];
 

@@ -1,0 +1,3 @@
+@import "tailwindcss";
+@import "@brifl/react/theme.css";
+@import "@brifl/react/font.css"; /* Readex Pro, optional */
