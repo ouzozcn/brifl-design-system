@@ -1,0 +1,18 @@
+export {
+  Modal,
+  ModalBody,
+  ModalClose,
+  type ModalCloseProps,
+  ModalContent,
+  type ModalContentProps,
+  ModalDescription,
+  type ModalDescriptionProps,
+  ModalFooter,
+  ModalHeader,
+  type ModalHeaderProps,
+  type ModalProps,
+  ModalTitle,
+  type ModalTitleProps,
+  ModalTrigger,
+  type ModalTriggerProps,
+} from "./modal";

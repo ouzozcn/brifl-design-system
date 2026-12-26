@@ -36,6 +36,16 @@ export const Secondary: Story = { args: { variant: "secondary", children: "Share
 
 export const Text: Story = { args: { variant: "text", children: "Comment" } };
 
+/** For confirming a risky step. Warning is in Figma's Modal page, destructive is new in code. */
+export const Risky: Story = {
+  render: () => (
+    <div className="flex gap-6">
+      <Button variant="warning">Proceed</Button>
+      <Button variant="destructive">Delete</Button>
+    </div>
+  ),
+};
+
 export const Small: Story = { args: { size: "sm" } };
 
 export const WithIcons: Story = {
@@ -154,7 +164,7 @@ export const FigmaSizes: Story = {
   ),
   play: async ({ canvas }) => {
     await document.fonts.ready;
-    const figma: Record<ButtonVariant, number[][]> = {
+    const figma: Record<Exclude<ButtonVariant, "warning" | "destructive">, number[][]> = {
       primary: [[150, 45], [182, 45], [110, 36], [134, 36]],
       secondary: [[164, 45], [196, 45], [122, 36], [146, 36]],
       text: [[128, 45], [160, 45], [93, 36], [117, 36]],

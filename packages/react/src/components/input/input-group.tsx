@@ -5,6 +5,7 @@ import type { ComponentProps, MouseEvent, ReactElement } from "react";
 
 import { fieldBox } from "../../lib/styles";
 import { Button, type ButtonProps, IconButton, type IconButtonProps } from "../button";
+import { SelectTrigger, type SelectTriggerProps } from "../select";
 import { Input, type InputProps } from "./input";
 
 export type InputGroupProps = ComponentProps<"div">;
@@ -94,5 +95,21 @@ export type InputGroupIconButtonProps = Omit<IconButtonProps, "variant" | "size"
 export function InputGroupIconButton({ className, ...props }: InputGroupIconButtonProps): ReactElement {
   return (
     <IconButton type="button" {...props} variant="text" className={cn(groupButton, "w-12", className)} />
+  );
+}
+
+export type InputGroupSelectTriggerProps = Omit<SelectTriggerProps, "variant">;
+
+/** The trigger of a Select that fills one end of the group, for example to choose `.com` or `.net`. */
+export function InputGroupSelectTrigger({ className, ...props }: InputGroupSelectTriggerProps): ReactElement {
+  return (
+    <SelectTrigger
+      {...props}
+      className={cn(
+        "h-full w-auto shrink-0 gap-1 rounded-none border-0 border-border bg-muted first:border-r not-first:border-l",
+        "data-popup-open:border-border data-popup-open:bg-muted focus-visible:border-border focus-visible:outline-2 focus-visible:-outline-offset-2",
+        className,
+      )}
+    />
   );
 }

@@ -8,7 +8,7 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { focusRing } from "../../lib/styles";
 import { SpinnerGraphic } from "../spinner/spinner-graphic";
 
-export type ButtonVariant = "primary" | "secondary" | "text";
+export type ButtonVariant = "primary" | "secondary" | "text" | "warning" | "destructive";
 export type ButtonSize = "md" | "sm";
 
 const buttonVariants = cva(
@@ -39,6 +39,16 @@ const buttonVariants = cva(
           "text-secondary-foreground",
           "not-data-disabled:hover:bg-accent not-data-disabled:active:bg-accent-active",
         ],
+        warning: [
+          "bg-warning text-foreground",
+          "not-data-disabled:hover:brightness-95 not-data-disabled:active:border-warning-strong",
+          "data-disabled:bg-disabled",
+        ],
+        destructive: [
+          "bg-destructive-strong text-primary-foreground",
+          "not-data-disabled:hover:brightness-90 not-data-disabled:active:border-destructive",
+          "data-disabled:bg-disabled",
+        ],
       },
       // Figma draws borders inside the button, so the padding is one pixel short of 16 and 8.
       size: {
@@ -55,7 +65,10 @@ const buttonVariants = cva(
 );
 
 interface SharedProps extends Omit<ComponentProps<"button">, "children" | "className"> {
-  /** `primary` for the main action, `secondary` for others, `text` for the quietest. */
+  /**
+   * `primary` for the main action, `secondary` for others, `text` for the quietest.
+   * `warning` and `destructive` confirm a risky step, usually in a Modal.
+   */
   variant?: ButtonVariant;
   /** `md` is 45 px high, `sm` is 36 px. */
   size?: ButtonSize;

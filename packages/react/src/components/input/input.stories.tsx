@@ -1,7 +1,7 @@
 import { CopyIcon, GithubOneIcon, SearchIcon, UserIcon } from "@brifl/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, fn, userEvent } from "storybook/test";
+import { expect, fn, screen, userEvent } from "storybook/test";
 
 import {
   CharacterCount,
@@ -11,9 +11,11 @@ import {
   InputGroupButton,
   InputGroupIconButton,
   InputGroupInput,
+  InputGroupSelectTrigger,
   PasswordInput,
   Textarea,
 } from ".";
+import { Select, SelectContent, SelectItem } from "../select";
 
 const meta = {
   title: "Components/Input",
@@ -24,6 +26,7 @@ const meta = {
     InputGroupInput,
     InputGroupButton,
     InputGroupIconButton,
+    InputGroupSelectTrigger,
     PasswordInput,
     Textarea,
     CharacterCount,
@@ -100,7 +103,6 @@ export const Password: Story = {
   },
 };
 
-/** The dropdown tabs from Figma arrive together with Select. */
 export const WithTabs: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
@@ -117,6 +119,36 @@ export const WithTabs: Story = {
       </InputGroup>
     </div>
   ),
+};
+
+export const WithDropdownTabs: Story = {
+  render: () => (
+    <InputGroup>
+      <Select defaultValue="https://">
+        <InputGroupSelectTrigger aria-label="Protocol" />
+        <SelectContent>
+          <SelectItem value="https://">https://</SelectItem>
+          <SelectItem value="http://">http://</SelectItem>
+        </SelectContent>
+      </Select>
+      <InputGroupInput aria-label="Portfolio site" placeholder="Your portfolio site" />
+      <Select defaultValue=".com">
+        <InputGroupSelectTrigger aria-label="Domain ending" />
+        <SelectContent align="end">
+          <SelectItem value=".com">.com</SelectItem>
+          <SelectItem value=".net">.net</SelectItem>
+          <SelectItem value=".org">.org</SelectItem>
+        </SelectContent>
+      </Select>
+    </InputGroup>
+  ),
+  play: async ({ canvas }) => {
+    const ending = canvas.getByRole("combobox", { name: "Domain ending" });
+    await userEvent.click(ending);
+    await userEvent.click(await screen.findByRole("option", { name: ".org" }));
+    await expect(ending).toHaveTextContent(".org");
+    await expect(canvas.getByRole("group").getBoundingClientRect().height).toBe(48);
+  },
 };
 
 const onCopy = fn();

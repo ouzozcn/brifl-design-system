@@ -34,6 +34,7 @@ describe("theme contrast", () => {
     ["primary-foreground", "primary-hover"],
     ["secondary-foreground", "background"],
     ["accent-foreground", "accent-active"],
+    ["accent-foreground", "accent-strong"],
     ...["success", "destructive", "warning", "info"].flatMap((status) => [
       [`${status}-strong`, "background"],
       [`${status}-strong`, `${status}-subtle`],

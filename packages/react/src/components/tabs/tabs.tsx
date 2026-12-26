@@ -1,0 +1,73 @@
+"use client";
+
+import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { cn } from "cn";
+import type { ReactElement } from "react";
+
+import { focusRing } from "../../lib/styles";
+import type { WithClassName } from "../../lib/types";
+
+export type TabsProps = WithClassName<BaseTabs.Root.Props>;
+
+/** Organizes content within one page. To move between pages, use links. */
+export function Tabs({ className, ...props }: TabsProps): ReactElement {
+  return (
+    <BaseTabs.Root
+      data-slot="tabs"
+      {...props}
+      className={cn("flex min-w-0 flex-col gap-4 font-brifl data-[orientation=vertical]:flex-row", className)}
+    />
+  );
+}
+
+export type TabsListProps = WithClassName<BaseTabs.List.Props>;
+
+/** Holds the tabs. It scrolls sideways when they do not fit. Name it with `aria-label`. */
+export function TabsList({ className, ...props }: TabsListProps): ReactElement {
+  return (
+    <BaseTabs.List
+      data-slot="tabs-list"
+      {...props}
+      className={cn(
+        "flex shrink-0 overflow-x-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:overflow-visible",
+        className,
+      )}
+    />
+  );
+}
+
+export type TabProps = WithClassName<BaseTabs.Tab.Props>;
+
+export function Tab({ className, ...props }: TabProps): ReactElement {
+  return (
+    <BaseTabs.Tab
+      data-slot="tab"
+      {...props}
+      className={cn(
+        "flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md px-4 text-base leading-tight whitespace-nowrap text-muted-foreground select-none",
+        "transition-colors motion-reduce:transition-none",
+        "not-data-disabled:not-data-active:hover:bg-accent",
+        "data-active:bg-accent-strong data-active:text-accent-foreground",
+        "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
+        "[&_svg]:size-4 [&_svg]:shrink-0",
+        focusRing,
+        // The list scrolls, so a ring outside the tab would be cut off.
+        "-outline-offset-2",
+        "forced-colors:data-active:border",
+        className,
+      )}
+    />
+  );
+}
+
+export type TabPanelProps = WithClassName<BaseTabs.Panel.Props>;
+
+export function TabPanel({ className, ...props }: TabPanelProps): ReactElement {
+  return (
+    <BaseTabs.Panel
+      data-slot="tab-panel"
+      {...props}
+      className={cn("min-w-0 flex-1 rounded-sm text-base leading-normal text-foreground", focusRing, className)}
+    />
+  );
+}
