@@ -32,6 +32,7 @@ const groups: { title: string; tokens: [name: string, use: string][] }[] = [
       ["secondary-foreground", "Labels of secondary and text buttons"],
       ["accent", "Quiet buttons and fields on hover"],
       ["accent-active", "Quiet buttons while pressed"],
+      ["accent-strong", "The open tab, and list rows reached with the keyboard"],
       ["disabled", "Disabled controls"],
       ["disabled-foreground", "Text on disabled controls"],
     ],

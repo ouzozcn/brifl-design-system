@@ -265,7 +265,7 @@ export interface SelectContentProps extends WithClassName<BaseSelect.Popup.Props
   indicator?: ItemIndicatorShape;
   /** Takes chosen options out of the list, with `multiple`. They are removed through their tags. */
   hideChosen?: boolean;
-  /** Placeholder and name of the search field, with `searchable`. */
+  /** With `searchable`: the placeholder of the search field, and the name of the field and its list. */
   searchPlaceholder?: string;
   /** Shown when the search finds nothing. */
   emptyMessage?: ReactNode;
@@ -326,6 +326,8 @@ export function SelectContent({
           )}
           <BaseSelect.List
             data-slot="select-list"
+            // Base UI names the popup after the trigger, but not the list inside it.
+            aria-label={searchable ? searchPlaceholder : undefined}
             className={cn(
               "flex flex-col outline-none",
               searchable &&
