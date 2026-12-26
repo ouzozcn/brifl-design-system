@@ -11,6 +11,8 @@ export {
   InputGroupInput,
   type InputGroupInputProps,
   type InputGroupProps,
+  InputGroupSelectTrigger,
+  type InputGroupSelectTriggerProps,
 } from "./input-group";
 export { PasswordInput, type PasswordInputProps } from "./password-input";
 export { Textarea, type TextareaProps } from "./textarea";

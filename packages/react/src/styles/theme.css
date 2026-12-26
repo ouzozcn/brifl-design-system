@@ -31,6 +31,7 @@
   --secondary-foreground: #1f4fde;
   --accent: rgb(233 237 252 / 50%);
   --accent-active: #d2dcf8;
+  --accent-strong: #e9edfc;
   --accent-foreground: #1f4fde;
   --disabled: #f3f3f3;
   --disabled-foreground: #aaaaaa;
@@ -76,6 +77,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-active: var(--accent-active);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-foreground: var(--accent-foreground);
   --color-disabled: var(--disabled);
   --color-disabled-foreground: var(--disabled-foreground);

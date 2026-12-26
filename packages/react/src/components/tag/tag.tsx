@@ -10,7 +10,7 @@ import {
 } from "@brifl/icons";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type { ComponentProps, MouseEvent, ReactElement, ReactNode } from "react";
 
 import { focusRing } from "../../lib/styles";
 
@@ -50,7 +50,7 @@ export interface TagProps extends Omit<ComponentProps<"span">, "color"> {
   /** Makes the label a link. */
   href?: string;
   /** Adds a remove button. */
-  onRemove?: () => void;
+  onRemove?: (event: MouseEvent<HTMLButtonElement>) => void;
   /** Names the remove button. Defaults to "Remove", followed by the label when it is plain text. */
   removeLabel?: string;
 }

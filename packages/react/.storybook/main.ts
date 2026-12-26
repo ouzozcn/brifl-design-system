@@ -8,6 +8,16 @@ const config: StorybookConfig = {
   core: { disableTelemetry: true },
   viteFinal: (viteConfig) => {
     viteConfig.plugins = [...(viteConfig.plugins ?? []), tailwindcss()];
+    // Found up front, so that the first test run does not reload halfway to add them.
+    viteConfig.optimizeDeps = {
+      ...viteConfig.optimizeDeps,
+      include: [
+        ...(viteConfig.optimizeDeps?.include ?? []),
+        "@base-ui/react/*",
+        "class-variance-authority",
+        "cn",
+      ],
+    };
     return viteConfig;
   },
 };
