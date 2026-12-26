@@ -1,0 +1,34 @@
+/* Source of styles.css, the ready-made stylesheet for apps that do not use Tailwind. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./theme.css";
+
+/* Tailwind's page-wide reset would change the host app, so only brifl elements are reset. */
+@layer base {
+  :where([data-slot]),
+  :where([data-slot]) :where(*),
+  :where([data-slot])::before,
+  :where([data-slot])::after {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(button[data-slot]) {
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(a[data-slot]) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where([data-slot]) :where(svg) {
+    display: block;
+  }
+}

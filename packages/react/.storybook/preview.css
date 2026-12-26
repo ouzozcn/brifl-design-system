@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "../src/styles/theme.css";
+@import "../src/styles/font.css";
+
+/* theme.css looks for built .js files. Storybook runs from source. */
+@source "../src";

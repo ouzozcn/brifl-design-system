@@ -1,0 +1,43 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# brifl design system
+
+React components for the brifl design system, designed by Oğuzhan Özcan. Built with Tailwind CSS on
+[Base UI](https://base-ui.com), starting from [shadcn/ui](https://ui.shadcn.com).
+
+## With Tailwind CSS 4
+
+```css
+@import "tailwindcss";
+@import "@brifl/react/theme.css";
+@import "@brifl/react/font.css"; /* Readex Pro, optional */
+```
+
+## Without Tailwind
+
+```css
+@import "@brifl/react/styles.css";
+@import "@brifl/react/font.css"; /* Readex Pro, optional */
+```
+
+## Use a component
+
+```tsx
+import { Button } from "@brifl/react";
+import { PlusIcon } from "@brifl/icons";
+
+<Button startIcon={<PlusIcon />}>Create Brief</Button>;
+```
+
+## Change the theme
+
+Every color is a CSS variable. Override it after the import:
+
+```css
+:root {
+  --primary: #5f27cd;
+  --primary-hover: #4a1fa0;
+}
+```

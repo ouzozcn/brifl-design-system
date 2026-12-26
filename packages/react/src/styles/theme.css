@@ -1,0 +1,142 @@
+/*
+ * brifl theme for Tailwind CSS 4.
+ *
+ *   @import "tailwindcss";
+ *   @import "@brifl/react/theme.css";
+ *
+ * Semantic variables use the shadcn/ui names, so blocks made for shadcn/ui pick up the brifl look.
+ * Override any of them after this import to change the theme.
+ */
+
+/* Lets Tailwind find the class names used inside this package. */
+@source "./**/*.js";
+
+:root {
+  /* Surfaces and text */
+  --background: #ffffff;
+  --foreground: #313131;
+  --card: #ffffff;
+  --card-foreground: #313131;
+  --popover: #ffffff;
+  --popover-foreground: #313131;
+  --muted: #f3f3f3;
+  --muted-foreground: #5a5a5a;
+
+  /* Actions */
+  --primary: #1f4fde;
+  --primary-hover: #193fb2;
+  --primary-active-border: #0984e3;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #1f4fde;
+  --accent: rgb(233 237 252 / 50%);
+  --accent-active: #d2dcf8;
+  --accent-foreground: #1f4fde;
+  --disabled: #f3f3f3;
+  --disabled-foreground: #aaaaaa;
+
+  /* Lines. `border` is decorative; `input` outlines controls and needs 3:1 contrast. */
+  --border: #e4e4e4;
+  --input: #8b8b8b;
+  --ring: #1f4fde;
+  --placeholder: #6d6d6d;
+
+  /*
+   * Status. The base color is the 2019 original, for fills and icons.
+   * `-strong` is an added darker shade that is readable as text, or behind white text.
+   */
+  --success: #2ed573;
+  --success-subtle: #eafbf1;
+  --success-strong: #058140;
+  --destructive: #ff4757;
+  --destructive-subtle: #ffedee;
+  --destructive-strong: #d71237;
+  --warning: #ffa502;
+  --warning-subtle: #fff6e6;
+  --warning-strong: #9d6300;
+  --info: #0984e3;
+  --info-subtle: #e6f3fc;
+  --info-strong: #046ebf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active-border: var(--primary-active-border);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-active: var(--accent-active);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-placeholder: var(--placeholder);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-strong: var(--success-strong);
+  --color-destructive: var(--destructive);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-strong: var(--warning-strong);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-strong: var(--info-strong);
+}
+
+@theme static {
+  /* The full palette from the Figma Color page. */
+  --color-brifl-blue: #1f4fde;
+  --color-brifl-sky: #0984e3;
+  --color-brifl-green: #2ed573;
+  --color-brifl-red: #ff4757;
+  --color-brifl-orange: #ffa502;
+  --color-brifl-purple: #5f27cd;
+  --color-brifl-pink: #f368e0;
+  --color-brifl-yellow: #fed330;
+  --color-brifl-secondary-1: #60a3bc;
+  --color-brifl-secondary-2: #4a69bd;
+  --color-brifl-secondary-3: #f8c291;
+  --color-brifl-secondary-4: #b8e994;
+  --color-brifl-secondary-5: #f8a5c2;
+  --color-brifl-secondary-6: #63cdda;
+  --color-brifl-secondary-7: #303952;
+  --color-brifl-secondary-8: #786fa6;
+  --color-brifl-secondary-9: #ef5777;
+  --color-brifl-secondary-10: #ffc048;
+  --color-brifl-secondary-11: #c7ecee;
+  --color-brifl-secondary-12: #f6e58d;
+
+  --font-brifl: "Readex Pro Variable", "Readex Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * Headings, with the line heights from the Figma Typography page.
+   * Smaller text uses Tailwind's own sizes, which match Figma: text-xl 20, text-base 16,
+   * text-sm 14, text-xs 12. So do its corners: rounded-sm 4, rounded-md 6, rounded-xl 12.
+   */
+  --text-heading-1: 3rem;
+  --text-heading-1--line-height: 3.5rem;
+  --text-heading-1--font-weight: 600;
+  --text-heading-2: 2.5rem;
+  --text-heading-2--line-height: 3rem;
+  --text-heading-2--font-weight: 500;
+  --text-heading-3: 2rem;
+  --text-heading-3--line-height: 2.5rem;
+  --text-heading-3--font-weight: 500;
+  --text-heading-4: 1.5rem;
+  --text-heading-4--line-height: 2rem;
+  --text-heading-4--font-weight: 500;
+}
