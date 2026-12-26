@@ -1,3 +1,4 @@
+import { SendIcon } from "@brifl/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
 
@@ -9,10 +10,13 @@ import {
   ModalDescription,
   ModalFooter,
   ModalHeader,
+  ModalMedia,
   ModalTitle,
   ModalTrigger,
 } from ".";
 import { Button } from "../button";
+import { Field, FieldLabel, Form } from "../field";
+import { Input } from "../input";
 
 const meta = {
   title: "Components/Modal",
@@ -21,6 +25,7 @@ const meta = {
     ModalTrigger,
     ModalContent,
     ModalHeader,
+    ModalMedia,
     ModalTitle,
     ModalBody,
     ModalDescription,
@@ -114,6 +119,106 @@ export const Warning: Story = {
     const modal = await screen.findByRole("alertdialog", { name: "Close this brief?" });
     await waitFor(() => expect(modal).toBeVisible());
   },
+};
+
+/** The Delete button is a darker red than in Figma, so that its label is readable. */
+export const Danger: Story = {
+  render: () => (
+    <Modal defaultOpen>
+      <ModalContent role="alertdialog">
+        <ModalHeader status="danger">
+          <ModalTitle>Delete this brief?</ModalTitle>
+        </ModalHeader>
+        <ModalBody>
+          <ModalDescription>The brief and its answers are removed for everyone.</ModalDescription>
+        </ModalBody>
+        <ModalFooter>
+          <ModalClose
+            render={
+              <Button variant="text" className="text-muted-foreground">
+                Cancel
+              </Button>
+            }
+          />
+          <ModalClose render={<Button variant="destructive">Delete</Button>} />
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  ),
+};
+
+const onCreate = fn();
+
+/** Wrap the body and footer in one form, so that Enter in a field submits it. */
+export const WithForm: Story = {
+  render: () => (
+    <Modal defaultOpen>
+      <ModalContent>
+        <ModalHeader>
+          <ModalTitle>Create a brief</ModalTitle>
+        </ModalHeader>
+        <Form className="min-h-0 gap-0" onFormSubmit={(values) => onCreate(values)}>
+          <ModalBody>
+            <Field name="name">
+              <FieldLabel>Name</FieldLabel>
+              <Input required placeholder="Your brief name" />
+            </Field>
+          </ModalBody>
+          <ModalFooter>
+            <ModalClose
+              render={
+                <Button variant="text" className="text-muted-foreground">
+                  Cancel
+                </Button>
+              }
+            />
+            <Button type="submit">Create</Button>
+          </ModalFooter>
+        </Form>
+      </ModalContent>
+    </Modal>
+  ),
+  play: async () => {
+    onCreate.mockClear();
+    await userEvent.type(await screen.findByRole("textbox", { name: "Name" }), "Spring campaign{Enter}");
+    await expect(onCreate).toHaveBeenCalledExactlyOnceWith({ name: "Spring campaign" });
+  },
+};
+
+/** The Custom Modal from Figma. The rocket there is a picture, so an icon stands in for it. */
+export const WithMedia: Story = {
+  render: () => (
+    <Modal defaultOpen>
+      <ModalContent>
+        <ModalMedia className="bg-info">
+          <div className="flex h-40 items-center justify-center text-white">
+            <SendIcon size={72} />
+          </div>
+          <svg viewBox="0 0 800 60" className="block text-popover" fill="currentColor" aria-hidden>
+            <path d="M0 0C130 80 280 50 440 32S690 72 800 34V60H0Z" />
+          </svg>
+        </ModalMedia>
+        <ModalBody className="px-11">
+          <ModalTitle className="text-center">New features for briflers</ModalTitle>
+          <ModalDescription>Briefs are quicker to write and easier to share.</ModalDescription>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>Start from a template.</li>
+            <li>Invite people by e-mail.</li>
+          </ul>
+        </ModalBody>
+        <ModalFooter className="justify-center">
+          <ModalClose
+            render={
+              <Button variant="text" className="text-muted-foreground">
+                Skip
+              </Button>
+            }
+          />
+          <ModalClose render={<Button>Take tour</Button>} />
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  ),
 };
 
 /** The title and buttons stay in place while the text scrolls. */

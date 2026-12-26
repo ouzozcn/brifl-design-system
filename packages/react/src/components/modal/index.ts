@@ -9,6 +9,7 @@ export {
   type ModalDescriptionProps,
   ModalFooter,
   ModalHeader,
+  ModalMedia,
   type ModalHeaderProps,
   type ModalProps,
   ModalTitle,

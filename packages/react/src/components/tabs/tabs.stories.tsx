@@ -1,4 +1,4 @@
-import { AppStoreIcon, CommentIcon, UserIcon } from "@brifl/icons";
+import { BugIcon, CommentIcon, UserIcon } from "@brifl/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
@@ -49,7 +49,7 @@ export const WithIcons: Story = {
     <Tabs defaultValue="brief">
       <TabsList aria-label="Campaign">
         <Tab value="brief">
-          <AppStoreIcon />
+          <BugIcon />
           Brief
         </Tab>
         <Tab value="answers">

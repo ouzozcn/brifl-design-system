@@ -53,7 +53,7 @@ export function ModalContent({ className, ...props }: ModalContentProps): ReactE
           data-slot="modal-content"
           {...props}
           className={cn(
-            "flex max-h-full w-full max-w-205 flex-col overflow-hidden rounded-md bg-popover font-brifl text-base leading-tight text-popover-foreground shadow-soft outline-none forced-colors:border",
+            "flex max-h-full w-full max-w-200 flex-col overflow-hidden rounded-md bg-popover font-brifl text-base leading-tight text-popover-foreground shadow-soft outline-none forced-colors:border",
             "transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
             className,
           )}
@@ -64,8 +64,8 @@ export function ModalContent({ className, ...props }: ModalContentProps): ReactE
 }
 
 export interface ModalHeaderProps extends ComponentProps<"div"> {
-  /** Shows the orange warning icon before the title. */
-  status?: "warning";
+  /** Shows an orange or red icon before the title. */
+  status?: "warning" | "danger";
 }
 
 export function ModalHeader({ status, children, className, ...props }: ModalHeaderProps): ReactElement {
@@ -73,9 +73,13 @@ export function ModalHeader({ status, children, className, ...props }: ModalHead
     <div
       data-slot="modal-header"
       {...props}
-      className={cn("flex shrink-0 items-center gap-2 border-b border-border p-4", className)}
+      className={cn("flex shrink-0 items-center gap-2 border-b border-border px-4 py-[15px]", className)}
     >
-      {status === "warning" && <AttentionIcon className="size-6 shrink-0 text-warning" />}
+      {status && (
+        <AttentionIcon
+          className={cn("size-6 shrink-0", status === "warning" ? "text-warning" : "text-destructive")}
+        />
+      )}
       {children}
     </div>
   );
@@ -90,6 +94,17 @@ export function ModalTitle({ className, ...props }: ModalTitleProps): ReactEleme
       data-slot="modal-title"
       {...props}
       className={cn("text-heading-4", className)}
+    />
+  );
+}
+
+/** A picture or colored area at the top, instead of a ModalHeader. Put the ModalTitle in the ModalBody. */
+export function ModalMedia({ className, ...props }: ComponentProps<"div">): ReactElement {
+  return (
+    <div
+      data-slot="modal-media"
+      {...props}
+      className={cn("shrink-0 overflow-hidden [&>img]:w-full [&>svg]:w-full", className)}
     />
   );
 }
@@ -117,7 +132,7 @@ export function ModalFooter({ className, ...props }: ComponentProps<"div">): Rea
     <div
       data-slot="modal-footer"
       {...props}
-      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-4 p-4", className)}
+      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-4 px-4 pt-2.5 pb-4", className)}
     />
   );
 }

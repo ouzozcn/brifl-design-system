@@ -101,7 +101,10 @@ export const Opened: Story = {
     const popup = option.closest<HTMLElement>("[data-slot=select-content]")!;
     const value = trigger.querySelector("[data-slot=select-value]")!;
     const text = option.querySelector("[data-slot=select-item-text]")!;
+    const items = screen.getAllByRole("option");
     await waitFor(async () => {
+      await expect(popup.offsetHeight).toBe(252);
+      await expect(items[1]!.getBoundingClientRect().top - items[0]!.getBoundingClientRect().top).toBeCloseTo(40);
       const box = trigger.getBoundingClientRect();
       const list = popup.getBoundingClientRect();
       await expect(Math.abs(list.top - box.bottom - 8)).toBeLessThanOrEqual(1);
@@ -147,21 +150,61 @@ export const Disabled: Story = {
   },
 };
 
-/** With `multiple` the list stays open after each choice. */
+/** Each choice becomes a tag and leaves the list. */
 export const Multiple: Story = {
   render: () => (
-    <Select items={fields} multiple defaultValue={["ux"]}>
-      <SelectTrigger aria-label="Fields of design" placeholder="Select options" />
-      <SelectContent>{options}</SelectContent>
+    <Select items={fields} multiple defaultValue={["product"]}>
+      <SelectTrigger aria-label="Fields of design" placeholder="Select multiple options" />
+      <SelectContent hideChosen>{options}</SelectContent>
     </Select>
   ),
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("combobox");
+    await expect(trigger.offsetHeight).toBe(48);
     await userEvent.click(trigger);
     await userEvent.click(await screen.findByRole("option", { name: "Graphic Design" }));
-    await expect(trigger).toHaveTextContent("User Experience Design, Graphic Design");
+    await expect(trigger).toHaveTextContent("Product Design, Graphic Design");
     await waitFor(() => expect(screen.getByRole("listbox")).toBeVisible());
+    await expect(screen.queryByRole("option", { name: "Graphic Design" })).not.toBeInTheDocument();
+
+    // The keyboard still works after the chosen option has left the list.
+    await userEvent.keyboard("{Home}{Enter}");
+    await expect(trigger).toHaveTextContent("Product Design, Graphic Design, User Experience Design");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
+
+    await userEvent.click(canvas.getByRole("button", { name: "Remove Product Design" }));
+    await expect(trigger).toHaveTextContent("Graphic Design, User Experience Design");
+    await expect(trigger).toHaveFocus();
+    await userEvent.click(canvas.getByRole("button", { name: "Remove all" }));
+    await expect(trigger).toHaveTextContent("Select multiple options");
   },
+};
+
+export const MultipleWithCheckboxes: Story = {
+  render: () => (
+    <Select items={fields} multiple defaultOpen defaultValue={["product", "graphic"]}>
+      <SelectTrigger aria-label="Fields of design" placeholder="Select multiple options" />
+      <SelectContent indicator="checkbox">{options}</SelectContent>
+    </Select>
+  ),
+  play: async () => {
+    const option = await screen.findByRole("option", { name: "Industrial Design" });
+    await expect(option.offsetHeight).toBe(40);
+    await userEvent.click(option);
+    await expect(option).toHaveAttribute("aria-selected", "true");
+    await userEvent.click(option);
+    await expect(option).toHaveAttribute("aria-selected", "false");
+  },
+};
+
+export const WithRadioButtons: Story = {
+  render: () => (
+    <Select items={fields} defaultOpen defaultValue="ui">
+      <SelectTrigger aria-label="Field of design" placeholder="Select an option" />
+      <SelectContent indicator="radio">{options}</SelectContent>
+    </Select>
+  ),
 };
 
 export const Groups: Story = {
@@ -173,7 +216,6 @@ export const Groups: Story = {
           <SelectGroupLabel>Digital</SelectGroupLabel>
           {options.slice(0, 2)}
         </SelectGroup>
-        <SelectSeparator />
         <SelectGroup>
           <SelectGroupLabel>Physical</SelectGroupLabel>
           {options.slice(3, 5)}
@@ -185,8 +227,54 @@ export const Groups: Story = {
     </Select>
   ),
   play: async () => {
-    await expect(await screen.findByRole("group", { name: "Physical" })).toBeVisible();
+    const group = await screen.findByRole("group", { name: "Physical" });
+    await waitFor(() => expect(group).toBeVisible());
     await expect(screen.getByRole("option", { name: "Fashion Design" })).toHaveAttribute("aria-disabled", "true");
+  },
+};
+
+const countries = [
+  "Afghanistan",
+  "Albania",
+  "Algeria",
+  "Andorra",
+  "Angola",
+  "Antigua and Barbuda",
+  "Argentina",
+  "Cambodia",
+  "Cameroon",
+  "Canada",
+  "Türkiye",
+].map((name) => ({ value: name, label: name }));
+
+/** `searchable` adds a search field, for long lists. */
+export const WithSearch: Story = {
+  render: () => (
+    <Select items={countries} searchable>
+      <SelectTrigger aria-label="Country" placeholder="Choose your country" />
+      <SelectContent searchPlaceholder="Search your country" emptyMessage="No country found">
+        {countries.map(({ value, label }) => (
+          <SelectItem key={value} value={value}>
+            {label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  ),
+  play: async ({ canvas }) => {
+    const trigger = canvas.getByRole("combobox", { name: "Country" });
+    await userEvent.click(trigger);
+    const search = await screen.findByRole("searchbox", { name: "Search your country" });
+    await waitFor(() => expect(search).toHaveFocus());
+    await userEvent.keyboard("zz");
+    await waitFor(() => expect(screen.getByText("No country found")).toBeVisible());
+    await userEvent.clear(search);
+    await userEvent.keyboard("ca");
+    await waitFor(() => expect(screen.queryByRole("option", { name: "Albania" })).not.toBeInTheDocument());
+    await expect(screen.getByRole("option", { name: "Canada" })).toBeVisible();
+    await userEvent.clear(search);
+    await userEvent.keyboard("canada{Enter}");
+    await waitFor(() => expect(trigger).toHaveTextContent("Canada"));
   },
 };
 

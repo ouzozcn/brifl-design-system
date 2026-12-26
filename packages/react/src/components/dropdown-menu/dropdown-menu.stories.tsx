@@ -1,5 +1,6 @@
-import { CopyIcon, DeleteIcon, EditIcon, MoreIcon, PreviewOpenIcon, ShareOneIcon } from "@brifl/icons";
+import { CopyIcon, DeleteIcon, EditIcon, MoreIcon, PreviewOpenIcon, ShareOneIcon, UserIcon } from "@brifl/icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
 
 import {
@@ -87,25 +88,82 @@ export const Secondary: Story = {
   ),
 };
 
-/** Keeps one option chosen, as in the Selected state in Figma. */
+/** Keeps one option chosen. The trigger shows it, cut short when it does not fit. */
 export const WithSelection: Story = {
-  render: () => (
-    <DropdownMenu defaultOpen>
-      <DropdownMenuTrigger className="w-60">Field of design</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuRadioGroup defaultValue={fields[0]} aria-label="Field of design">
-          {fields.map((field) => (
-            <DropdownMenuRadioItem key={field} value={field}>
-              {field}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  ),
-  play: async () => {
-    const item = await screen.findByRole("menuitemradio", { name: "User Experience Design" });
-    await expect(item).toHaveAttribute("aria-checked", "true");
+  render: function WithSelection() {
+    const [field, setField] = useState("");
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger className="w-57.5" placeholder="Select an option">
+          {field}
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuRadioGroup value={field} onValueChange={setField} aria-label="Field of design">
+            {fields.map((name) => (
+              <DropdownMenuRadioItem key={name} value={name}>
+                {name}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Select an option" }));
+    await userEvent.click(await screen.findByRole("menuitemradio", { name: "User Experience Design" }));
+    const trigger = await canvas.findByRole("button", { name: "User Experience Design" });
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
+    await userEvent.click(trigger);
+    await expect(await screen.findByRole("menuitemradio", { name: "User Experience Design" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+  },
+};
+
+const people = [
+  "Alexis Hessel",
+  "Erik Beahan",
+  "Antonia Keeling",
+  "Joan Bergnaum",
+  "Terrence Boehm",
+  "Kari Kuvalis",
+  "Elif Demir",
+  "Mert Kaya",
+];
+
+/** A height such as `max-h-63` keeps a long list short, with a scroll bar. */
+export const WithRadioButtons: Story = {
+  render: function WithRadioButtons() {
+    const [person, setPerson] = useState("Erik Beahan");
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger className="w-57.5" startIcon={<UserIcon />} placeholder="Select user">
+          {person}
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="max-h-63">
+          <DropdownMenuRadioGroup
+            indicator="radio"
+            value={person}
+            onValueChange={setPerson}
+            aria-label="User"
+          >
+            {people.map((name) => (
+              <DropdownMenuRadioItem key={name} value={name}>
+                {name}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Erik Beahan" }));
+    const menu = await screen.findByRole("menu");
+    await expect(menu.offsetHeight).toBe(252);
+    await expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
   },
 };
 

@@ -58,7 +58,7 @@ export function DrawerContent({ children, className, ...props }: DrawerContentPr
             "transition-transform duration-300 ease-out data-swiping:transition-none data-swiping:select-none motion-reduce:transition-none",
             // Side panels.
             "data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0",
-            "w-232 max-w-[calc(100%-3rem)]",
+            "w-225 max-w-[calc(100%-3rem)]",
             // Panels at the top and bottom span the page.
             "data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0",
             "data-[swipe-direction=down]:max-h-[calc(100%-3rem)] data-[swipe-direction=down]:w-auto data-[swipe-direction=down]:max-w-none data-[swipe-direction=up]:max-h-[calc(100%-3rem)] data-[swipe-direction=up]:w-auto data-[swipe-direction=up]:max-w-none",
@@ -84,7 +84,7 @@ export function DrawerHeader({ className, ...props }: ComponentProps<"div">): Re
     <div
       data-slot="drawer-header"
       {...props}
-      className={cn("flex shrink-0 items-center gap-2 bg-muted/30 p-4", className)}
+      className={cn("flex shrink-0 items-center gap-2 bg-muted/30 px-4 py-3.5", className)}
     />
   );
 }

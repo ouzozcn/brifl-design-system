@@ -21,22 +21,31 @@ export const triggerBox = [
 
 /** The panel of a list that opens from a trigger. */
 export const popupBox = [
-  "max-h-(--available-height) overflow-y-auto overscroll-contain rounded-md border border-border bg-popover p-[7px] font-brifl text-base leading-tight text-popover-foreground shadow-soft outline-none",
+  "max-h-(--available-height) overflow-y-auto overscroll-contain rounded-md border border-border bg-popover px-[7px] py-[5px] font-brifl text-base leading-tight text-popover-foreground shadow-soft outline-none",
+  "[scrollbar-color:var(--disabled-foreground)_var(--border)] [scrollbar-width:thin]",
   "origin-(--transform-origin) transition-[opacity,scale] data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
   "data-instant:transition-none motion-reduce:transition-none",
 ];
 
-/** One row of such a list. */
+/**
+ * One row of such a list. Rows are 40 px apart and touch each other, so the pointer never falls between two.
+ * The visible bar is the 28 px high `before` element. It is stronger for the keyboard than for the pointer.
+ */
 export const popupItem = [
-  "relative flex min-h-9 cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 outline-none select-none",
-  "data-highlighted:bg-accent-strong data-highlighted:text-accent-foreground",
+  "group/item relative isolate flex min-h-10 shrink-0 cursor-pointer items-center gap-2 px-2 py-2.5 outline-none select-none",
+  "before:absolute before:inset-x-0 before:inset-y-1.5 before:-z-1 before:rounded-sm",
+  "data-highlighted:before:bg-accent-strong data-highlighted:hover:before:bg-accent",
+  "before:outline-2 before:outline-offset-1 before:outline-transparent focus-visible:before:outline-ring",
   "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
-  "forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2",
   "[&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
 ];
 
-export const popupGroupLabel = "px-2 pt-2 pb-1 text-sm leading-tight text-muted-foreground";
-export const popupSeparator = "-mx-[7px] my-1 h-px shrink-0 bg-border";
+/** With a checkbox or radio in front, the bar starts after it and the focus ring stays inside the bar. */
+export const popupItemWithIndicator = "py-2 before:left-8 before:-outline-offset-2";
+
+export const popupGroupLabel =
+  "mt-1.5 flex h-6 shrink-0 items-center px-2 text-sm leading-tight text-muted-foreground";
+export const popupSeparator = "-mx-[7px] my-1.5 h-px shrink-0 bg-border";
 
 /** The dimmed page behind a Modal or Drawer. */
 export const backdrop = "fixed inset-0 z-50 bg-foreground/50 supports-[-webkit-touch-callout:none]:absolute";

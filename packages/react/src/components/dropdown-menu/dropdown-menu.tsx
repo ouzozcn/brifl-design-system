@@ -1,14 +1,16 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { CheckSmallIcon, DownIcon, RightIcon } from "@brifl/icons";
+import { DownIcon, RightIcon } from "@brifl/icons";
 import { cn } from "cn";
-import type { ReactElement } from "react";
+import { createContext, type ReactElement, type ReactNode, use } from "react";
 
+import { ItemIndicator } from "../../lib/item-indicator";
 import {
   popupBox,
   popupGroupLabel,
   popupItem,
+  popupItemWithIndicator,
   popupSeparator,
   triggerBox,
 } from "../../lib/styles";
@@ -26,17 +28,24 @@ export type DropdownMenuVariant = "primary" | "secondary";
 export interface DropdownMenuTriggerProps extends WithClassName<BaseMenu.Trigger.Props> {
   /** `secondary` has no outline until it is used. Neither applies when you pass `render`. */
   variant?: DropdownMenuVariant;
+  /** Shown in gray while there are no children, for a menu that shows its chosen option. */
+  placeholder?: ReactNode;
+  /** Icon before the label. */
+  startIcon?: ReactNode;
   /** Opens the menu from another button, such as `<IconButton aria-label="More actions" />`. */
   render?: ReactElement;
 }
 
 export function DropdownMenuTrigger({
   variant = "primary",
+  placeholder,
+  startIcon,
   render,
   children,
   className,
   ...props
 }: DropdownMenuTriggerProps): ReactElement {
+  const isEmpty = children === undefined || children === null || children === "";
   if (render) {
     return (
       <BaseMenu.Trigger {...props} render={render} className={className}>
@@ -51,7 +60,9 @@ export function DropdownMenuTrigger({
       {...props}
       className={cn(
         triggerBox,
-        "group/menu-trigger",
+        "group/menu-trigger min-w-0",
+        startIcon && "gap-2 pl-[7px]",
+        isEmpty && "not-data-popup-open:text-placeholder",
         variant === "primary" &&
           "border-input bg-background not-data-disabled:hover:border-ring",
         variant === "secondary" &&
@@ -59,7 +70,8 @@ export function DropdownMenuTrigger({
         className,
       )}
     >
-      <span className="flex min-w-0 flex-1 items-center gap-2 truncate">{children}</span>
+      {startIcon}
+      <span className="min-w-0 flex-1 truncate">{isEmpty ? placeholder : children}</span>
       <DownIcon className="text-placeholder transition-transform group-data-popup-open/menu-trigger:rotate-180 group-data-popup-open/menu-trigger:text-foreground motion-reduce:transition-none" />
     </BaseMenu.Trigger>
   );
@@ -90,7 +102,7 @@ export function DropdownMenuContent({
           {...props}
           className={cn(
             popupBox,
-            "flex max-w-(--available-width) min-w-[max(var(--anchor-width),10rem)] flex-col gap-1",
+            "flex max-w-(--available-width) min-w-[max(var(--anchor-width),10rem)] flex-col",
             className,
           )}
         />
@@ -118,7 +130,7 @@ export function DropdownMenuItem({
       className={cn(
         popupItem,
         variant === "destructive" &&
-          "not-data-disabled:text-destructive-strong data-highlighted:bg-destructive-subtle",
+          "not-data-disabled:text-destructive-strong data-highlighted:before:bg-destructive-subtle!",
         className,
       )}
     />
@@ -151,35 +163,47 @@ export function DropdownMenuCheckboxItem({
     <BaseMenu.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       {...props}
-      className={cn(popupItem, "pr-9", className)}
+      className={cn(popupItem, popupItemWithIndicator, className)}
     >
+      <ItemIndicator shape="checkbox" />
       {children}
-      <BaseMenu.CheckboxItemIndicator
-        data-slot="dropdown-menu-checkbox-item-indicator"
-        className="absolute right-2 flex text-primary"
-      >
-        <CheckSmallIcon />
-      </BaseMenu.CheckboxItemIndicator>
     </BaseMenu.CheckboxItem>
   );
 }
 
-export type DropdownMenuRadioGroupProps = WithClassName<BaseMenu.RadioGroup.Props>;
+type RadioIndicator = "bar" | "radio";
+const RadioIndicatorContext = createContext<RadioIndicator>("bar");
+
+export interface DropdownMenuRadioGroupProps extends WithClassName<BaseMenu.RadioGroup.Props> {
+  /** Marks the chosen option with a blue bar or a radio button. */
+  indicator?: RadioIndicator;
+}
 
 /** A set of options where one is chosen. */
-export function DropdownMenuRadioGroup({ className, ...props }: DropdownMenuRadioGroupProps): ReactElement {
+export function DropdownMenuRadioGroup({
+  indicator = "bar",
+  className,
+  ...props
+}: DropdownMenuRadioGroupProps): ReactElement {
   return (
-    <BaseMenu.RadioGroup
-      data-slot="dropdown-menu-radio-group"
-      {...props}
-      className={cn("flex flex-col gap-1", className)}
-    />
+    <RadioIndicatorContext value={indicator}>
+      <BaseMenu.RadioGroup
+        data-slot="dropdown-menu-radio-group"
+        {...props}
+        className={cn("flex flex-col", className)}
+      />
+    </RadioIndicatorContext>
   );
 }
 
 export type DropdownMenuRadioItemProps = WithClassName<BaseMenu.RadioItem.Props>;
 
-export function DropdownMenuRadioItem({ className, ...props }: DropdownMenuRadioItemProps): ReactElement {
+export function DropdownMenuRadioItem({
+  children,
+  className,
+  ...props
+}: DropdownMenuRadioItemProps): ReactElement {
+  const indicator = use(RadioIndicatorContext);
   return (
     <BaseMenu.RadioItem
       data-slot="dropdown-menu-radio-item"
@@ -187,10 +211,15 @@ export function DropdownMenuRadioItem({ className, ...props }: DropdownMenuRadio
       {...props}
       className={cn(
         popupItem,
-        "data-checked:bg-primary data-checked:text-primary-foreground data-checked:data-highlighted:bg-primary-hover",
+        indicator === "radio"
+          ? popupItemWithIndicator
+          : "data-checked:text-primary-foreground data-checked:before:bg-primary!",
         className,
       )}
-    />
+    >
+      {indicator === "radio" && <ItemIndicator shape="radio" />}
+      {children}
+    </BaseMenu.RadioItem>
   );
 }
 
@@ -201,7 +230,7 @@ export function DropdownMenuGroup({ className, ...props }: DropdownMenuGroupProp
     <BaseMenu.Group
       data-slot="dropdown-menu-group"
       {...props}
-      className={cn("flex flex-col gap-1", className)}
+      className={cn("flex flex-col", className)}
     />
   );
 }
@@ -249,7 +278,7 @@ export function DropdownMenuSubTrigger({
     <BaseMenu.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
       {...props}
-      className={cn(popupItem, "data-popup-open:bg-accent-strong data-popup-open:text-accent-foreground", className)}
+      className={cn(popupItem, "data-popup-open:before:bg-accent-strong", className)}
     >
       {children}
       <RightIcon className="ml-auto" />
