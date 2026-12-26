@@ -1,0 +1,86 @@
+"use client";
+
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+import { cva } from "class-variance-authority";
+import { cn } from "cn";
+import type { ReactElement, ReactNode } from "react";
+
+/** Wrap the app in it so that moving between tooltips shows the next one without a delay. */
+export const TooltipProvider: typeof BaseTooltip.Provider = BaseTooltip.Provider;
+
+export type TooltipVariant = "light" | "dark";
+
+const tooltipVariants = cva(
+  [
+    "max-w-sm rounded-xl px-4 py-2 font-brifl text-base leading-tight text-balance shadow-soft",
+    "origin-(--transform-origin) transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+    "data-instant:transition-none motion-reduce:transition-none forced-colors:border",
+  ],
+  {
+    variants: {
+      variant: {
+        light: "bg-popover text-popover-foreground",
+        dark: "bg-muted-foreground text-background",
+      },
+    },
+  },
+);
+
+export interface TooltipProps {
+  /** A short explanation. Tooltips do not open on touch screens, so never put needed information here. */
+  content: ReactNode;
+  /** The element that opens the tooltip on hover and keyboard focus, such as a Button. */
+  children: ReactElement;
+  side?: "top" | "bottom" | "left" | "right";
+  variant?: TooltipVariant;
+  /** Wait before opening, in milliseconds. */
+  delay?: number;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+}
+
+export function Tooltip({
+  content,
+  children,
+  side = "bottom",
+  variant = "light",
+  delay,
+  open,
+  defaultOpen,
+  onOpenChange,
+  className,
+}: TooltipProps): ReactElement {
+  return (
+    <BaseTooltip.Root
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange && ((next) => onOpenChange(next))}
+    >
+      <BaseTooltip.Trigger render={children} delay={delay} />
+      <BaseTooltip.Portal>
+        <BaseTooltip.Positioner side={side} sideOffset={10} className="z-50">
+          <BaseTooltip.Popup
+            data-slot="tooltip"
+            data-variant={variant}
+            className={cn(tooltipVariants({ variant }), className)}
+          >
+            <BaseTooltip.Arrow
+              data-slot="tooltip-arrow"
+              className={cn(
+                "h-1.5 w-3 data-[side=bottom]:-top-1.5 data-[side=left]:-right-[9px] data-[side=left]:rotate-90 data-[side=right]:-left-[9px] data-[side=right]:-rotate-90 data-[side=top]:-bottom-1.5 data-[side=top]:rotate-180",
+                variant === "light" ? "text-popover" : "text-muted-foreground",
+              )}
+            >
+              <svg viewBox="0 0 12 6" fill="currentColor" aria-hidden>
+                <path d="M6 0 12 6H0Z" />
+              </svg>
+            </BaseTooltip.Arrow>
+            {content}
+          </BaseTooltip.Popup>
+        </BaseTooltip.Positioner>
+      </BaseTooltip.Portal>
+    </BaseTooltip.Root>
+  );
+}

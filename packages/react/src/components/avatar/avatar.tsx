@@ -1,0 +1,171 @@
+"use client";
+
+import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
+import { UserIcon } from "@brifl/icons";
+import { cva } from "class-variance-authority";
+import { cn } from "cn";
+import { Children, type ComponentProps, type ReactElement } from "react";
+
+export type AvatarSize = "sm" | "md" | "lg";
+export type AvatarStatus = "online" | "notification";
+
+// The secondary palette from Figma, each with the text color that stays readable on it.
+const colors = {
+  teal: "bg-brifl-secondary-1 text-foreground",
+  indigo: "bg-brifl-secondary-2 text-white",
+  peach: "bg-brifl-secondary-3 text-foreground",
+  lime: "bg-brifl-secondary-4 text-foreground",
+  rose: "bg-brifl-secondary-5 text-foreground",
+  aqua: "bg-brifl-secondary-6 text-foreground",
+  navy: "bg-brifl-secondary-7 text-white",
+  violet: "bg-brifl-secondary-8 text-white",
+  coral: "bg-brifl-secondary-9 text-black",
+  amber: "bg-brifl-secondary-10 text-foreground",
+  ice: "bg-brifl-secondary-11 text-foreground",
+  lemon: "bg-brifl-secondary-12 text-foreground",
+};
+
+export type AvatarColor = keyof typeof colors;
+
+const colorNames = Object.keys(colors) as AvatarColor[];
+
+const circleVariants = cva(
+  "flex size-full items-center justify-center overflow-hidden rounded-full font-brifl leading-none font-normal select-none",
+  {
+    variants: {
+      size: {
+        sm: "text-xs [&_svg]:size-4",
+        md: "text-xl leading-none [&_svg]:size-6",
+        lg: "text-2xl leading-none [&_svg]:size-10",
+      },
+    },
+  },
+);
+
+const sizes = { sm: "size-6", md: "size-10", lg: "size-14" } satisfies Record<AvatarSize, string>;
+
+const statuses = {
+  online: { label: "online", className: "right-0.5 bottom-0.5 bg-success" },
+  notification: { label: "new notification", className: "top-0.5 right-0.5 bg-destructive" },
+} satisfies Record<AvatarStatus, { label: string; className: string }>;
+
+export interface AvatarProps extends Omit<ComponentProps<"span">, "color" | "children"> {
+  /** Read by screen readers. Also gives the initials and the color when there is no image. */
+  name?: string;
+  /** Shown once it has loaded. Until then, or if it fails, the initials show. */
+  src?: string;
+  /** Replaces the initials taken from `name`. */
+  initials?: string;
+  /** `sm` is 24 px, `md` is 40 px, `lg` is 56 px. */
+  size?: AvatarSize;
+  color?: AvatarColor;
+  /** A dot on the edge. */
+  status?: AvatarStatus;
+  /** What screen readers say about the dot. */
+  statusLabel?: string;
+}
+
+export function Avatar({
+  name,
+  src,
+  initials = name && getInitials(name),
+  size = "md",
+  color = getColor(name),
+  status,
+  statusLabel = status && statuses[status].label,
+  className,
+  ...props
+}: AvatarProps): ReactElement {
+  const label = [name, statusLabel].filter(Boolean).join(", ");
+  return (
+    <span
+      data-slot="avatar"
+      data-size={size}
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+      {...props}
+      className={cn("relative inline-flex shrink-0 rounded-full", sizes[size], className)}
+    >
+      <BaseAvatar.Root
+        data-slot="avatar-circle"
+        className={cn(
+          circleVariants({ size }),
+          size === "lg" && initials?.length === 1 && "text-4xl leading-none",
+          colors[color],
+        )}
+      >
+        {src && (
+          <BaseAvatar.Image data-slot="avatar-image" src={src} alt="" className="size-full object-cover" />
+        )}
+        <BaseAvatar.Fallback data-slot="avatar-fallback" className="flex">
+          {initials || <UserIcon />}
+        </BaseAvatar.Fallback>
+      </BaseAvatar.Root>
+      {status && (
+        <span
+          data-slot="avatar-status"
+          className={cn(
+            "absolute rounded-full ring-1 ring-background",
+            size === "lg" ? "size-3" : "size-2",
+            statuses[status].className,
+          )}
+        />
+      )}
+    </span>
+  );
+}
+
+export interface AvatarGroupProps extends ComponentProps<"div"> {
+  /** Shows this many avatars, and the number left out in a last circle. */
+  max?: number;
+  /** Use the size of the avatars inside. */
+  size?: AvatarSize;
+}
+
+/** Overlaps a row of avatars. Give it an `aria-label`, such as "Editors". */
+export function AvatarGroup({
+  max = Number.POSITIVE_INFINITY,
+  size = "md",
+  className,
+  children,
+  ...props
+}: AvatarGroupProps): ReactElement {
+  const avatars = Children.toArray(children);
+  const hidden = Math.max(0, avatars.length - max);
+  return (
+    <div
+      role="group"
+      data-slot="avatar-group"
+      {...props}
+      className={cn(
+        "flex w-fit *:ring-1 *:ring-background",
+        size === "sm" ? "-space-x-2" : size === "md" ? "-space-x-3" : "-space-x-4",
+        className,
+      )}
+    >
+      {hidden ? avatars.slice(0, max) : avatars}
+      {hidden > 0 && (
+        <span
+          data-slot="avatar-group-count"
+          className={cn("relative inline-flex shrink-0 rounded-full", sizes[size])}
+        >
+          <span className={cn(circleVariants({ size }), "bg-muted text-muted-foreground", size === "md" && "text-base")}>
+            +{hidden}
+          </span>
+        </span>
+      )}
+    </div>
+  );
+}
+
+function getInitials(name: string) {
+  const words = name.trim().split(/\s+/);
+  const picked = words.length > 1 ? [words[0], words.at(-1)] : [words[0]];
+  return picked.map((word) => [...(word ?? "")][0]?.toLocaleUpperCase() ?? "").join("");
+}
+
+/** The same name always gets the same color. */
+function getColor(name = ""): AvatarColor {
+  let hash = 0;
+  for (const character of name) hash = (hash * 31 + (character.codePointAt(0) ?? 0)) % 1_000_003;
+  return colorNames[hash % colorNames.length] ?? "teal";
+}
