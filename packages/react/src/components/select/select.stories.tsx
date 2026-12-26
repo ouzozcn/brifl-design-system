@@ -266,6 +266,7 @@ export const WithSearch: Story = {
     await userEvent.click(trigger);
     const search = await screen.findByRole("searchbox", { name: "Search your country" });
     await waitFor(() => expect(search).toHaveFocus());
+    await expect(screen.getByRole("listbox", { name: "Search your country" })).toBeInTheDocument();
     await userEvent.keyboard("zz");
     await waitFor(() => expect(screen.getByText("No country found")).toBeVisible());
     await userEvent.clear(search);
