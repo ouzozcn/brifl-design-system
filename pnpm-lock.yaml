@@ -41,6 +41,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@brifl/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@fontsource-variable/readex-pro':
         specifier: ^6.0.0
         version: 6.0.0
@@ -51,9 +54,6 @@ importers:
         specifier: ^0.5.2
         version: 0.5.2
     devDependencies:
-      '@brifl/icons':
-        specifier: workspace:*
-        version: link:../icons
       '@storybook/addon-a11y':
         specifier: 11.1.0
         version: 11.1.0(storybook@11.1.0(@types/react@19.3.4)(react@19.3.1))

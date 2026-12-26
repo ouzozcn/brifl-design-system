@@ -20,15 +20,15 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },
-  "peerDependencies": { "react": "^18 || ^19", "react-dom": "^18 || ^19" },
+  "peerDependencies": { "react": "^19", "react-dom": "^19" },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@brifl/icons": "workspace:^",
     "@fontsource-variable/readex-pro": "^6.0.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2"
   },
   "devDependencies": {
-    "@brifl/icons": "workspace:*",
     "@storybook/addon-a11y": "11.1.0",
     "@storybook/addon-docs": "11.1.0",
     "@storybook/addon-vitest": "11.1.0",

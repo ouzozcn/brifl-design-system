@@ -98,6 +98,9 @@
 }
 
 @theme static {
+  /* The soft shadow of dashboard cards and tooltips. */
+  --shadow-soft: 0 4px 16px rgb(49 49 49 / 10%);
+
   /* The full palette from the Figma Color page. */
   --color-brifl-blue: #1f4fde;
   --color-brifl-sky: #0984e3;

@@ -12,7 +12,7 @@
     "build": "pnpm generate && tsdown",
     "typecheck": "pnpm generate && tsc -p tsconfig.json"
   },
-  "peerDependencies": { "react": "^18 || ^19" },
+  "peerDependencies": { "react": "^19" },
   "devDependencies": {
     "@iconify-json/icon-park-outline": "1.2.4",
     "@types/react": "19.3.4",

@@ -1,0 +1,192 @@
+import { CopyIcon, GithubOneIcon, SearchIcon, UserIcon } from "@brifl/icons";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { expect, fn, userEvent } from "storybook/test";
+
+import {
+  CharacterCount,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupIconButton,
+  InputGroupInput,
+  PasswordInput,
+  Textarea,
+} from ".";
+
+const meta = {
+  title: "Components/Input",
+  component: Input,
+  subcomponents: {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupInput,
+    InputGroupButton,
+    InputGroupIconButton,
+    PasswordInput,
+    Textarea,
+    CharacterCount,
+  },
+  args: { placeholder: "This is a basic text field", "aria-label": "Title" },
+  decorators: [
+    (Story) => (
+      <div className="w-125">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof Input>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole("textbox");
+    await expect(input.getBoundingClientRect().height).toBe(48);
+    await userEvent.tab();
+    await expect(input).toHaveFocus();
+    await userEvent.keyboard("I am going to be a good title");
+    await expect(input).toHaveValue("I am going to be a good title");
+  },
+};
+
+export const Disabled: Story = { args: { disabled: true, placeholder: undefined, defaultValue: "Can’t edit this" } };
+
+export const WithIcon: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <InputGroup>
+        <InputGroupAddon>
+          <SearchIcon />
+        </InputGroupAddon>
+        <InputGroupInput aria-label="Search" placeholder="A good search starts with a good question" />
+      </InputGroup>
+      <InputGroup>
+        <InputGroupAddon>
+          <UserIcon />
+        </InputGroupAddon>
+        <InputGroupInput type="email" aria-label="E-mail address" placeholder="E-mail address" />
+      </InputGroup>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // The icon starts 16 px from the edge and the text 46 px from it, as in Figma.
+    const group = canvas.getAllByRole("group")[0]!.getBoundingClientRect();
+    const icon = canvasElement.querySelector("svg")!;
+    await expect(icon.getBoundingClientRect().left - group.left).toBe(16);
+    const input = canvas.getByRole("textbox", { name: "Search" });
+    const textStart =
+      input.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(input).paddingLeft);
+    await expect(Math.abs(textStart - group.left - 46)).toBeLessThanOrEqual(1);
+    await userEvent.click(icon);
+    await expect(input).toHaveFocus();
+  },
+};
+
+export const Password: Story = {
+  render: () => <PasswordInput aria-label="Password" placeholder="Password" />,
+  play: async ({ canvas }) => {
+    const input = canvas.getByLabelText("Password");
+    await userEvent.type(input, "icanbeagoodpass");
+    await expect(input).toHaveAttribute("type", "password");
+    await userEvent.tab();
+    const toggle = canvas.getByRole("button", { name: "Show password" });
+    await expect(toggle).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(input).toHaveAttribute("type", "text");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  },
+};
+
+/** The dropdown tabs from Figma arrive together with Select. */
+export const WithTabs: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <InputGroup>
+        <InputGroupAddon variant="filled">https://</InputGroupAddon>
+        <InputGroupInput aria-label="Portfolio site" placeholder="Your portfolio site" />
+        <InputGroupAddon variant="filled">.com</InputGroupAddon>
+      </InputGroup>
+      <InputGroup className="w-88" aria-label="Budget">
+        <InputGroupAddon variant="filled">Between</InputGroupAddon>
+        <InputGroupInput aria-label="Minimum" placeholder="Minimum" inputMode="numeric" />
+        <InputGroupAddon className="border-x border-border px-1.5">~</InputGroupAddon>
+        <InputGroupInput aria-label="Maximum" placeholder="Maximum" inputMode="numeric" className="pl-[15px]!" />
+      </InputGroup>
+    </div>
+  ),
+};
+
+const onCopy = fn();
+
+export const WithButton: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <InputGroup>
+        <InputGroupAddon variant="filled">
+          <GithubOneIcon />
+        </InputGroupAddon>
+        <InputGroupInput
+          readOnly
+          aria-label="Repository"
+          defaultValue="git@github.com:brifl-ds/brifl-design-system.git"
+        />
+        <InputGroupIconButton aria-label="Copy" onClick={onCopy}>
+          <CopyIcon />
+        </InputGroupIconButton>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput type="email" aria-label="Invite by e-mail" placeholder="name@example.com" />
+        <InputGroupButton>Invite</InputGroupButton>
+      </InputGroup>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    onCopy.mockClear();
+    await userEvent.click(canvas.getByRole("button", { name: "Copy" }));
+    await expect(onCopy).toHaveBeenCalledOnce();
+  },
+};
+
+export const WithCharacterCount: Story = {
+  render: function WithCharacterCount() {
+    const [title, setTitle] = useState("");
+    const [story, setStory] = useState("");
+    return (
+      <div className="flex flex-col gap-6">
+        <InputGroup>
+          <InputGroupInput
+            aria-label="Title"
+            placeholder="Let’s type a short title"
+            maxLength={20}
+            value={title}
+            onValueChange={setTitle}
+          />
+          <InputGroupAddon>
+            <CharacterCount value={title} max={20} />
+          </InputGroupAddon>
+        </InputGroup>
+        <div className="flex flex-col gap-2">
+          <Textarea
+            aria-label="Story"
+            placeholder="Let’s type a good story"
+            maxLength={240}
+            value={story}
+            onValueChange={setStory}
+          />
+          <CharacterCount value={story} max={240} className="self-end" />
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvas }) => {
+    await userEvent.type(canvas.getByRole("textbox", { name: "Title" }), "This title is far too long");
+    await expect(canvas.getByText("20 / 20")).toBeVisible();
+    const story = canvas.getByRole("textbox", { name: "Story" });
+    await expect(story.getBoundingClientRect().height).toBe(150);
+    await userEvent.type(story, "Once");
+    await expect(canvas.getByText("4 / 240")).toBeVisible();
+  },
+};

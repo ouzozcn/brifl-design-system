@@ -1,0 +1,112 @@
+"use client";
+
+import { Field as BaseField } from "@base-ui/react/field";
+import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
+import { Form as BaseForm } from "@base-ui/react/form";
+import { cn } from "cn";
+import type { ReactElement } from "react";
+
+import type { WithClassName } from "../../lib/types";
+
+export type FormProps = WithClassName<BaseForm.Props>;
+
+/** Stacks fields and shows their errors. Pass server errors through `errors`, keyed by field name. */
+export function Form({ className, ...props }: FormProps): ReactElement {
+  return <BaseForm data-slot="form" {...props} className={cn("flex flex-col gap-6", className)} />;
+}
+
+export interface FieldProps extends WithClassName<BaseField.Root.Props> {
+  /** Gives the control a green outline, for example once a username is confirmed as free. */
+  success?: boolean;
+}
+
+/** Connects a control with its label, help text and error. */
+export function Field({ success, className, ...props }: FieldProps): ReactElement {
+  return (
+    <BaseField.Root
+      data-slot="field"
+      data-success={success ? "" : undefined}
+      {...props}
+      className={cn("group/field flex w-full flex-col gap-2 font-brifl", className)}
+    />
+  );
+}
+
+export type FieldLabelProps = WithClassName<BaseField.Label.Props>;
+
+/** Put a Checkbox, Radio or Switch inside the label to make the text clickable too. */
+export function FieldLabel({ className, ...props }: FieldLabelProps): ReactElement {
+  return (
+    <BaseField.Label
+      data-slot="field-label"
+      {...props}
+      className={cn(
+        "flex w-fit items-center gap-2 font-brifl text-base leading-tight text-foreground",
+        "data-disabled:text-muted-foreground",
+        className,
+      )}
+    />
+  );
+}
+
+export type FieldDescriptionProps = WithClassName<BaseField.Description.Props>;
+
+export function FieldDescription({ className, ...props }: FieldDescriptionProps): ReactElement {
+  return (
+    <BaseField.Description
+      data-slot="field-description"
+      {...props}
+      className={cn("text-sm leading-tight text-muted-foreground", className)}
+    />
+  );
+}
+
+export type FieldErrorProps = WithClassName<BaseField.Error.Props>;
+
+/** Shows only while the field is invalid. Without children it shows the validation message. */
+export function FieldError({ className, ...props }: FieldErrorProps): ReactElement {
+  return (
+    <BaseField.Error
+      data-slot="field-error"
+      {...props}
+      className={cn(
+        "text-sm leading-tight text-destructive-strong before:mr-1 before:content-['!'_/_'']",
+        className,
+      )}
+    />
+  );
+}
+
+export type FieldItemProps = WithClassName<BaseField.Item.Props>;
+
+/** One option of a checkbox or radio group, with its own label and help text. */
+export function FieldItem({ className, ...props }: FieldItemProps): ReactElement {
+  return (
+    <BaseField.Item data-slot="field-item" {...props} className={cn("flex flex-col gap-1", className)} />
+  );
+}
+
+export type FieldsetProps = WithClassName<BaseFieldset.Root.Props>;
+
+/** Groups related fields under one title. */
+export function Fieldset({ className, ...props }: FieldsetProps): ReactElement {
+  return (
+    <BaseFieldset.Root
+      data-slot="fieldset"
+      {...props}
+      className={cn("flex min-w-0 flex-col gap-4 font-brifl", className)}
+    />
+  );
+}
+
+export type FieldsetLegendProps = WithClassName<BaseFieldset.Legend.Props>;
+
+export function FieldsetLegend({ className, ...props }: FieldsetLegendProps): ReactElement {
+  return (
+    <BaseFieldset.Legend
+      data-slot="fieldset-legend"
+      {...props}
+      className={cn("text-base leading-tight font-medium text-foreground", className)}
+    />
+  );
+}

@@ -5,7 +5,8 @@ import { cva } from "class-variance-authority";
 import { cn } from "cn";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 
-import { ButtonSpinner } from "./button-spinner";
+import { focusRing } from "../../lib/styles";
+import { SpinnerGraphic } from "../spinner/spinner-graphic";
 
 export type ButtonVariant = "primary" | "secondary" | "text";
 export type ButtonSize = "md" | "sm";
@@ -15,7 +16,7 @@ const buttonVariants = cva(
     "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent",
     "font-brifl font-medium whitespace-nowrap select-none",
     "transition-colors motion-reduce:transition-none",
-    "outline-2 outline-offset-2 outline-transparent focus-visible:outline-ring",
+    focusRing,
     "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
     "aria-busy:cursor-progress",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -108,7 +109,11 @@ function ButtonRoot({
       className={cn(buttonVariants({ variant, size, iconOnly }), className)}
     >
       <span className={cn("inline-flex items-center gap-2", loading && "opacity-0")}>{children}</span>
-      {loading && <ButtonSpinner />}
+      {loading && (
+        <span className="absolute inset-0 flex items-center justify-center">
+          <SpinnerGraphic />
+        </span>
+      )}
     </BaseButton>
   );
 }

@@ -7,7 +7,6 @@
 /* Tailwind's page-wide reset would change the host app, so only brifl elements are reset. */
 @layer base {
   :where([data-slot]),
-  :where([data-slot]) :where(*),
   :where([data-slot])::before,
   :where([data-slot])::after {
     box-sizing: border-box;
@@ -16,7 +15,7 @@
     padding: 0;
   }
 
-  :where(button[data-slot]) {
+  :where(button[data-slot], input[data-slot], textarea[data-slot]) {
     background-color: transparent;
     color: inherit;
     font: inherit;
@@ -28,7 +27,8 @@
     text-decoration: inherit;
   }
 
-  :where([data-slot]) :where(svg) {
+  :where([data-slot] > svg, svg[data-slot], img[data-slot]) {
     display: block;
+    max-width: 100%;
   }
 }

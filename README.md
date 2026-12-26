@@ -2,12 +2,12 @@
 
 React components for the brifl design system, built with Tailwind CSS and [Base UI](https://base-ui.com), starting from [shadcn/ui](https://ui.shadcn.com).
 
-> In development. Nothing is published to npm yet, and Button is the first component.
+> In development. Nothing is published to npm yet. Button and the everyday controls (fields, choices, tags, avatars and more) are ready to review.
 
 | Package | Contents |
 | --- | --- |
 | `@brifl/react` | Components, Tailwind theme and a ready-made stylesheet |
-| `@brifl/icons` | 489 icons from [IconPark](https://github.com/bytedance/IconPark), one React component each |
+| `@brifl/icons` | 490 icons from [IconPark](https://github.com/bytedance/IconPark), one React component each |
 
 ## Develop
 
