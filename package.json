@@ -12,12 +12,14 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @brifl/react test",
-    "changeset": "changeset",
-    "release": "pnpm build && changeset publish"
+    "check:package": "publint packages/react --strict && attw --pack packages/react --profile esm-only --exclude-entrypoints theme.css styles.css font.css",
+    "changeset": "changeset"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
     "@changesets/cli": "3.2.0",
     "oxlint": "1.99.0",
+    "publint": "0.3.25",
     "typescript": "7.1.2"
   }
 }

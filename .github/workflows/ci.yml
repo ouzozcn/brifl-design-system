@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Lets you run the checks on the release pull request, which GitHub does not start by itself.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,15 +17,27 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Skipped for the release pull request, which uses the changesets up, and for Dependabot, which cannot write them.
+      - name: Check that a package change has a changeset
+        if: >-
+          github.event_name == 'pull_request' &&
+          !startsWith(github.head_ref, 'changeset-release/') &&
+          github.event.pull_request.user.login != 'dependabot[bot]'
+        run: pnpm changeset status --since=origin/main
       - run: pnpm build
+      - run: pnpm check:package
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm --filter @brifl/react exec playwright install --with-deps chromium

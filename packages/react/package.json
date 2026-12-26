@@ -2,10 +2,19 @@
   "name": "@brifl/react",
   "version": "0.0.0",
   "description": "React components for the brifl design system",
+  "keywords": ["react", "components", "design-system", "ui", "tailwindcss", "base-ui"],
+  "homepage": "https://brifl-design-system.vercel.app",
+  "bugs": "https://github.com/ouzozcn/brifl-design-system/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ouzozcn/brifl-design-system.git",
+    "directory": "packages/react"
+  },
   "license": "MIT",
   "type": "module",
   "sideEffects": ["**/*.css"],
   "files": ["dist", "LICENSE", "NOTICE"],
+  "publishConfig": { "access": "public" },
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./theme.css": "./dist/theme.css",
