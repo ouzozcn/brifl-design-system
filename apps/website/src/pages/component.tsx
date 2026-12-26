@@ -1,109 +1,171 @@
-import type { ComponentType } from "react";
-import componentProps from "virtual:component-props";
+import { ArrowRightUpIcon, CheckIcon, CopyIcon, FileDisplayIcon } from "@brifl/icons";
+import type { ComponentProp } from "virtual:component-props";
 
 import { CodeBlock } from "../layout/code-block";
-import { PageHeader, Section } from "../layout/page-parts";
+import { DocPage, Heading, Text } from "../layout/doc-page";
+import { ExampleFrame } from "../layout/example-frame";
+import { InlineCode, linkStyle, RichText } from "../layout/rich-text";
+import type { TocItem } from "../layout/table-of-contents";
+import { getApi } from "../lib/api";
+import { useCopy } from "../lib/copy";
+import { getCode, getPreview } from "../lib/examples";
+import { getMarkdown } from "../lib/markdown";
 import type { ComponentPage as Page } from "../lib/pages";
 
-const previews = import.meta.glob<ComponentType>("../examples/*/*.tsx", { eager: true, import: "default" });
-const codes = import.meta.glob<{ source: string; html: string }>("../examples/*/*.tsx", {
-  eager: true,
-  import: "default",
-  query: "?example-code",
-});
-
 export function ComponentPage({ page }: { page: Page }) {
+  const api = getApi(page);
   return (
-    <>
-      <PageHeader title={page.title} description={page.description} />
-      {page.examples.map(({ file, title, description }) => {
-        const path = `../examples/${page.slug}/${file}.tsx`;
-        const Preview = previews[path];
-        const code = codes[path];
-        if (!Preview || !code) throw new Error(`No example at ${path}`);
-        return (
-          <Section key={file} title={title} description={description}>
-            <div className="overflow-hidden rounded-md border border-border">
-              <div className="overflow-x-auto p-4 md:p-8">
-                <Preview />
+    <DocPage page={page} toc={getToc(page)} actions={<Actions page={page} />}>
+      <ExampleFrame preview={getPreview(page, "demo")} code={getCode(page, "demo")} tall />
+
+      <Heading>Usage</Heading>
+      <CodeBlock title="tsx" {...getCode(page, "usage")} />
+      <ul className="mt-6 flex max-w-2xl list-disc flex-col gap-2 pl-5 leading-relaxed text-quiet marker:text-line">
+        {page.guidelines.map((text) => (
+          <li key={text}>
+            <RichText text={text} />
+          </li>
+        ))}
+      </ul>
+
+      <Heading>Examples</Heading>
+      {page.examples.map(({ file, title, description }) => (
+        <section key={file}>
+          <Heading level={3}>{title}</Heading>
+          {description && (
+            <Text>
+              <RichText text={description} />
+            </Text>
+          )}
+          <ExampleFrame preview={getPreview(page, file)} code={getCode(page, file)} />
+        </section>
+      ))}
+
+      {page.keyboard && (
+        <>
+          <Heading>Keyboard</Heading>
+          <dl className="divide-y divide-line border-y border-line text-sm">
+            {page.keyboard.map(([key, action]) => (
+              <div key={key} className="flex items-center gap-4 py-3">
+                <dt className="w-28 shrink-0">
+                  <kbd className="rounded-md border border-line bg-panel px-2 py-1 font-mono text-xs">{key}</kbd>
+                </dt>
+                <dd className="text-quiet">{action}</dd>
               </div>
-              <details className="group border-t border-border bg-muted/50">
-                <summary className="w-fit cursor-pointer rounded-sm px-4 py-3 text-sm text-info-strong outline-2 -outline-offset-2 outline-transparent select-none hover:underline focus-visible:outline-ring">
-                  <span className="group-open:hidden">Show code</span>
-                  <span className="hidden group-open:inline">Hide code</span>
-                </summary>
-                <CodeBlock {...code} />
-              </details>
-            </div>
-          </Section>
-        );
-      })}
-      <Props page={page} />
-    </>
+            ))}
+          </dl>
+        </>
+      )}
+
+      <Heading>API reference</Heading>
+      <Text>
+        {page.otherProps === "none" && "These are all the props."}
+        {page.otherProps === "element" || (!page.otherProps && !page.baseUi)
+          ? "Other props go to the HTML element."
+          : null}
+        {page.baseUi && !page.otherProps && (
+          <>
+            Props of{" "}
+            <a href={getBaseUiLink(page.baseUi)} className={linkStyle}>
+              the Base UI component
+            </a>{" "}
+            work too. These are the ones that brifl adds.
+          </>
+        )}
+      </Text>
+      {api.map(({ name, description, props }) => (
+        <section key={name}>
+          <Heading level={3}>{name}</Heading>
+          <Text>
+            <RichText text={description} />
+          </Text>
+          {props.length > 0 && <PropTable name={name} props={props} />}
+        </section>
+      ))}
+    </DocPage>
   );
 }
 
-function Props({ page }: { page: Page }) {
-  if (page.exports.length === 0 && !page.baseUi) return null;
-  const base = page.baseUi && (
+function getToc({ examples, keyboard, parts }: Page): TocItem[] {
+  return [
+    { title: "Usage" },
+    { title: "Examples" },
+    ...examples.map(({ title }) => ({ title, nested: true })),
+    ...(keyboard ? [{ title: "Keyboard" }] : []),
+    { title: "API reference" },
+    ...parts.map((part) => ({ title: typeof part === "string" ? part : part.name, nested: true })),
+  ];
+}
+
+const getBaseUiLink = (slug: string) => `https://base-ui.com/react/components/${slug}`;
+
+const action =
+  "focusable flex cursor-pointer items-center gap-1.5 rounded-sm text-sm font-medium text-ink transition-colors hover:text-brand";
+
+function Actions({ page }: { page: Page }) {
+  const [copied, copy] = useCopy();
+  return (
     <>
-      It also takes every prop of{" "}
-      <a
-        href={`https://base-ui.com/react/components/${page.baseUi}`}
-        className="text-info-strong underline underline-offset-4"
-      >
-        the Base UI component
-      </a>{" "}
-      it is built on.
+      <button type="button" onClick={() => copy(getMarkdown(page))} className={action}>
+        {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+        {copied ? "Copied" : "Copy page"}
+      </button>
+      {/* The preview is one HTML file, so it has no Markdown files next to it. */}
+      {import.meta.env.MODE !== "preview" && (
+        <a href={`/${page.slug}.md`} className={action}>
+          <FileDisplayIcon size={16} /> View as Markdown
+        </a>
+      )}
+      {page.baseUi && (
+        <a href={getBaseUiLink(page.baseUi)} className={action}>
+          Base UI docs <ArrowRightUpIcon size={16} />
+        </a>
+      )}
     </>
   );
+}
+
+function PropTable({ name, props }: { name: string; props: ComponentProp[] }) {
   return (
-    <Section title="Props" description={base}>
-      {page.exports.map((name) => {
-        const props = componentProps[name];
-        if (!props) throw new Error(`No props found for ${name}`);
-        return (
-          <div key={name} className="flex flex-col gap-2">
-            <h3 className="font-medium">{name}</h3>
-            <dl className="divide-y divide-border rounded-md border border-border">
-              {props.map((prop) => (
-                <div key={prop.name} className="grid gap-x-6 gap-y-1 p-4 md:grid-cols-[10rem_1fr]">
-                  <dt>
-                    <code className="text-sm font-medium">{prop.name}</code>
-                    {prop.required && <span className="ml-2 text-xs text-muted-foreground">required</span>}
-                  </dt>
-                  <dd className="flex min-w-0 flex-col gap-1 text-sm">
-                    <code className="break-words text-muted-foreground">{formatType(prop.type)}</code>
-                    {prop.description && <Description text={prop.description} />}
-                    {isPlainValue(prop.defaultValue) && (
-                      <p>
-                        Default: <code>{prop.defaultValue}</code>
-                      </p>
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        );
-      })}
-    </Section>
+    <table className="w-full border-collapse overflow-hidden text-left text-sm max-md:block">
+      <caption className="sr-only">Props of {name}</caption>
+      <thead className="max-md:sr-only">
+        <tr className="border-b border-line text-quiet">
+          <th className="w-40 py-2 pr-4 font-medium">Prop</th>
+          <th className="py-2 pr-4 font-medium">Type</th>
+          <th className="w-28 py-2 font-medium">Default</th>
+        </tr>
+      </thead>
+      <tbody className="max-md:block">
+        {props.map((prop) => (
+          <tr key={prop.name} className="border-b border-line align-top max-md:block max-md:py-3">
+            <th scope="row" className="py-3 pr-4 font-normal max-md:block max-md:p-0">
+              <code className="font-mono text-[0.8125rem] font-medium text-brand">{prop.name}</code>
+              {prop.required && <span className="block text-xs text-quiet max-md:ml-2 max-md:inline">Required</span>}
+            </th>
+            <td className="py-3 pr-4 max-md:block max-md:py-1">
+              <code className="font-mono text-[0.8125rem] [overflow-wrap:anywhere]">{prop.type}</code>
+              {prop.description && (
+                <p className="mt-1.5 leading-relaxed text-quiet">
+                  <RichText text={prop.description} />
+                </p>
+              )}
+            </td>
+            <td className="py-3 text-quiet max-md:block max-md:p-0">
+              {prop.defaultValue ? (
+                <>
+                  <span className="md:hidden">Default: </span>
+                  <InlineCode>{prop.defaultValue}</InlineCode>
+                </>
+              ) : (
+                <span aria-label="No default" className="max-md:hidden">
+                  –
+                </span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
-}
-
-/** Text from code comments, where names are between backticks. */
-function Description({ text }: { text: string }) {
-  return (
-    <p>
-      {text.split("`").map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part))}
-    </p>
-  );
-}
-
-function formatType(type = "") {
-  return type.replaceAll(/\s*\n\s*/g, " ").replace(/^\| /, "");
-}
-
-function isPlainValue(value: unknown): value is string {
-  return typeof value === "string" && /^("|\d|true|false)/.test(value);
 }

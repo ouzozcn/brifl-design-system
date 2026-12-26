@@ -1,27 +1,42 @@
-import { CloseIcon, HamburgerButtonIcon } from "@brifl/icons";
-import { IconButton } from "@brifl/react";
-import { useEffect, useRef, useState } from "react";
-import { Link, Outlet, useLocation } from "react-router";
+import { useEffect, useRef } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router";
 
-import { allPages } from "../lib/pages";
+import { allPages, home } from "../lib/pages";
 import { Logo } from "./logo";
-import { Navigation } from "./navigation";
+import { MobileMenu } from "./mobile-menu";
+import { Search } from "./search";
+import { ThemeButton } from "./theme-button";
+
+const links = [
+  { to: "/installation", title: "Docs" },
+  { to: "/components", title: "Components" },
+  { to: "/icons", title: "Icons" },
+];
 
 export function Layout() {
-  const { pathname } = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname, hash, key } = useLocation();
+  const navigationType = useNavigationType();
   const main = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);
 
   useEffect(() => {
     const page = allPages.find(({ slug }) => slug === pathname.replaceAll("/", ""));
     document.title = getTitle(page?.title);
-    if (previousPath.current === pathname) return;
+    const changedPage = previousPath.current !== pathname;
     previousPath.current = pathname;
-    setMenuOpen(false);
-    window.scrollTo(0, 0);
-    main.current?.focus({ preventScroll: true });
-  }, [pathname]);
+
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
+    } else if (changedPage) {
+      // The browser restores the scroll position itself on back and forward.
+      if (navigationType !== "POP") window.scrollTo(0, 0);
+      main.current?.focus({ preventScroll: true });
+    }
+    // `key` changes when the same heading link is selected again.
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
+  }, [pathname, hash, key, navigationType]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -31,54 +46,45 @@ export function Layout() {
           event.preventDefault();
           main.current?.focus();
         }}
-        className="sr-only z-20 rounded-md bg-primary p-4 text-primary-foreground focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only z-30 rounded-md bg-ink px-4 py-2 text-sm text-page focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-10 flex h-20 shrink-0 items-center justify-between border-b border-border bg-background px-4 md:h-25.5 md:px-9">
-        <Link
-          to="/"
-          aria-label="brifl, overview"
-          className="rounded-sm outline-2 outline-offset-4 outline-transparent focus-visible:outline-ring"
-        >
-          <Logo />
-        </Link>
-        <IconButton
-          variant="text"
-          aria-label="Menu"
-          aria-expanded={menuOpen}
-          aria-controls="menu"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden"
-        >
-          {menuOpen ? <CloseIcon /> : <HamburgerButtonIcon />}
-        </IconButton>
+      <header className="sticky top-0 z-20 border-b border-line bg-page">
+        <div className="mx-auto flex h-14 max-w-360 items-center gap-6 px-4 lg:px-8">
+          <Link to="/" aria-label="brifl, home" className="focusable rounded-sm">
+            <Logo />
+          </Link>
+          <nav aria-label="Main" className="flex items-center gap-1 max-md:hidden">
+            {links.map(({ to, title }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className="focusable rounded-md px-3 py-1.5 text-sm text-quiet transition-colors hover:text-ink aria-[current=page]:text-ink"
+              >
+                {title}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-1">
+            <Search />
+            <ThemeButton />
+            <MobileMenu />
+          </div>
+        </div>
       </header>
-      <div className="flex flex-1 max-md:flex-col">
-        <div
-          id="menu"
-          className={`shrink-0 border-border p-4 max-md:border-b md:sticky md:top-25.5 md:block md:h-[calc(100dvh-6.375rem)] md:w-66 md:overflow-y-auto md:border-r md:px-9 md:py-8 ${menuOpen ? "" : "max-md:hidden"}`}
-        >
-          <Navigation />
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <main
-            ref={main}
-            id="main"
-            tabIndex={-1}
-            className="flex w-full max-w-270 flex-1 flex-col gap-12 px-4 py-8 outline-none md:px-9"
-          >
-            <Outlet />
-          </main>
-          <footer className="bg-muted px-4 py-5 text-center text-sm text-muted-foreground">
-            Made with <span className="text-destructive-strong">♥</span> by Oğuzhan Özcan.
-          </footer>
-        </div>
-      </div>
+      <main ref={main} id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+        <Outlet />
+      </main>
+      <footer className="border-t border-line">
+        <p className="mx-auto max-w-360 px-4 py-8 text-sm text-quiet lg:px-8">
+          Designed by Oğuzhan Özcan. Built on Base UI and Tailwind CSS, with icons from IconPark.
+        </p>
+      </footer>
     </div>
   );
 }
 
 export function getTitle(title?: string) {
-  return title && title !== "Overview" ? `${title} · brifl design system` : "brifl design system";
+  return title && title !== home.title ? `${title} · ${home.title}` : home.title;
 }

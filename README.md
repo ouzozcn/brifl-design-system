@@ -37,7 +37,10 @@ The tests need a browser. Run `pnpm --filter @brifl/react exec playwright instal
 1. Create `packages/react/src/components/<name>/` with the component, its stories and an `index.ts`.
 2. Export it from `packages/react/src/index.ts`.
 3. Give every variant and state from Figma a story. Behavior goes in the story's `play` function.
-4. Add the component to the website: list it in `apps/website/src/lib/pages.ts` and put its examples in `apps/website/src/examples/<slug>/`.
+4. Add its page to the website:
+   - List it in `apps/website/src/lib/pages.ts`, with its guidelines, keyboard keys, examples and exported parts.
+   - In `apps/website/src/examples/<slug>/`, add `demo.tsx` (the first example, also shown in the component gallery), `usage.tsx` (the import and the smallest use) and one file per listed example.
+   - Remove it from `planned`. Prop tables, search, the sidebar and the Markdown version follow by themselves.
 5. Use theme colors such as `bg-primary`, not hex values.
 
 ## Licenses

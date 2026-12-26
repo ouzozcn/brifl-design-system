@@ -1,7 +1,8 @@
-import { PageHeader, Section } from "../layout/page-parts";
-import { foundations } from "../lib/pages";
+import { DocPage, Heading, Text } from "../layout/doc-page";
+import type { TocItem } from "../layout/table-of-contents";
+import { getPage } from "../lib/pages";
 
-const page = foundations[2]!;
+const page = getPage("typography");
 
 const styles = [
   { name: "Heading One", className: "text-heading-1", weight: 600, size: 48, line: 56 },
@@ -14,36 +15,37 @@ const styles = [
   { name: "Small text", className: "text-xs", weight: 400, size: 12, line: 16 },
 ];
 
+const toc: TocItem[] = [{ title: "Typeface" }, { title: "Styles" }];
+
 export function TypographyPage() {
   return (
-    <>
-      <PageHeader title={page.title} description={page.description} />
-      <div className="flex items-center gap-12 max-lg:flex-col max-lg:items-start">
-        <p aria-hidden className="text-[12rem] leading-none md:text-[17rem]">
+    <DocPage page={page} toc={toc}>
+      <Heading>Typeface</Heading>
+      <div className="canvas flex items-center gap-x-10 gap-y-4 rounded-xl border border-line p-6 max-sm:flex-col max-sm:items-start md:p-10">
+        <p aria-hidden className="text-[7rem] leading-none md:text-[9rem]">
           Aa
         </p>
         <div className="min-w-0">
-          <p className="mb-2 text-heading-3 font-normal">Readex Pro</p>
-          <p className="text-heading-4 leading-relaxed font-normal break-all text-muted-foreground">
+          <p className="mb-2 text-heading-4">Readex Pro</p>
+          <p className="leading-relaxed break-all text-muted-foreground">
             ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ abcçdefgğhıijklmnoöpqrsştuüvwxyz 1234567890 ?!()[]&@%$€₺
           </p>
         </div>
       </div>
-      <Section title="Styles">
-        <ul className="flex flex-col divide-y divide-border">
-          {styles.map(({ name, className, weight, size, line }) => (
-            <li key={name} className="grid items-center gap-x-6 gap-y-2 py-6 lg:grid-cols-[1fr_24rem]">
-              <p className={className}>{name}</p>
-              <p className="grid grid-cols-[9rem_1fr] gap-x-6 text-sm text-muted-foreground">
-                <code>{className}</code>
-                <span>
-                  {weight}, {size} px ({size / 16} rem), line height {line} px
-                </span>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    </>
+      <Heading>Styles</Heading>
+      <Text>Each style is a Tailwind class. The size and line height are in pixels.</Text>
+      <ul className="divide-y divide-line border-y border-line">
+        {styles.map(({ name, className, weight, size, line }) => (
+          <li key={name} className="flex items-baseline justify-between gap-x-6 gap-y-2 py-5 max-md:flex-col">
+            <p className={`font-brifl ${className}`}>{name}</p>
+            <p className="shrink-0 font-mono text-xs text-quiet md:text-right">
+              <span className="text-ink">{className}</span>
+              <br />
+              {size}/{line}, weight {weight}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </DocPage>
   );
 }

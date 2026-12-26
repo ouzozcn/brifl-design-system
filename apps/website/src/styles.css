@@ -1,19 +1,93 @@
 @import "tailwindcss";
 @import "@brifl/react/theme.css";
 @import "@brifl/react/font.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * The website has its own colors and font, so its look can change without touching the components.
+ * Components only use the brifl theme, and show on `.canvas`.
+ */
+:root {
+  --page: #ffffff;
+  --panel: #f7f7f8;
+  --line: #e6e7ea;
+  --ink: #16181d;
+  --quiet: #5f636d;
+  --brand: #1f4fde;
+
+  --code-foreground: #2b2f38;
+  --code-token-keyword: #a3268f;
+  --code-token-string: #0b6e4f;
+  --code-token-string-expression: #0b6e4f;
+  --code-token-constant: #1f4fde;
+  --code-token-function: #1f4fde;
+  --code-token-parameter: #2b2f38;
+  --code-token-punctuation: #5f636d;
+  --code-token-comment: #686d78;
+  --code-token-link: #0b6e4f;
+}
+
+.dark {
+  --page: #0d0f13;
+  --panel: #15181e;
+  --line: #262a33;
+  --ink: #eef0f4;
+  --quiet: #9ba1ae;
+  --brand: #8fabff;
+
+  --code-foreground: #d9dde6;
+  --code-token-keyword: #f09ae0;
+  --code-token-string: #7fd8b4;
+  --code-token-string-expression: #7fd8b4;
+  --code-token-constant: #a3baff;
+  --code-token-function: #a3baff;
+  --code-token-parameter: #d9dde6;
+  --code-token-punctuation: #9ba1ae;
+  --code-token-comment: #8b919e;
+  --code-token-link: #7fd8b4;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-brand: var(--brand);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
 
 @layer base {
   html {
+    @apply bg-page;
     color-scheme: light;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-background font-brifl text-base text-foreground antialiased;
+    @apply bg-page font-sans text-base text-ink antialiased;
   }
 
   .shiki {
-    @apply overflow-x-auto p-4 text-sm leading-relaxed outline-2 -outline-offset-2 outline-transparent focus-visible:outline-ring;
+    @apply overflow-auto p-4 font-mono text-[0.8125rem] leading-relaxed outline-2 -outline-offset-2 outline-transparent focus-visible:outline-brand;
     background-color: transparent !important;
   }
+}
+
+@utility canvas {
+  @apply bg-background font-brifl text-foreground;
+  color-scheme: light;
+}
+
+/* The focus ring of the website's own links and buttons. */
+@utility focusable {
+  @apply outline-2 outline-offset-2 outline-transparent focus-visible:outline-brand;
 }

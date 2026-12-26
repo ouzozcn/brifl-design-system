@@ -5,7 +5,11 @@
     <title>brifl design system</title>
     <meta name="description" content="An open-source React component library, built with Tailwind CSS and Base UI." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1f4fde" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   </head>
   <body>

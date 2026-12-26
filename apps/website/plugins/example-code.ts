@@ -1,10 +1,13 @@
 import { readFile } from "node:fs/promises";
 
-import { codeToHtml } from "shiki";
+import { codeToHtml, createCssVariablesTheme } from "shiki";
 import type { Plugin } from "vite";
 
 const suffix = "?example-code";
 const prefix = "\0example-code:";
+
+// The colors are in src/styles.css, so code follows the light and dark themes.
+const theme = createCssVariablesTheme({ variablePrefix: "--code-" });
 
 /** `import code from "./button.tsx?example-code"` gives the source and its highlighted HTML. */
 export function exampleCode(): Plugin {
@@ -22,7 +25,7 @@ export function exampleCode(): Plugin {
       const file = id.slice(prefix.length, -".js".length);
       this.addWatchFile(file);
       const source = (await readFile(file, "utf8")).trim();
-      const html = await codeToHtml(source, { lang: file.endsWith(".css") ? "css" : "tsx", theme: "github-light-high-contrast" });
+      const html = await codeToHtml(source, { lang: file.endsWith(".css") ? "css" : "tsx", theme });
       return `export default ${JSON.stringify({ source, html })}`;
     },
   };

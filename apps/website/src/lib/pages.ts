@@ -1,3 +1,9 @@
+export interface PlainPage {
+  slug: string;
+  title: string;
+  description: string;
+}
+
 export interface Example {
   /** File name in `src/examples/<slug>/`, without the extension. */
   file: string;
@@ -5,195 +11,327 @@ export interface Example {
   description?: string;
 }
 
-export interface ComponentPage {
-  slug: string;
-  title: string;
-  description: string;
+/** An exported component. Give a description only when its source has no comment. */
+export type Part = string | { name: string; description: string };
+
+/**
+ * A component's page. Its folder `src/examples/<slug>/` also needs two files that are not listed here:
+ * `demo.tsx`, the first example, and `usage.tsx`, the import with the smallest use of every main part.
+ */
+export interface ComponentPage extends PlainPage {
+  /** What to know to use it well, one short sentence each. Names go between backticks. */
+  guidelines: string[];
+  keyboard?: [key: string, action: string][];
   examples: Example[];
-  /** Exported names, in the order their props are listed. */
-  exports: string[];
-  /** The Base UI component underneath, which accepts more props. */
+  /** Exported components, in the order of the API reference. */
+  parts: Part[];
+  /** Default values that the prop tables cannot read from the source. */
+  defaults?: Record<string, string>;
+  /** The Base UI component underneath. */
   baseUi?: string;
+  /** Where props that are not in the tables go. By default the Base UI component, or the HTML element without one. */
+  otherProps?: "element" | "none";
 }
 
-export interface PlainPage {
-  slug: string;
-  title: string;
-  description: string;
-}
+export const home: PlainPage = {
+  slug: "",
+  title: "brifl design system",
+  description:
+    "Accessible React components and icons from the brifl design system, built on Base UI and styled with Tailwind CSS.",
+};
+
+export const guides: PlainPage[] = [
+  {
+    slug: "installation",
+    title: "Installation",
+    description: "Add brifl to a React app, with or without Tailwind CSS.",
+  },
+  {
+    slug: "theming",
+    title: "Theming",
+    description: "Change colors for a whole app, or for one part of it, with CSS variables.",
+  },
+];
 
 export const foundations: PlainPage[] = [
   {
-    slug: "",
-    title: "Overview",
-    description:
-      "brifl is an open-source React component library. It is built with Tailwind CSS on Base UI, and works from the keyboard and with screen readers.",
-  },
-  {
     slug: "color",
     title: "Color",
-    description: "The colors that keep brifl products consistent, and how readable text is on each of them.",
+    description: "The brifl palette, and how readable text is on each color. Select a color to copy it.",
   },
   {
     slug: "typography",
     title: "Typography",
-    description: "Headings, body text and small print. brifl uses the Readex Pro font family.",
+    description: "Headings, body text and small print, set in Readex Pro.",
   },
   {
     slug: "icons",
     title: "Icons",
-    description: "Icons from IconPark, each one a React component. Select an icon to copy its import.",
+    description: "490 icons from IconPark, each one a React component. Select an icon to copy its import.",
   },
 ];
+
+export const gallery: PlainPage = {
+  slug: "components",
+  title: "Components",
+  description: "Every component in the library, with live examples, code and props.",
+};
 
 export const components: ComponentPage[] = [
   {
     slug: "avatar",
     title: "Avatar",
-    description: "An avatar is the visual representation of a person.",
-    exports: ["Avatar", "AvatarGroup"],
+    description: "Shows a person as a photo, their initials or a placeholder.",
+    guidelines: [
+      "Without a photo, the avatar shows initials from `name` and picks a color that stays the same for that name.",
+      "When the name is written next to the avatar, add `aria-hidden` so screen readers do not read it twice.",
+    ],
+    parts: [{ name: "Avatar", description: "One person." }, "AvatarGroup"],
     examples: [
-      { file: "variants", title: "Variants" },
+      { file: "variants", title: "Sizes and content", description: "A placeholder, initials or a photo, in three sizes." },
       { file: "name", title: "With name" },
       { file: "status", title: "With status" },
-      { file: "group", title: "Group", description: "Each name keeps its own color unless you set one." },
+      { file: "group", title: "Group", description: "People over the `max` are counted at the end." },
     ],
   },
   {
     slug: "badge",
     title: "Badge",
-    description: "A badge shows a small count, such as unread messages or changed lines.",
-    exports: ["Badge"],
+    description: "Shows a small count, such as unread messages or changed lines.",
+    guidelines: [
+      "Put it next to text that says what is counted. A number alone means little to a screen reader.",
+      "Counts above `max` are shortened, such as 999+.",
+    ],
+    parts: ["Badge"],
     examples: [{ file: "variants", title: "Variants" }],
   },
   {
     slug: "button",
     title: "Button",
-    description: "Buttons trigger an operation. There are three variants: primary, secondary and text.",
-    exports: ["Button", "IconButton"],
+    description: "Triggers an action, such as saving a brief or opening a menu.",
+    guidelines: [
+      "Use one `primary` button per area, for the main action.",
+      "`IconButton` has no visible text, so it always needs an `aria-label`.",
+      "A `loading` button ignores clicks but keeps its width and the keyboard focus.",
+    ],
+    keyboard: [["Enter", "Activates the button."], ["Space", "Activates the button."]],
+    parts: [
+      { name: "Button", description: "A button with a text label." },
+      { name: "IconButton", description: "A square button with only an icon." },
+    ],
+    defaults: { variant: '"primary"', size: '"md"', loading: "false" },
     baseUi: "button",
+    otherProps: "element",
     examples: [
       { file: "variants", title: "Variants" },
-      { file: "small", title: "Small" },
-      {
-        file: "loading",
-        title: "Loading",
-        description: "A loading button ignores clicks, but keeps its width and the keyboard focus.",
-      },
-      { file: "link", title: "As a link" },
+      { file: "sizes", title: "Sizes" },
+      { file: "icon", title: "With icon" },
+      { file: "icon-only", title: "Icon only" },
+      { file: "loading", title: "Loading", description: "Select the button to see it load for two seconds." },
+      { file: "disabled", title: "Disabled" },
+      { file: "link", title: "As a link", description: "Use `render` to give a link the look of a button." },
     ],
   },
   {
     slug: "card",
     title: "Card",
-    description: "A card groups what belongs to one thing, such as a brief on the dashboard.",
-    exports: [],
+    description: "Groups what belongs to one thing, such as a brief and its actions.",
+    guidelines: [
+      "Set the heading level with `render` on `CardTitle`, so it fits the page around it.",
+      "When the whole card is a link, do not put buttons or other links inside it.",
+    ],
+    parts: [
+      { name: "Card", description: "The box. `render` turns it into another element, such as a link." },
+      "CardMedia",
+      { name: "CardContent", description: "The area with the title and description." },
+      { name: "CardTitle", description: "An `<h3>`. `render` changes the heading level." },
+      { name: "CardDescription", description: "Quiet text under the title." },
+      { name: "CardFooter", description: "A row for actions." },
+    ],
     examples: [
-      { file: "actions", title: "With actions" },
       { file: "media", title: "With a colored strip" },
-      { file: "link", title: "As a link", description: "The whole card is one link." },
+      { file: "link", title: "As a link", description: "The whole card is one link, and it lifts on hover." },
     ],
   },
   {
     slug: "checkbox",
     title: "Checkbox",
-    description: "A checkbox lets people select one or more options from a list.",
-    exports: [],
+    description: "Lets people select one or more options from a list.",
+    guidelines: [
+      "Give every checkbox a label. Wrapping it in `FieldLabel` also makes the text clickable.",
+      "For a setting that applies at once, use a [Toggle](/toggle).",
+    ],
+    keyboard: [["Space", "Checks or clears the checkbox."]],
+    parts: [{ name: "Checkbox", description: "One option." }, "CheckboxGroup"],
     baseUi: "checkbox",
     examples: [
       { file: "states", title: "States" },
-      { file: "group", title: "Select all" },
+      { file: "group", title: "Select all", description: "A checkbox with `parent` checks and clears the others." },
     ],
   },
   {
     slug: "divider",
     title: "Divider",
-    description: "A divider separates content with a thin line.",
-    exports: ["Divider"],
+    description: "Separates content with a thin line.",
+    guidelines: ["A vertical divider takes the height of its container, so give that container a height."],
+    parts: [{ name: "Divider", description: "The line, with an optional label in the middle." }],
     baseUi: "separator",
-    examples: [{ file: "variants", title: "Variants" }],
+    examples: [{ file: "orientation", title: "Orientation" }],
   },
   {
     slug: "form",
     title: "Form",
-    description: "A form collects fields. Each field connects a control with its label, help text and error.",
-    exports: ["Field"],
+    description: "Connects each control with its label, help text and error.",
+    guidelines: [
+      "`Field` links the label, help text and error to the control, so screen readers read them together.",
+      "Errors show when the form is submitted. `match` picks the message for each kind of error.",
+      "Pass errors from a server to `Form` through `errors`, by field name.",
+    ],
+    parts: [
+      "Form",
+      "Field",
+      "FieldLabel",
+      { name: "FieldDescription", description: "Help text for the control." },
+      "FieldError",
+      "FieldItem",
+      "Fieldset",
+      { name: "FieldsetLegend", description: "The title of a fieldset." },
+    ],
     baseUi: "field",
     examples: [
       { file: "states", title: "States" },
-      {
-        file: "validation",
-        title: "Validation",
-        description: "Submit the empty form to see the errors.",
-      },
+      { file: "validation", title: "Validation", description: "Submit the empty form to see the errors." },
       { file: "choices", title: "With checkboxes, radios and a toggle" },
     ],
   },
   {
     slug: "input",
     title: "Input",
-    description: "An input lets people type text or numbers. Give each one a label, or use it inside a field.",
-    exports: ["InputGroupAddon", "PasswordInput", "CharacterCount"],
+    description: "Lets people type text, on its own or joined with icons, text and buttons.",
+    guidelines: [
+      "Give each input a label with [Field](/form), or an `aria-label`. A placeholder is not a label.",
+      "Set `maxLength` on the input as well when you show a `CharacterCount`.",
+    ],
+    parts: [
+      { name: "Input", description: "A text field on its own." },
+      { name: "Textarea", description: "A text field with several lines." },
+      { name: "PasswordInput", description: "A password field with a button that shows the password." },
+      "CharacterCount",
+      "InputGroup",
+      { name: "InputGroupInput", description: "The input inside a group." },
+      { name: "InputGroupAddon", description: "An icon, text or counter inside a group." },
+      "InputGroupButton",
+      { name: "InputGroupIconButton", description: "An icon button that fills one end of the group." },
+    ],
     baseUi: "input",
     examples: [
       { file: "states", title: "States" },
-      { file: "icon", title: "With an icon" },
-      { file: "tabs", title: "With tabs" },
-      { file: "button", title: "With a button" },
+      { file: "icon", title: "With icon" },
+      { file: "addons", title: "With text on the sides" },
+      { file: "button", title: "With button" },
       { file: "password", title: "Password" },
-      { file: "count", title: "With a character counter" },
+      { file: "textarea", title: "Textarea" },
+      { file: "count", title: "Character count" },
     ],
   },
   {
     slug: "radio",
     title: "Radio",
-    description: "Radio buttons let people select one option from a list.",
-    exports: [],
-    baseUi: "radio-group",
-    examples: [{ file: "states", title: "States" }],
+    description: "Lets people select one option from a list.",
+    guidelines: [
+      "Name the group with an `aria-label` or a `FieldsetLegend`, and give every option a label.",
+      "When people can pick more than one option, use a [Checkbox](/checkbox).",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the selected option."],
+      ["Arrow keys", "Select the next or previous option."],
+    ],
+    parts: [
+      { name: "RadioGroup", description: "Holds the selected value." },
+      { name: "Radio", description: "One option." },
+    ],
+    baseUi: "radio",
+    examples: [
+      { file: "description", title: "With help text" },
+      { file: "disabled", title: "Disabled option" },
+    ],
   },
   {
     slug: "skeleton",
     title: "Skeleton",
-    description: "A skeleton holds the place of content while it loads.",
-    exports: ["Skeleton"],
-    examples: [{ file: "variants", title: "Variants" }],
+    description: "Holds the place of content while it loads.",
+    guidelines: [
+      "Match the size and shape of the real content, so the page does not jump.",
+      "Screen readers skip it. Put `aria-busy` on the area that is loading.",
+    ],
+    parts: ["Skeleton"],
+    examples: [{ file: "card", title: "Card" }],
   },
   {
     slug: "spinner",
     title: "Spinner",
-    description: "A spinner shows that something is loading.",
-    exports: ["Spinner"],
-    examples: [{ file: "variants", title: "Variants" }],
+    description: "Shows that something is loading.",
+    guidelines: [
+      "Set `label` to say what is loading. Screen readers read it, and it is not visible.",
+      "Inside a button, use the `loading` prop of [Button](/button).",
+    ],
+    parts: ["Spinner"],
+    examples: [
+      { file: "sizes", title: "Sizes" },
+      { file: "color", title: "Color", description: "The spinner takes the text color." },
+    ],
   },
   {
     slug: "tag",
     title: "Tag",
-    description: "Tags label things, so that they are easy to group, recognize and find.",
-    exports: ["Tag", "StatusTag"],
+    description: "Labels things so they are easy to group, recognize and find.",
+    guidelines: [
+      "Use `StatusTag` for the state of something. Its icon means the color is not the only sign.",
+      "When the label is not plain text, set `removeLabel` to name the remove button.",
+    ],
+    parts: [{ name: "Tag", description: "A label, which can be a link or have a remove button." }, "StatusTag"],
     examples: [
-      { file: "variants", title: "Variants" },
       { file: "colors", title: "Colors" },
       { file: "status", title: "Status" },
       { file: "removable", title: "Removable" },
+      { file: "link", title: "As a link" },
     ],
   },
   {
     slug: "toggle",
     title: "Toggle",
-    description: "A toggle switches one setting on or off at once. It is exported as Switch.",
-    exports: [],
+    description: "Switches one setting on or off. It is exported as `Switch`.",
+    guidelines: [
+      "Use it for settings that apply at once. In a form with a submit button, use a [Checkbox](/checkbox).",
+      "Give it a label that stays the same when it is on and off.",
+    ],
+    keyboard: [["Space", "Turns it on or off."], ["Enter", "Turns it on or off."]],
+    parts: [{ name: "Switch", description: "The toggle." }],
     baseUi: "switch",
-    examples: [{ file: "states", title: "States" }],
+    examples: [
+      { file: "controlled", title: "Controlled" },
+      { file: "disabled", title: "Disabled" },
+    ],
   },
   {
     slug: "tooltip",
     title: "Tooltip",
-    description: "A tooltip explains something in a few words when people hover over it or focus it.",
-    exports: ["Tooltip"],
+    description: "Explains something in a few words on hover or keyboard focus.",
+    guidelines: [
+      "Tooltips do not open on touch screens, so never put needed information in one.",
+      "Screen readers do not read the tooltip. An `IconButton` still needs its own `aria-label`.",
+      "Wrap the app in one `TooltipProvider`, so moving between tooltips has no delay.",
+    ],
+    keyboard: [["Tab", "Opens the tooltip when its button gets focus."], ["Esc", "Closes the tooltip."]],
+    parts: [
+      { name: "Tooltip", description: "Wraps the element that opens it." },
+      { name: "TooltipProvider", description: "Shares the opening delay between tooltips." },
+    ],
     baseUi: "tooltip",
+    otherProps: "none",
     examples: [
       { file: "variants", title: "Variants" },
+      { file: "icon-button", title: "On an icon button" },
       { file: "sides", title: "Sides" },
     ],
   },
@@ -221,4 +359,22 @@ export const planned: string[] = [
   "Tabs",
 ];
 
-export const allPages: PlainPage[] = [...foundations, ...components];
+/** The sidebar, and the order of the previous and next links. */
+export const sections: { title: string; pages: PlainPage[] }[] = [
+  { title: "Get started", pages: guides },
+  { title: "Foundations", pages: foundations },
+  { title: "Components", pages: components },
+];
+
+export const allPages: PlainPage[] = [home, gallery, ...sections.flatMap(({ pages }) => pages)];
+
+export function getPage(slug: string) {
+  const page = allPages.find((other) => other.slug === slug);
+  if (!page) throw new Error(`No page ${slug}`);
+  return page;
+}
+
+/** The id of a heading, for links to it. */
+export function getId(title: string) {
+  return title.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
+}

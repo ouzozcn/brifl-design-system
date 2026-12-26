@@ -1,9 +1,9 @@
-import { CodeIcon, IphoneIcon, MonitorIcon } from "@brifl/icons";
+import { CodeIcon, ComputerIcon, IphoneIcon } from "@brifl/icons";
 import { Card, CardContent, CardDescription, CardMedia, CardTitle } from "@brifl/react";
 
 export default function BriefCards() {
   return (
-    <div className="flex flex-wrap gap-6">
+    <div className="flex flex-wrap justify-center gap-6">
       <Card className="w-55">
         <CardMedia className="bg-brifl-secondary-10">
           <IphoneIcon />
@@ -15,7 +15,7 @@ export default function BriefCards() {
       </Card>
       <Card className="w-55">
         <CardMedia className="bg-brifl-secondary-4">
-          <MonitorIcon />
+          <ComputerIcon />
         </CardMedia>
         <CardContent>
           <CardTitle>Web UI Brief</CardTitle>

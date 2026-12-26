@@ -1,81 +1,80 @@
-import { CheckOneIcon, CloseOneIcon, CopyIcon } from "@brifl/icons";
-import themeCss from "@brifl/react/theme.css?raw";
-import type { ReactNode } from "react";
-
-import { PageHeader, Section } from "../layout/page-parts";
+import { DocPage, Heading, Text } from "../layout/doc-page";
+import type { TocItem } from "../layout/table-of-contents";
 import { contrast } from "../lib/contrast";
 import { useCopy } from "../lib/copy";
-import { foundations } from "../lib/pages";
+import { getPage } from "../lib/pages";
+import { getColor } from "../lib/tokens";
 
-const page = foundations[1]!;
+const page = getPage("color");
 
-const values = new Map(
-  [...themeCss.matchAll(/^\s*--([\w-]+):\s*(#[0-9a-f]{6});/gm)].map((match) => [match[1]!, match[2]!]),
-);
+const white = "#ffffff";
+const dark = getColor("foreground");
 
-const primary = [
-  ["color-brifl-blue", "Cerulean Blue"],
-  ["color-brifl-sky", "Dodger Blue"],
-  ["color-brifl-green", "Medium Sea Green"],
-  ["color-brifl-red", "Radical Red"],
-  ["color-brifl-orange", "Orange"],
-  ["color-brifl-purple", "Purple"],
-  ["color-brifl-pink", "Pink"],
-  ["color-brifl-yellow", "Yellow"],
-] as const;
+const groups: { title: string; description: string; colors: [token: string, name: string][] }[] = [
+  {
+    title: "Primary colors",
+    description: "The brand blue and the colors around it.",
+    colors: [
+      ["color-brifl-blue", "Cerulean Blue"],
+      ["color-brifl-sky", "Dodger Blue"],
+      ["color-brifl-green", "Medium Sea Green"],
+      ["color-brifl-red", "Radical Red"],
+      ["color-brifl-orange", "Orange"],
+      ["color-brifl-purple", "Purple"],
+      ["color-brifl-pink", "Pink"],
+      ["color-brifl-yellow", "Yellow"],
+    ],
+  },
+  {
+    title: "Readable shades",
+    description: "Darker shades for text. They were added to the 2019 palette.",
+    colors: [
+      ["info-strong", "Info text"],
+      ["success-strong", "Success text"],
+      ["destructive-strong", "Error text"],
+      ["warning-strong", "Warning text"],
+      ["foreground", "Text"],
+      ["muted-foreground", "Quiet text"],
+      ["placeholder", "Placeholder"],
+    ],
+  },
+  {
+    title: "Secondary colors",
+    description: "For avatars, card strips and charts.",
+    colors: Array.from({ length: 12 }, (_, index) => [`color-brifl-secondary-${index + 1}`, `Secondary ${index + 1}`]),
+  },
+];
 
-const readable = [
-  ["info-strong", "Info text"],
-  ["success-strong", "Success text"],
-  ["destructive-strong", "Error text"],
-  ["warning-strong", "Warning text"],
-  ["foreground", "Text"],
-  ["muted-foreground", "Quiet text"],
-  ["placeholder", "Placeholder"],
-] as const;
-
-const secondary = Array.from(
-  { length: 12 },
-  (_, index) => [`color-brifl-secondary-${index + 1}`, `Secondary ${index + 1}`] as const,
-);
+const toc: TocItem[] = groups.map(({ title }) => ({ title }));
 
 export function ColorPage() {
   const [copied, copy] = useCopy();
-  const groups = [
-    { title: "Primary system colors", colors: primary },
-    {
-      title: "Readable shades",
-      description: "Darker shades for text. They were added to the 2019 palette.",
-      colors: readable,
-    },
-    { title: "Secondary colors", colors: secondary },
-  ];
   return (
-    <>
-      <PageHeader title={page.title} description={page.description} />
+    <DocPage page={page} toc={toc}>
+      <Text>
+        Each color shows the more readable of white and dark text, with its contrast ratio. AA is the usual minimum for
+        text, and AAA is stricter. AA Large is only enough for large text.
+      </Text>
       {groups.map(({ title, description, colors }) => (
-        <Section key={title} title={title} description={description}>
-          <ul className="flex flex-col gap-6">
-            {colors.map(([token, name]) => (
-              <ColorRow
-                key={token}
-                name={name}
-                value={values.get(token)!}
-                copied={copied === values.get(token)}
-                onCopy={copy}
-              />
-            ))}
+        <section key={title}>
+          <Heading>{title}</Heading>
+          <Text>{description}</Text>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4">
+            {colors.map(([token, name]) => {
+              const value = getColor(token);
+              return <Swatch key={token} name={name} value={value} copied={copied === value} onCopy={copy} />;
+            })}
           </ul>
-        </Section>
+        </section>
       ))}
       <p role="status" className="sr-only">
         {copied && `Copied ${copied}`}
       </p>
-    </>
+    </DocPage>
   );
 }
 
-function ColorRow({
+function Swatch({
   name,
   value,
   copied,
@@ -86,59 +85,33 @@ function ColorRow({
   copied: boolean;
   onCopy: (value: string) => void;
 }) {
-  const white = contrast(value, "#ffffff");
-  const dark = contrast(value, "#313131");
-  const text = white >= dark ? "#ffffff" : "#313131";
-  const ratio = Math.max(white, dark);
+  const text = contrast(value, white) >= contrast(value, dark) ? white : dark;
+  const ratio = contrast(value, text);
   return (
-    <li className="flex overflow-hidden rounded-md shadow-soft max-lg:flex-col">
+    <li>
       <button
         type="button"
         aria-label={`Copy ${value}, ${name}`}
         onClick={() => onCopy(value)}
         style={{ background: value, color: text }}
-        className="relative flex h-28 shrink-0 cursor-pointer items-center justify-center text-2xl uppercase outline-2 -outline-offset-4 outline-transparent focus-visible:outline-current lg:w-64"
+        className="focusable flex h-24 w-full cursor-pointer items-end justify-between rounded-xl p-3 text-sm"
       >
-        {copied ? <span className="normal-case">Copied</span> : value}
-        <CopyIcon size={16} className="absolute right-2 bottom-2" />
+        <span className="font-brifl text-2xl leading-none">Aa</span>
+        {copied && "Copied"}
       </button>
-      <dl className="grid flex-1 grid-cols-2 items-center gap-6 p-6 sm:grid-cols-4">
-        <Fact label="Name">{name}</Fact>
-        <Fact label="Normal text">
-          <Grade level="AA" passes={ratio >= 4.5} />
-          <Grade level="AAA" passes={ratio >= 7} />
-        </Fact>
-        <Fact label="Large text">
-          <Grade level="AA" passes={ratio >= 3} />
-          <Grade level="AAA" passes={ratio >= 4.5} />
-        </Fact>
-        <Fact label={`Ratio with ${text === "#ffffff" ? "white" : "dark"}`}>
-          {(Math.floor(ratio * 100) / 100).toFixed(2)}:1
-        </Fact>
-      </dl>
+      <p className="mt-2 text-sm font-medium">{name}</p>
+      <p className="font-mono text-xs leading-relaxed text-quiet">
+        {value}
+        <br />
+        {(Math.floor(ratio * 100) / 100).toFixed(2)} {getGrade(ratio)}
+      </p>
     </li>
   );
 }
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="flex gap-4">{children}</dd>
-    </div>
-  );
-}
-
-function Grade({ level, passes }: { level: string; passes: boolean }) {
-  return (
-    <span className="flex items-center gap-1">
-      {level}
-      {passes ? (
-        <CheckOneIcon size={16} className="text-success-strong" />
-      ) : (
-        <CloseOneIcon size={16} className="text-destructive-strong" />
-      )}
-      <span className="sr-only">{passes ? "passes" : "fails"}</span>
-    </span>
-  );
+/** The WCAG grade for normal text. */
+function getGrade(ratio: number) {
+  if (ratio >= 7) return "AAA";
+  if (ratio >= 4.5) return "AA";
+  return ratio >= 3 ? "AA Large" : "Too low for text";
 }
