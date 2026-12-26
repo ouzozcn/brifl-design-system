@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowRightIcon } from "@brifl/icons";
+import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 

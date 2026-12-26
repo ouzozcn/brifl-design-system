@@ -7,6 +7,7 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 
 import { exampleCode } from "./plugins/example-code";
 import { componentProps } from "./plugins/component-props";
+import { phosphorIcons } from "./plugins/phosphor-icons";
 
 const summary =
   "Documentation website of the brifl design system, a React component library. It has the foundations, live component examples with their code, and an icon search.";
@@ -16,6 +17,7 @@ export default defineConfig(async ({ mode }) => ({
   plugins: [
     exampleCode(),
     componentProps(),
+    phosphorIcons(),
     react(),
     tailwindcss(),
     mode === "preview" && [
@@ -32,5 +34,5 @@ export default defineConfig(async ({ mode }) => ({
     ],
   ],
   build: mode === "preview" ? { outDir: "dist-preview", copyPublicDir: false } : {},
-  ssr: { noExternal: ["@brifl/react", "@brifl/icons"] },
+  ssr: { noExternal: ["@brifl/react", "@phosphor-icons/react"] },
 }));

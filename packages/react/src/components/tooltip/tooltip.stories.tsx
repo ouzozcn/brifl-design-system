@@ -1,4 +1,4 @@
-import { ShareOneIcon } from "@brifl/icons";
+import { ShareNetworkIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, userEvent, waitFor } from "storybook/test";
 
@@ -53,7 +53,7 @@ export const OnIconButton: Story = {
     content: "Share results",
     children: (
       <IconButton variant="secondary" aria-label="Share results">
-        <ShareOneIcon />
+        <ShareNetworkIcon />
       </IconButton>
     ),
   },

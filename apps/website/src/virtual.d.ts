@@ -15,3 +15,14 @@ declare module "virtual:component-props" {
   const docs: Record<string, { description: string; props: ComponentProp[] }>;
   export default docs;
 }
+
+declare module "virtual:phosphor-icons/names" {
+  const icons: { name: string; words: string }[];
+  export default icons;
+}
+
+declare module "virtual:phosphor-icons/*" {
+  /** The inside of each SVG, in the order of `virtual:phosphor-icons/names`. */
+  const drawings: string[];
+  export default drawings;
+}

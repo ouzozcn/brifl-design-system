@@ -1,5 +1,0 @@
-The icon artwork is from IconPark (https://github.com/bytedance/IconPark) by ByteDance,
-used under the Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
-
-The icons were converted from SVG files to React components. The rest of this package is
-under the MIT License, in the LICENSE file.

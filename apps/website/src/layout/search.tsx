@@ -1,6 +1,6 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
-import { SearchIcon } from "@brifl/icons";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useNavigate } from "react-router";
 
@@ -85,7 +85,7 @@ export function Search() {
         aria-keyshortcuts="Meta+K Control+K"
         className="focusable flex h-9 cursor-pointer items-center gap-2 rounded-md text-sm text-quiet transition-colors hover:text-ink max-md:w-9 max-md:justify-center md:mr-2 md:w-60 md:bg-panel md:px-3"
       >
-        <SearchIcon size={16} />
+        <MagnifyingGlassIcon size={16} />
         <span className="max-md:sr-only">Search</span>
         <kbd aria-hidden className="ml-auto font-sans text-xs max-md:hidden">{apple ? "⌘K" : "Ctrl K"}</kbd>
       </Dialog.Trigger>
@@ -109,7 +109,7 @@ export function Search() {
             itemToStringValue={({ title }: Result) => title}
           >
             <div className="flex shrink-0 items-center gap-3 border-b border-line px-4 text-quiet">
-              <SearchIcon size={18} />
+              <MagnifyingGlassIcon size={18} />
               <Autocomplete.Input
                 aria-label="Search the documentation"
                 placeholder="Search components, examples and guides"

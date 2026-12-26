@@ -1,4 +1,3 @@
-import { UserIcon } from "@brifl/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -6,6 +5,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@brifl/react";
+import { UserIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 export default function UserMenu() {

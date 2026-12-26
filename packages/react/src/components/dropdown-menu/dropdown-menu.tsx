@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { DownIcon, RightIcon } from "@brifl/icons";
+import { CaretDownIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { createContext, type ReactElement, type ReactNode, use } from "react";
 
@@ -72,7 +72,7 @@ export function DropdownMenuTrigger({
     >
       {startIcon}
       <span className="min-w-0 flex-1 truncate">{isEmpty ? placeholder : children}</span>
-      <DownIcon className="text-placeholder transition-transform group-data-popup-open/menu-trigger:rotate-180 group-data-popup-open/menu-trigger:text-foreground motion-reduce:transition-none" />
+      <CaretDownIcon aria-hidden className="text-placeholder transition-transform group-data-popup-open/menu-trigger:rotate-180 group-data-popup-open/menu-trigger:text-foreground motion-reduce:transition-none" />
     </BaseMenu.Trigger>
   );
 }
@@ -281,7 +281,7 @@ export function DropdownMenuSubTrigger({
       className={cn(popupItem, "data-popup-open:before:bg-accent-strong", className)}
     >
       {children}
-      <RightIcon className="ml-auto" />
+      <CaretRightIcon aria-hidden className="ml-auto" />
     </BaseMenu.SubmenuTrigger>
   );
 }

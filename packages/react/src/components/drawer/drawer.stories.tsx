@@ -1,4 +1,4 @@
-import { PlusIcon, UserIcon } from "@brifl/icons";
+import { PlusIcon, UserIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, userEvent, waitFor } from "storybook/test";
 

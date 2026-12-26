@@ -1,5 +1,5 @@
-import { UserIcon } from "@brifl/icons";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@brifl/react";
+import { UserIcon } from "@phosphor-icons/react";
 
 const people = ["Elif", "Mert"].map((name) => (
   <SelectItem key={name} value={name}>

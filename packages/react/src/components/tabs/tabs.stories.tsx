@@ -1,4 +1,4 @@
-import { BugIcon, CommentIcon, UserIcon } from "@brifl/icons";
+import { BugIcon, ChatDotsIcon, UserIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
@@ -53,7 +53,7 @@ export const WithIcons: Story = {
           Brief
         </Tab>
         <Tab value="answers">
-          <CommentIcon />
+          <ChatDotsIcon />
           Answers
         </Tab>
         <Tab value="people">

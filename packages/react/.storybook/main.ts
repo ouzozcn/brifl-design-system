@@ -14,6 +14,7 @@ const config: StorybookConfig = {
       include: [
         ...(viteConfig.optimizeDeps?.include ?? []),
         "@base-ui/react/*",
+        "@phosphor-icons/react",
         "class-variance-authority",
         "cn",
       ],

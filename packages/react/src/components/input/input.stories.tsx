@@ -1,4 +1,4 @@
-import { CopyIcon, GithubOneIcon, SearchIcon, UserIcon } from "@brifl/icons";
+import { CopyIcon, GithubLogoIcon, MagnifyingGlassIcon, UserIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, screen, userEvent } from "storybook/test";
@@ -62,7 +62,7 @@ export const WithIcon: Story = {
     <div className="flex flex-col gap-6">
       <InputGroup>
         <InputGroupAddon>
-          <SearchIcon />
+          <MagnifyingGlassIcon />
         </InputGroupAddon>
         <InputGroupInput aria-label="Search" placeholder="A good search starts with a good question" />
       </InputGroup>
@@ -158,7 +158,7 @@ export const WithButton: Story = {
     <div className="flex flex-col gap-6">
       <InputGroup>
         <InputGroupAddon variant="filled">
-          <GithubOneIcon />
+          <GithubLogoIcon />
         </InputGroupAddon>
         <InputGroupInput
           readOnly

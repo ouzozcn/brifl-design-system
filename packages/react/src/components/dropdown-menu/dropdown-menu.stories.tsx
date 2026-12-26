@@ -1,4 +1,12 @@
-import { CopyIcon, DeleteIcon, EditIcon, MoreIcon, PreviewOpenIcon, ShareOneIcon, UserIcon } from "@brifl/icons";
+import {
+  CopyIcon,
+  DotsThreeIcon,
+  EyeIcon,
+  PencilSimpleIcon,
+  ShareNetworkIcon,
+  TrashIcon,
+  UserIcon,
+} from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
@@ -174,17 +182,17 @@ export const Actions: Story = {
       <DropdownMenuTrigger
         render={
           <IconButton variant="text" aria-label="More actions">
-            <MoreIcon />
+            <DotsThreeIcon />
           </IconButton>
         }
       />
       <DropdownMenuContent>
         <DropdownMenuLinkItem href="#view">
-          <PreviewOpenIcon />
+          <EyeIcon />
           View
         </DropdownMenuLinkItem>
         <DropdownMenuItem>
-          <EditIcon />
+          <PencilSimpleIcon />
           Edit
         </DropdownMenuItem>
         <DropdownMenuItem disabled>
@@ -193,7 +201,7 @@ export const Actions: Story = {
         </DropdownMenuItem>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
-            <ShareOneIcon />
+            <ShareNetworkIcon />
             Share
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
@@ -203,7 +211,7 @@ export const Actions: Story = {
         </DropdownMenuSub>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onClick={() => onSelect("delete")}>
-          <DeleteIcon />
+          <TrashIcon />
           Delete
         </DropdownMenuItem>
       </DropdownMenuContent>

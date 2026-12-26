@@ -1,12 +1,12 @@
-import { CodeIcon, ComputerIcon, IphoneIcon } from "@brifl/icons";
 import { Card, CardContent, CardDescription, CardMedia, CardTitle } from "@brifl/react";
+import { CodeIcon, DesktopIcon, DeviceMobileIcon } from "@phosphor-icons/react";
 
 export default function BriefCards() {
   return (
     <div className="flex flex-wrap justify-center gap-6">
       <Card className="w-55">
         <CardMedia className="bg-brifl-secondary-10">
-          <IphoneIcon />
+          <DeviceMobileIcon />
         </CardMedia>
         <CardContent>
           <CardTitle>Mobile App Design</CardTitle>
@@ -15,7 +15,7 @@ export default function BriefCards() {
       </Card>
       <Card className="w-55">
         <CardMedia className="bg-brifl-secondary-4">
-          <ComputerIcon />
+          <DesktopIcon />
         </CardMedia>
         <CardContent>
           <CardTitle>Web UI Brief</CardTitle>

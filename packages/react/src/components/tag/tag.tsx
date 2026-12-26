@@ -1,13 +1,13 @@
 "use client";
 
 import {
-  AttentionIcon,
-  CheckOneIcon,
-  CloseOneIcon,
-  CloseSmallIcon,
-  LoadingOneIcon,
-  StopwatchIcon,
-} from "@brifl/icons";
+  CheckCircleIcon,
+  SpinnerIcon,
+  TimerIcon,
+  WarningCircleIcon,
+  XCircleIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
 import type { ComponentProps, MouseEvent, ReactElement, ReactNode } from "react";
@@ -87,14 +87,14 @@ export function Tag({
           data-slot="tag-remove"
           aria-label={removeLabel ?? (typeof children === "string" ? `Remove ${children}` : "Remove")}
           onClick={onRemove}
-          // The hit area is the full height of the tag. The icon is 16 px, as in Figma.
+          // The hit area is the full height of the tag. The button is 16 px, as in Figma.
           className={cn(
-            "relative shrink-0 cursor-pointer rounded-sm before:absolute before:-inset-x-2 before:-inset-y-1.25 hover:bg-foreground/10",
+            "relative shrink-0 cursor-pointer rounded-sm p-0.5 before:absolute before:-inset-x-2 before:-inset-y-1.25 hover:bg-foreground/10",
             focusRing,
             "outline-offset-0",
           )}
         >
-          <CloseSmallIcon size={16} />
+          <XIcon aria-hidden size={12} weight="bold" />
         </button>
       )}
     </span>
@@ -116,11 +116,17 @@ const statusTagVariants = cva([tagBase, "border px-[7px] [&_svg]:size-4 [&_svg]:
 });
 
 const statusIcons = {
-  success: <CheckOneIcon />,
-  processing: <LoadingOneIcon className="animate-[spin_2s_linear_infinite] motion-reduce:animate-none" />,
-  error: <CloseOneIcon />,
-  warning: <AttentionIcon />,
-  waiting: <StopwatchIcon />,
+  success: <CheckCircleIcon aria-hidden weight="bold" />,
+  processing: (
+    <SpinnerIcon
+      aria-hidden
+      weight="bold"
+      className="animate-[spin_2s_linear_infinite] motion-reduce:animate-none"
+    />
+  ),
+  error: <XCircleIcon aria-hidden weight="bold" />,
+  warning: <WarningCircleIcon aria-hidden weight="bold" />,
+  waiting: <TimerIcon aria-hidden weight="bold" />,
 } satisfies Record<StatusTagStatus, ReactNode>;
 
 export interface StatusTagProps extends ComponentProps<"span"> {

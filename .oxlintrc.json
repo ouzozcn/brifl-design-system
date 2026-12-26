@@ -8,5 +8,5 @@
       "rules": { "jsx-a11y/control-has-associated-label": "off", "jsx-a11y/anchor-has-content": "off" }
     }
   ],
-  "ignorePatterns": ["**/dist/**", "**/dist-*/**", "**/storybook-static/**", "packages/icons/src/**"]
+  "ignorePatterns": ["**/dist/**", "**/dist-*/**", "**/storybook-static/**"]
 }

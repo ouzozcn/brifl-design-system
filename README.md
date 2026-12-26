@@ -7,7 +7,6 @@ React components for the brifl design system, built with Tailwind CSS and [Base 
 | Package | Contents |
 | --- | --- |
 | `@brifl/react` | Components, Tailwind theme and a ready-made stylesheet |
-| `@brifl/icons` | 490 icons from [IconPark](https://github.com/bytedance/IconPark), one React component each |
 
 The website with live examples of every component is in `apps/website`.
 
@@ -23,7 +22,7 @@ pnpm storybook   # http://localhost:6006
 
 | Command | What it does |
 | --- | --- |
-| `pnpm build` | Builds both packages |
+| `pnpm build` | Builds the package |
 | `pnpm build:website` | Builds the website into `apps/website/dist` |
 | `pnpm test` | Runs every story in a browser, with accessibility checks |
 | `pnpm typecheck` | Checks types |
@@ -42,7 +41,8 @@ The tests need a browser. Run `pnpm --filter @brifl/react exec playwright instal
    - In `apps/website/src/examples/<slug>/`, add `demo.tsx` (the first example, also shown in the component gallery), `usage.tsx` (the import and the smallest use) and one file per listed example.
    - Remove it from `planned`. Prop tables, search, the sidebar and the Markdown version follow by themselves.
 5. Use theme colors such as `bg-primary`, not hex values.
+6. Take icons from `@phosphor-icons/react`. Leave the weight at `regular`, and use `bold` for icons of 16 px or smaller that a component draws itself. Those also need `aria-hidden`.
 
 ## Licenses
 
-The code is under the [MIT License](LICENSE). Icon artwork is from IconPark, under Apache 2.0.
+The code is under the [MIT License](LICENSE). The icons are from [Phosphor](https://phosphoricons.com), also under the MIT License.

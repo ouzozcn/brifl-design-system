@@ -1,7 +1,7 @@
 "use client";
 
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
-import { UserIcon } from "@brifl/icons";
+import { UserIcon } from "@phosphor-icons/react";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
 import { Children, type ComponentProps, type ReactElement } from "react";
@@ -109,7 +109,7 @@ export function Avatar({
           <BaseAvatar.Image data-slot="avatar-image" src={src} alt="" className="size-full object-cover" />
         )}
         <BaseAvatar.Fallback data-slot="avatar-fallback" className="flex">
-          {initials || <UserIcon />}
+          {initials || <UserIcon aria-hidden />}
         </BaseAvatar.Fallback>
       </BaseAvatar.Root>
       {status && (

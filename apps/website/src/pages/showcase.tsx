@@ -1,4 +1,3 @@
-import { CheckIcon, CopyIcon, IphoneIcon, LinkOneIcon } from "@brifl/icons";
 import {
   Avatar,
   AvatarGroup,
@@ -33,6 +32,7 @@ import {
   Textarea,
   Tooltip,
 } from "@brifl/react";
+import { CheckIcon, CopyIcon, DeviceMobileIcon, LinkSimpleIcon } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
 
 import { useCopy } from "../lib/copy";
@@ -152,7 +152,7 @@ function Brief() {
   return (
     <Card>
       <CardMedia className="h-24 bg-brifl-secondary-10">
-        <IphoneIcon />
+        <DeviceMobileIcon />
       </CardMedia>
       <CardContent className="gap-3 p-5">
         <div className="flex items-start justify-between gap-3">
@@ -200,7 +200,7 @@ function Share() {
       </Field>
       <InputGroup>
         <InputGroupAddon>
-          <LinkOneIcon />
+          <LinkSimpleIcon />
         </InputGroupAddon>
         <InputGroupInput readOnly aria-label="Link" value={link} />
         <Tooltip variant="dark" content={copied ? "Copied" : "Copy link"}>

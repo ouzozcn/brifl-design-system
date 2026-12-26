@@ -5,11 +5,10 @@
   "packageManager": "pnpm@10.28.0",
   "engines": { "node": ">=22.13" },
   "scripts": {
-    "build": "pnpm --filter @brifl/icons build && pnpm --filter @brifl/react build",
+    "build": "pnpm --filter @brifl/react build",
     "website": "pnpm build && pnpm --filter website dev",
     "build:website": "pnpm build && pnpm --filter website build",
-    "storybook": "pnpm build:icons && pnpm --filter @brifl/react storybook",
-    "build:icons": "pnpm --filter @brifl/icons build",
+    "storybook": "pnpm --filter @brifl/react storybook",
     "lint": "oxlint --deny-warnings",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @brifl/react test",

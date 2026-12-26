@@ -2,7 +2,7 @@
 
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
-import { CheckSmallIcon, MinusIcon } from "@brifl/icons";
+import { CheckIcon, MinusIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import type { ReactElement } from "react";
 
@@ -28,8 +28,8 @@ export function Checkbox({ className, ...props }: CheckboxProps): ReactElement {
       )}
     >
       <BaseCheckbox.Indicator data-slot="checkbox-indicator" className="flex">
-        <CheckSmallIcon size={20} className="group-data-indeterminate/checkbox:hidden" />
-        <MinusIcon size={20} className="hidden group-data-indeterminate/checkbox:block" />
+        <CheckIcon aria-hidden size={16} weight="bold" className="group-data-indeterminate/checkbox:hidden" />
+        <MinusIcon aria-hidden size={16} weight="bold" className="hidden group-data-indeterminate/checkbox:block" />
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>
   );

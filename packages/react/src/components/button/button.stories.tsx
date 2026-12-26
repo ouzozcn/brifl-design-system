@@ -1,4 +1,4 @@
-import { CommentIcon, PlusIcon, ShareOneIcon } from "@brifl/icons";
+import { ChatDotsIcon, PlusIcon, ShareNetworkIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
 
@@ -21,8 +21,8 @@ type Story = StoryObj<typeof meta>;
 
 const examples = [
   { variant: "primary", label: "Create Brief", icon: <PlusIcon /> },
-  { variant: "secondary", label: "Share Results", icon: <ShareOneIcon /> },
-  { variant: "text", label: "Comment", icon: <CommentIcon /> },
+  { variant: "secondary", label: "Share Results", icon: <ShareNetworkIcon /> },
+  { variant: "text", label: "Comment", icon: <ChatDotsIcon /> },
 ] as const;
 
 export const Primary: Story = {

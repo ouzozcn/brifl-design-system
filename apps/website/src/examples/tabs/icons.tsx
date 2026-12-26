@@ -1,16 +1,16 @@
-import { CommentIcon, FileDisplayIcon, UserIcon } from "@brifl/icons";
 import { Tab, TabPanel, Tabs, TabsList } from "@brifl/react";
+import { ChatDotsIcon, FileTextIcon, UserIcon } from "@phosphor-icons/react";
 
 export default function TabsWithIcons() {
   return (
     <Tabs defaultValue="brief" className="w-full max-w-md">
       <TabsList aria-label="Campaign">
         <Tab value="brief">
-          <FileDisplayIcon />
+          <FileTextIcon />
           Brief
         </Tab>
         <Tab value="answers">
-          <CommentIcon />
+          <ChatDotsIcon />
           Answers
         </Tab>
         <Tab value="people" disabled>
