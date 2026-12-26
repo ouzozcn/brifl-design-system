@@ -1,0 +1,9 @@
+node_modules
+dist
+storybook-static
+packages/icons/src
+*.tgz
+*.log
+.DS_Store
+.vitest-attachments
+__screenshots__
