@@ -27,6 +27,8 @@ pnpm storybook   # http://localhost:6006
 | `pnpm test` | Runs every story in a browser, with accessibility checks |
 | `pnpm typecheck` | Checks types |
 | `pnpm lint` | Checks code style |
+| `pnpm check` | Runs the code style, type and package checks together |
+| `pnpm check:package` | Checks that the built package installs and resolves correctly |
 | `pnpm changeset` | Describes a change for the next release |
 
 The tests need a browser. Run `pnpm --filter @brifl/react exec playwright install chromium` once, or set `CHROME_PATH` to an installed Chrome.
@@ -42,6 +44,10 @@ The tests need a browser. Run `pnpm --filter @brifl/react exec playwright instal
    - Remove it from `planned`. Prop tables, search, the sidebar and the Markdown version follow by themselves.
 5. Use theme colors such as `bg-primary`, not hex values.
 6. Take icons from `@phosphor-icons/react`. Leave the weight at `regular`, and use `bold` for icons of 16 px or smaller that a component draws itself. Those also need `aria-hidden`.
+
+## Versions and releases
+
+`@brifl/react` follows [Semantic Versioning](https://semver.org). A change to the package needs a changeset, which sets the next version number and the changelog. [CONTRIBUTING.md](CONTRIBUTING.md) explains which bump to pick and how a release works.
 
 ## Licenses
 
