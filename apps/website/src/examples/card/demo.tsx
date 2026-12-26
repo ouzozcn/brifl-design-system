@@ -1,4 +1,3 @@
-import { IphoneIcon } from "@brifl/icons";
 import {
   Button,
   Card,
@@ -8,12 +7,13 @@ import {
   CardMedia,
   CardTitle,
 } from "@brifl/react";
+import { DeviceMobileIcon } from "@phosphor-icons/react";
 
 export default function CardDemo() {
   return (
     <Card className="w-full max-w-80">
       <CardMedia className="bg-brifl-secondary-10">
-        <IphoneIcon />
+        <DeviceMobileIcon />
       </CardMedia>
       <CardContent>
         <CardTitle>Mobile App Design</CardTitle>

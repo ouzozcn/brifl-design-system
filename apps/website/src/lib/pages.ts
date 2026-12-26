@@ -67,7 +67,7 @@ export const foundations: PlainPage[] = [
   {
     slug: "icons",
     title: "Icons",
-    description: "490 icons from IconPark, each one a React component. Select an icon to copy its import.",
+    description: "Over 1,500 icons from Phosphor, in six weights. Select an icon to copy its import.",
   },
 ];
 

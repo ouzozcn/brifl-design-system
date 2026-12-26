@@ -1,4 +1,3 @@
-import { CopyIcon, DeleteIcon, EditIcon, MoreIcon } from "@brifl/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,6 +6,7 @@ import {
   DropdownMenuTrigger,
   IconButton,
 } from "@brifl/react";
+import { CopyIcon, DotsThreeIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react";
 
 export default function DropdownMenuDemo() {
   return (
@@ -14,13 +14,13 @@ export default function DropdownMenuDemo() {
       <DropdownMenuTrigger
         render={
           <IconButton variant="secondary" aria-label="More actions">
-            <MoreIcon />
+            <DotsThreeIcon />
           </IconButton>
         }
       />
       <DropdownMenuContent>
         <DropdownMenuItem>
-          <EditIcon />
+          <PencilSimpleIcon />
           Edit
         </DropdownMenuItem>
         <DropdownMenuItem>
@@ -29,7 +29,7 @@ export default function DropdownMenuDemo() {
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
-          <DeleteIcon />
+          <TrashIcon />
           Delete
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -1,5 +1,13 @@
-import * as icons from "@brifl/icons";
-import type { Icon } from "@brifl/icons";
+import {
+  BellIcon,
+  ChatDotsIcon,
+  HeartIcon,
+  type IconWeight,
+  MagnifyingGlassIcon,
+  PlusIcon,
+  ShareNetworkIcon,
+  UserIcon,
+} from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = { title: "Foundations", parameters: { layout: "padded" } } satisfies Meta;
@@ -59,13 +67,19 @@ export const Typography: Story = {
   ),
 };
 
+const weights: IconWeight[] = ["thin", "light", "regular", "bold", "fill", "duotone"];
+const icons = [PlusIcon, MagnifyingGlassIcon, UserIcon, ChatDotsIcon, ShareNetworkIcon, BellIcon, HeartIcon];
+
+/** Icons come from Phosphor, in six weights. `regular` is the default. All icons are on https://phosphoricons.com. */
 export const Icons: Story = {
   render: () => (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-4 font-brifl text-foreground">
-      {(Object.entries(icons) as [string, Icon][]).map(([name, IconComponent]) => (
-        <li key={name} className="flex flex-col items-center gap-2 text-center text-xs break-all">
-          <IconComponent size={24} />
-          {name}
+    <ul className="flex flex-col gap-4 font-brifl text-foreground">
+      {weights.map((weight) => (
+        <li key={weight} className="flex items-center gap-6">
+          <span className="w-20 text-sm">{weight}</span>
+          {icons.map((IconComponent) => (
+            <IconComponent key={IconComponent.displayName} size={24} weight={weight} aria-hidden />
+          ))}
         </li>
       ))}
     </ul>

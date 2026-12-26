@@ -1,5 +1,5 @@
-import { CommentIcon, PlusIcon, ShareOneIcon } from "@brifl/icons";
 import { IconButton } from "@brifl/react";
+import { ChatDotsIcon, PlusIcon, ShareNetworkIcon } from "@phosphor-icons/react";
 
 export default function IconButtons() {
   return (
@@ -8,10 +8,10 @@ export default function IconButtons() {
         <PlusIcon />
       </IconButton>
       <IconButton variant="secondary" aria-label="Share Results">
-        <ShareOneIcon />
+        <ShareNetworkIcon />
       </IconButton>
       <IconButton variant="text" aria-label="Comment">
-        <CommentIcon />
+        <ChatDotsIcon />
       </IconButton>
       <IconButton size="sm" aria-label="Create Brief">
         <PlusIcon />

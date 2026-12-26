@@ -1,7 +1,7 @@
 "use client";
 
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
-import { CheckSmallIcon, CloseSmallIcon } from "@brifl/icons";
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import type { ReactElement } from "react";
 
@@ -25,8 +25,8 @@ export function Switch({ className, ...props }: SwitchProps): ReactElement {
         className,
       )}
     >
-      <CheckSmallIcon size={12} className="absolute start-[7px] group-data-unchecked/switch:hidden" />
-      <CloseSmallIcon size={12} className="absolute start-[29px] group-data-checked/switch:hidden" />
+      <CheckIcon aria-hidden size={10} weight="bold" className="absolute start-2 group-data-unchecked/switch:hidden" />
+      <XIcon aria-hidden size={10} weight="bold" className="absolute start-[30px] group-data-checked/switch:hidden" />
       <BaseSwitch.Thumb
         data-slot="switch-thumb"
         className="size-5 rounded-full bg-white transition-transform data-checked:translate-x-6 motion-reduce:transition-none forced-colors:bg-[CanvasText] rtl:data-checked:-translate-x-6"

@@ -35,7 +35,8 @@ export function InstallationPage() {
 
       <Heading>Install the packages</Heading>
       <Text>
-        <InlineCode>@brifl/react</InlineCode> has the components and <InlineCode>@brifl/icons</InlineCode> the icons.
+        <InlineCode>@brifl/react</InlineCode> has the components and <InlineCode>@phosphor-icons/react</InlineCode> the
+        icons.
       </Text>
       <InstallCommand />
 
@@ -86,7 +87,7 @@ function InstallCommand() {
         ))}
       </Tabs.List>
       {commands.map(([name, command]) => {
-        const text = `${command} @brifl/react @brifl/icons`;
+        const text = `${command} @brifl/react @phosphor-icons/react`;
         return (
           <Tabs.Panel
             key={name}

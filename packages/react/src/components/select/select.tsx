@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { CloseOneIcon, DownIcon, SearchIcon } from "@brifl/icons";
+import { CaretDownIcon, MagnifyingGlassIcon, XCircleIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import {
   createContext,
@@ -202,7 +202,7 @@ export function SelectTrigger({
         data-slot="select-icon"
         className="flex shrink-0 text-placeholder transition-transform group-data-popup-open/select-trigger:rotate-180 group-data-popup-open/select-trigger:text-foreground motion-reduce:transition-none"
       >
-        <DownIcon />
+        <CaretDownIcon aria-hidden />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   );
@@ -250,7 +250,7 @@ export function SelectTrigger({
               "outline-offset-0",
             )}
           >
-            <CloseOneIcon size={16} />
+            <XCircleIcon aria-hidden size={16} weight="bold" />
           </button>
         </div>
       )}
@@ -308,7 +308,12 @@ export function SelectContent({
           {searchable && (
             <>
               <div className="relative mx-2 mt-2.5 mb-1.5 shrink-0 text-placeholder focus-within:text-foreground">
-                <SearchIcon size={16} className="pointer-events-none absolute top-2.5 left-2.5" />
+                <MagnifyingGlassIcon
+                  aria-hidden
+                  size={16}
+                  weight="bold"
+                  className="pointer-events-none absolute top-2.5 left-2.5"
+                />
                 <BaseSelect.Input
                   data-slot="select-search"
                   aria-label={searchPlaceholder}

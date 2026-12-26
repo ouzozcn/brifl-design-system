@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { AttentionIcon } from "@brifl/icons";
+import { WarningCircleIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import type { ComponentProps, ReactElement } from "react";
 
@@ -76,7 +76,8 @@ export function ModalHeader({ status, children, className, ...props }: ModalHead
       className={cn("flex shrink-0 items-center gap-2 border-b border-border px-4 py-[15px]", className)}
     >
       {status && (
-        <AttentionIcon
+        <WarningCircleIcon
+          aria-hidden
           className={cn("size-6 shrink-0", status === "warning" ? "text-warning" : "text-destructive")}
         />
       )}

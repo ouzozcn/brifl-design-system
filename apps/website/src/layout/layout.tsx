@@ -78,7 +78,7 @@ export function Layout() {
       </main>
       <footer className="border-t border-line">
         <p className="mx-auto max-w-360 px-4 py-8 text-sm text-quiet lg:px-8">
-          Designed by Oğuzhan Özcan. Built on Base UI and Tailwind CSS, with icons from IconPark.
+          Designed by Oğuzhan Özcan. Built on Base UI and Tailwind CSS, with icons from Phosphor.
         </p>
       </footer>
     </div>

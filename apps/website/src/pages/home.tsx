@@ -26,7 +26,7 @@ const facts = [
   },
   {
     title: "Icons included",
-    text: "490 icons from IconPark, each one a React component that you import by name.",
+    text: "Over 1,500 Phosphor icons in six weights, from thin to filled and two-tone.",
     to: "/icons",
     link: "Find an icon",
   },

@@ -1,4 +1,4 @@
-import { IphoneIcon, MoreIcon } from "@brifl/icons";
+import { DeviceMobileIcon, DotsThreeIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent } from "storybook/test";
 
@@ -36,7 +36,7 @@ export const WithMedia: Story = {
   render: () => (
     <Card className="w-55">
       <CardMedia className="bg-brifl-secondary-10">
-        <IphoneIcon />
+        <DeviceMobileIcon />
       </CardMedia>
       <CardContent className="p-2">
         <CardTitle>Mobile App Design</CardTitle>
@@ -44,7 +44,7 @@ export const WithMedia: Story = {
       </CardContent>
       <CardFooter className="justify-end px-2 pb-2">
         <IconButton size="sm" variant="text" aria-label="More actions">
-          <MoreIcon />
+          <DotsThreeIcon />
         </IconButton>
       </CardFooter>
     </Card>

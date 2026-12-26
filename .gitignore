@@ -3,7 +3,6 @@ dist
 dist-server
 dist-preview
 storybook-static
-packages/icons/src
 *.tgz
 *.log
 .DS_Store

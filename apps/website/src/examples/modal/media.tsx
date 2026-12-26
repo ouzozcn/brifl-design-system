@@ -1,4 +1,3 @@
-import { SendIcon } from "@brifl/icons";
 import {
   Button,
   Modal,
@@ -11,6 +10,7 @@ import {
   ModalTitle,
   ModalTrigger,
 } from "@brifl/react";
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react";
 
 export default function NewsModal() {
   return (
@@ -18,7 +18,7 @@ export default function NewsModal() {
       <ModalTrigger render={<Button variant="secondary">What’s new</Button>} />
       <ModalContent className="max-w-140">
         <ModalMedia className="flex h-40 items-center justify-center bg-info text-white">
-          <SendIcon size={72} className="w-auto!" />
+          <PaperPlaneTiltIcon size={72} className="w-auto!" />
         </ModalMedia>
         <ModalBody className="px-10 text-center">
           <ModalTitle>New features for briflers</ModalTitle>

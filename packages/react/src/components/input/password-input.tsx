@@ -1,6 +1,6 @@
 "use client";
 
-import { LockIcon, PreviewCloseOneIcon, PreviewOpenIcon } from "@brifl/icons";
+import { EyeIcon, EyeSlashIcon, LockIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { type ReactElement, useState } from "react";
 
@@ -24,7 +24,7 @@ export function PasswordInput({
   return (
     <InputGroup className={className}>
       <InputGroupAddon>
-        <LockIcon />
+        <LockIcon aria-hidden />
       </InputGroupAddon>
       <InputGroupInput
         spellCheck={false}
@@ -48,7 +48,7 @@ export function PasswordInput({
             "outline-offset-0",
           )}
         >
-          {shown ? <PreviewOpenIcon /> : <PreviewCloseOneIcon />}
+          {shown ? <EyeIcon aria-hidden /> : <EyeSlashIcon aria-hidden />}
         </button>
       </InputGroupAddon>
     </InputGroup>

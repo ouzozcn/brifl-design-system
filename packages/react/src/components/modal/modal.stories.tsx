@@ -1,4 +1,4 @@
-import { SendIcon } from "@brifl/icons";
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
 
@@ -192,7 +192,7 @@ export const WithMedia: Story = {
       <ModalContent>
         <ModalMedia className="bg-info">
           <div className="flex h-40 items-center justify-center text-white">
-            <SendIcon size={72} />
+            <PaperPlaneTiltIcon size={72} />
           </div>
           <svg viewBox="0 0 800 60" className="block text-popover" fill="currentColor" aria-hidden>
             <path d="M0 0C130 80 280 50 440 32S690 72 800 34V60H0Z" />

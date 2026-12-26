@@ -1,4 +1,4 @@
-import { CheckIcon, CopyIcon } from "@brifl/icons";
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 
 import { useCopy } from "../lib/copy";

@@ -1,4 +1,4 @@
-import { CheckSmallIcon } from "@brifl/icons";
+import { CheckIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import type { ReactElement } from "react";
 
@@ -19,7 +19,7 @@ export function ItemIndicator({ shape }: { shape: ItemIndicatorShape }): ReactEl
     >
       <span className="hidden group-data-checked/item:flex group-data-selected/item:flex">
         {shape === "checkbox" ? (
-          <CheckSmallIcon />
+          <CheckIcon weight="bold" className="size-4!" />
         ) : (
           <span className="size-2.5 rounded-full bg-current forced-colors:bg-[CanvasText]" />
         )}
