@@ -13,7 +13,10 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @brifl/react test",
     "check:package": "publint packages/react --strict && attw --pack packages/react --profile esm-only --exclude-entrypoints theme.css styles.css font.css",
-    "changeset": "changeset"
+    "check": "pnpm lint && pnpm typecheck && pnpm check:package",
+    "changeset": "changeset",
+    "release": "sh scripts/release.sh",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.6",

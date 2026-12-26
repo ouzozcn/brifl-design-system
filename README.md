@@ -27,6 +27,7 @@ pnpm storybook   # http://localhost:6006
 | `pnpm test` | Runs every story in a browser, with accessibility checks |
 | `pnpm typecheck` | Checks types |
 | `pnpm lint` | Checks code style |
+| `pnpm check` | Runs the code style, type and package checks together |
 | `pnpm check:package` | Checks that the built package installs and resolves correctly |
 | `pnpm changeset` | Describes a change for the next release |
 

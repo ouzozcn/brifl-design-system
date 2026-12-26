@@ -4,11 +4,23 @@ The [README](README.md) covers setup and how to add a component.
 
 ## Pull requests
 
-1. Work on a branch and open a pull request to `main`. CI must pass before it is merged.
+1. Work on a branch and open a pull request to `main`.
 2. If you changed `@brifl/react` in a way its users will notice, run `pnpm changeset`. Pick the version bump, write one line for the changelog, and commit the file it creates.
 3. If you changed the package's source but nothing its users will notice, run `pnpm changeset --empty` and commit that file.
+4. Merge when the **Vercel** check passes.
 
-CI fails when the package's source changed and there is no changeset. Stories, tests and the website do not need one.
+## Checks
+
+The project does not use GitHub Actions. The checks run in two other places:
+
+| Where | What it checks |
+| --- | --- |
+| Your computer, before each `git push` | Changeset, build, code style, types, package and browser tests |
+| Vercel, on each pull request and on `main` | Build, code style, types, package and website |
+
+- `pnpm install` turns on the check before a push. It also blocks direct pushes to `main`.
+- Vercel does not run the browser tests or look for a changeset. For a pull request from someone else, check out the branch, then run `pnpm test` and `pnpm changeset status --since=origin/main`.
+- A change to the package's source needs a changeset. Stories, tests and the website do not.
 
 ## Which version bump
 
@@ -26,24 +38,19 @@ Before 1.0, start the changeset of a breaking change with **Breaking:** and say 
 
 Nobody edits version numbers by hand.
 
-1. When changesets reach `main`, a pull request named **Release** appears. It has the next version number and the changelog, and stays up to date as more is merged.
-2. Merge it when you want to release. GitHub does not start CI on this pull request by itself. To check it first, run the CI workflow on the `changeset-release/main` branch from the Actions tab.
-3. The Release workflow then publishes to npm, tags the commit and creates a GitHub release.
-
-### Turn on publishing
-
-Until this is done, step 3 is skipped.
-
-1. In the repository settings, under **Actions → General**, turn on **Allow GitHub Actions to create and approve pull requests**. The Release pull request needs it.
-2. Create the `brifl` organization on npm, which owns the `@brifl` scope.
-3. Merge the first **Release** pull request, pull `main`, and publish that version by hand. npm needs the package to exist before the next step.
+1. Make the release pull request. This sets the next version number and writes the changelog.
    ```sh
-   npm login
-   pnpm install && pnpm build
-   pnpm changeset publish
-   git push --tags
+   git switch main && git pull
+   git switch -c release/next
+   pnpm changeset version
+   git add -A && git commit -m "Release"
+   git push -u origin release/next
    ```
-4. In the package's settings on npmjs.com, add a trusted publisher: GitHub Actions, repository `ouzozcn/brifl-design-system`, workflow `release.yml`, allowed to publish.
-5. In the repository settings, under **Secrets and variables → Actions → Variables**, add `NPM_PUBLISH` with the value `true`.
+2. Merge it.
+3. Publish. This runs every check, publishes to npm, and pushes a tag such as `@brifl/react@0.1.0`.
+   ```sh
+   git switch main && git pull
+   pnpm release
+   ```
 
-A trusted publisher expires if nothing is published through it within 2 days, so do steps 4 and 5 shortly before the next release.
+Before the first release, create the `brifl` organization on npm, which owns the `@brifl` scope, and run `npm login`.
