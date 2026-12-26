@@ -15,8 +15,10 @@ const config: StorybookConfig = {
         ...(viteConfig.optimizeDeps?.include ?? []),
         "@base-ui/react/*",
         "@phosphor-icons/react",
+        "@tanstack/react-table",
         "class-variance-authority",
         "cn",
+        "react-day-picker",
       ],
     };
     return viteConfig;

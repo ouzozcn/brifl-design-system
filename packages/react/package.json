@@ -2,7 +2,14 @@
   "name": "@brifl/react",
   "version": "0.0.0",
   "description": "React components for the brifl design system",
-  "keywords": ["react", "components", "design-system", "ui", "tailwindcss", "base-ui"],
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "ui",
+    "tailwindcss",
+    "base-ui"
+  ],
   "homepage": "https://brifl-design-system.vercel.app",
   "bugs": "https://github.com/ouzozcn/brifl-design-system/issues",
   "repository": {
@@ -12,11 +19,22 @@
   },
   "license": "MIT",
   "type": "module",
-  "sideEffects": ["**/*.css"],
-  "files": ["dist", "LICENSE", "NOTICE"],
-  "publishConfig": { "access": "public" },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./theme.css": "./dist/theme.css",
     "./styles.css": "./dist/styles.css",
     "./font.css": "./dist/font.css",
@@ -29,13 +47,18 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },
-  "peerDependencies": { "react": "^19", "react-dom": "^19" },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/readex-pro": "^6.0.0",
     "@phosphor-icons/react": "^2.1.10",
+    "@tanstack/react-table": "^9.3.8",
     "class-variance-authority": "^0.7.1",
-    "cn": "^0.5.2"
+    "cn": "^0.5.2",
+    "react-day-picker": "^10.0.3"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "11.1.0",

@@ -6,6 +6,7 @@ import {
   Button,
   Checkbox,
   CheckboxGroup,
+  ChoiceField,
   Field,
   FieldDescription,
   FieldError,
@@ -14,6 +15,7 @@ import {
   Fieldset,
   FieldsetLegend,
   Form,
+  InlineEdit,
   Input,
   Radio,
   RadioGroup,
@@ -23,7 +25,7 @@ import {
 const meta = {
   title: "Components/Form",
   component: Field,
-  subcomponents: { Form, FieldLabel, FieldDescription, FieldError, FieldItem, Fieldset, FieldsetLegend },
+  subcomponents: { Form, FieldLabel, FieldDescription, FieldError, FieldItem, Fieldset, FieldsetLegend, ChoiceField },
   decorators: [
     (Story) => (
       <div className="w-102">
@@ -194,5 +196,38 @@ export const Validation: Story = {
     await userEvent.click(save);
     await expect(await canvas.findByText("Saved clara@example.com")).toBeVisible();
     await expect(canvas.queryByText("Enter your name")).toBeNull();
+  },
+};
+
+export const BoxedChoices: Story = {
+  render: () => (
+    <div className="flex w-125 flex-col gap-4">
+      <ChoiceField>
+        <Checkbox />
+        You can select me and my friends
+      </ChoiceField>
+      <RadioGroup aria-label="One choice" className="flex flex-col gap-4">
+        <ChoiceField>
+          <Radio value="only" />I am your only choice
+        </ChoiceField>
+        <ChoiceField render={<div />}>
+          <Radio value="own" aria-label="Your own answer" />
+          <InlineEdit aria-label="Answer" size="sm" placeholder="Type answer" />
+        </ChoiceField>
+      </RadioGroup>
+      <ChoiceField>
+        <Checkbox disabled />
+        You cannot select me
+      </ChoiceField>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const text = canvas.getByText("You can select me and my friends");
+    await expect(text.getBoundingClientRect().height).toBe(48);
+    await userEvent.click(text);
+    await expect(canvas.getByRole("checkbox", { name: "You can select me and my friends" })).toBeChecked();
+    await userEvent.click(canvas.getByRole("button", { name: "Answer: Type answer" }));
+    await userEvent.keyboard("I hope{Enter}");
+    await expect(canvas.getByRole("button", { name: "Answer: I hope" })).toBeVisible();
   },
 };

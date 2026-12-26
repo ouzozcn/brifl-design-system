@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 
-import { DocPage, Heading, Text } from "../layout/doc-page";
+import { DocPage } from "../layout/doc-page";
 import { getPreview } from "../lib/examples";
-import { components, gallery, planned } from "../lib/pages";
+import { components, gallery } from "../lib/pages";
 
 export function GalleryPage() {
   return (
@@ -32,15 +32,6 @@ export function GalleryPage() {
             </li>
           );
         })}
-      </ul>
-      <Heading>Planned</Heading>
-      <Text>Designed, but not built yet.</Text>
-      <ul className="flex max-w-3xl flex-wrap gap-2">
-        {planned.map((name) => (
-          <li key={name} className="rounded-md border border-line px-2.5 py-1 text-sm text-quiet">
-            {name}
-          </li>
-        ))}
       </ul>
     </DocPage>
   );

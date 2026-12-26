@@ -5,6 +5,7 @@ import { expect, fn, screen, userEvent } from "storybook/test";
 
 import {
   CharacterCount,
+  CodeInput,
   Input,
   InputGroup,
   InputGroupAddon,
@@ -12,6 +13,7 @@ import {
   InputGroupIconButton,
   InputGroupInput,
   InputGroupSelectTrigger,
+  NumberInput,
   PasswordInput,
   Textarea,
 } from ".";
@@ -27,9 +29,11 @@ const meta = {
     InputGroupButton,
     InputGroupIconButton,
     InputGroupSelectTrigger,
+    NumberInput,
     PasswordInput,
     Textarea,
     CharacterCount,
+    CodeInput,
   },
   args: { placeholder: "This is a basic text field", "aria-label": "Title" },
   decorators: [
@@ -220,5 +224,65 @@ export const WithCharacterCount: Story = {
     await expect(story.getBoundingClientRect().height).toBe(150);
     await userEvent.type(story, "Once");
     await expect(canvas.getByText("4 / 240")).toBeVisible();
+  },
+};
+
+const onNumber = fn();
+
+export const Numbers: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <NumberInput aria-label="Amount" defaultValue={678} min={0} max={680} onValueChange={(value) => onNumber(value)} />
+      <NumberInput
+        aria-label="Price"
+        defaultValue={1200}
+        step={50}
+        format={{ style: "currency", currency: "EUR", maximumFractionDigits: 0 }}
+      />
+      <NumberInput aria-label="Fixed amount" defaultValue={678} disabled />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const amount = canvas.getByRole("textbox", { name: "Amount" });
+    const [increase] = canvas.getAllByRole("button", { name: "Increase" });
+    await expect(canvas.getAllByRole("group")[0]!.getBoundingClientRect().height).toBe(48);
+    await userEvent.click(increase!);
+    await expect(onNumber).toHaveBeenLastCalledWith(679);
+    await userEvent.click(amount);
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    await expect(amount).toHaveValue("677");
+  },
+};
+
+/** The colors come from the highlighter that you pass. This one only knows tags and texts in quotes. */
+function highlightHtml(code: string) {
+  return code.split(/(<\/?[\w]+|"[^"]*")/g).map((part, index) => {
+    if (part.startsWith("<")) return <span key={index} className="text-brifl-secondary-5">{part}</span>;
+    if (part.startsWith('"')) return <span key={index} className="text-brifl-secondary-4">{part}</span>;
+    return part;
+  });
+}
+
+export const Code: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <CodeInput
+        aria-label="HTML"
+        header="HTML"
+        minLines={8}
+        highlight={highlightHtml}
+        defaultValue={'<div class="media">\n  <h4>Sketch</h4>\n</div>'}
+      />
+      <CodeInput aria-label="Empty code" />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const code = canvas.getByRole("textbox", { name: "HTML" });
+    await userEvent.type(code, "{Enter}<p>");
+    await expect(code).toHaveValue('<div class="media">\n  <h4>Sketch</h4>\n</div>\n<p>');
+    // The see-through field has the same size as the visible code, so nothing in it scrolls away.
+    await expect(code.scrollWidth).toBeLessThanOrEqual(code.clientWidth);
+    await expect(code.scrollHeight).toBeLessThanOrEqual(code.clientHeight);
+    await expect(canvasElement.querySelectorAll("[data-slot=code-input]")).toHaveLength(2);
   },
 };

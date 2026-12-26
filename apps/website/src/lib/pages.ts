@@ -79,6 +79,32 @@ export const gallery: PlainPage = {
 
 export const components: ComponentPage[] = [
   {
+    slug: "autocomplete",
+    title: "Autocomplete",
+    description: "A text field that suggests answers while people type.",
+    guidelines: [
+      "People can also type something that is not in the list. When they have to choose from it, use a [Select](/select) with `searchable`.",
+      "Give it a label with [Field](/form), or an `aria-label` on `AutocompleteInput`.",
+    ],
+    keyboard: [
+      ["↓ ↑", "Moves through the suggestions."],
+      ["Enter", "Fills in the suggestion."],
+      ["Esc", "Closes the list."],
+    ],
+    parts: [
+      "Autocomplete",
+      { name: "AutocompleteInput", description: "The text field." },
+      "AutocompleteContent",
+      { name: "AutocompleteItem", description: "One suggestion." },
+      { name: "AutocompleteGroup", description: "Holds suggestions that belong together." },
+      { name: "AutocompleteGroupLabel", description: "Names a group." },
+    ],
+    baseUi: "autocomplete",
+    examples: [
+      { file: "groups", title: "Groups", description: "`openOnInputClick` shows all suggestions before people type." },
+    ],
+  },
+  {
     slug: "avatar",
     title: "Avatar",
     description: "Shows a person as a photo, their initials or a placeholder.",
@@ -104,6 +130,42 @@ export const components: ComponentPage[] = [
     ],
     parts: ["Badge"],
     examples: [{ file: "variants", title: "Variants" }],
+  },
+  {
+    slug: "banner",
+    title: "Banner",
+    description: "Shows a message about the page or the app, right where people work.",
+    guidelines: [
+      "Keep it to one sentence. Add a `title` only when people need more detail.",
+      "Screen readers announce errors at once, and other messages when they are done speaking.",
+      "`onClose` adds the close button. Your code removes the banner.",
+    ],
+    parts: ["Banner"],
+    examples: [
+      { file: "status", title: "Status" },
+      { file: "title", title: "With title" },
+      { file: "actions", title: "With actions" },
+    ],
+  },
+  {
+    slug: "breadcrumb",
+    title: "Breadcrumb",
+    description: "Shows where a page is, with links to the pages above it.",
+    guidelines: [
+      "Leave it out when there are only one or two levels.",
+      "For links from a router, pass its component through `render` on `BreadcrumbLink`.",
+    ],
+    parts: [
+      "Breadcrumb",
+      { name: "BreadcrumbItem", description: "One step." },
+      { name: "BreadcrumbLink", description: "The link to a page above." },
+      "BreadcrumbPage",
+      "BreadcrumbMenuTrigger",
+    ],
+    examples: [
+      { file: "icons", title: "With icons" },
+      { file: "menu", title: "With menu", description: "Put pages that do not fit in a [Dropdown Menu](/dropdown-menu)." },
+    ],
   },
   {
     slug: "button",
@@ -172,6 +234,60 @@ export const components: ComponentPage[] = [
     examples: [
       { file: "states", title: "States" },
       { file: "group", title: "Select all", description: "A checkbox with `parent` checks and clears the others." },
+    ],
+  },
+  {
+    slug: "comment",
+    title: "Comment",
+    description: "Feedback from one person, with likes and replies.",
+    guidelines: [
+      "Links in `CommentText` get the brifl look, so a mention is a normal link.",
+      "The component does not store anything. Save likes and replies in your own code.",
+    ],
+    parts: [
+      "Comment",
+      { name: "CommentText", description: "What the person wrote." },
+      { name: "CommentActions", description: "Holds the buttons under the text." },
+      { name: "CommentLikeButton", description: "Likes the comment, or takes the like back." },
+      { name: "CommentReplyButton", description: "Shows how many replies there are. Open the form with it." },
+      "CommentReplyForm",
+      "CommentReplies",
+    ],
+    otherProps: "element",
+    examples: [
+      { file: "reply", title: "With replies", description: "Write a reply to see it under the comment." },
+    ],
+  },
+  {
+    slug: "date-picker",
+    title: "Date Picker",
+    description: "Lets people choose a day, or a start and an end, from a calendar.",
+    guidelines: [
+      "Give it a label with [Field](/form), or an `aria-label`.",
+      "For a birthday, a text field is quicker than going back through many years.",
+      "In a form, the value is sent as `2027-01-31`. A range is sent as `2027-01-04/2027-01-31`.",
+    ],
+    keyboard: [
+      ["Arrow keys", "Move between days."],
+      ["Page Up, Page Down", "Goes to the previous or next month."],
+      ["Enter", "Chooses the day."],
+      ["Esc", "Closes the calendar."],
+    ],
+    parts: [
+      "DatePicker",
+      "DateRangePicker",
+      {
+        name: "Calendar",
+        description:
+          'The calendar on its own, with the same props as the pickers for its days. Add `mode="range"` for a start and an end.',
+      },
+    ],
+    otherProps: "none",
+    examples: [
+      { file: "range", title: "Start and end" },
+      { file: "limits", title: "Limits", description: "`min`, `max` and `isDateDisabled` block days." },
+      { file: "language", title: "Language", description: "`locale` translates months and days." },
+      { file: "inline", title: "Without a field" },
     ],
   },
   {
@@ -250,6 +366,20 @@ export const components: ComponentPage[] = [
     ],
   },
   {
+    slug: "empty",
+    title: "Empty",
+    description: "Fills a place that has nothing to show, and says why.",
+    guidelines: [
+      "Say what is missing and, when people can do something about it, add an `action`.",
+    ],
+    parts: ["Empty"],
+    examples: [
+      { file: "variants", title: "Variants" },
+      { file: "action", title: "With action" },
+      { file: "icon", title: "With another icon" },
+    ],
+  },
+  {
     slug: "form",
     title: "Form",
     description: "Connects each control with its label, help text and error.",
@@ -267,12 +397,34 @@ export const components: ComponentPage[] = [
       "FieldItem",
       "Fieldset",
       { name: "FieldsetLegend", description: "The title of a fieldset." },
+      "ChoiceField",
     ],
     baseUi: "field",
     examples: [
       { file: "states", title: "States" },
       { file: "validation", title: "Validation", description: "Submit the empty form to see the errors." },
       { file: "choices", title: "With checkboxes, radios and a toggle" },
+      { file: "boxed", title: "Boxed choices" },
+      { file: "tags", title: "Tags" },
+    ],
+  },
+  {
+    slug: "inline-edit",
+    title: "Inline Edit",
+    description: "Text that turns into a field when people click it.",
+    guidelines: [
+      "Always set `aria-label`. It says what the text is about.",
+      "`onValueChange` runs when people save, not while they type.",
+    ],
+    keyboard: [
+      ["Enter", "Starts editing, then saves."],
+      ["Esc", "Cancels."],
+    ],
+    parts: ["InlineEdit"],
+    otherProps: "none",
+    examples: [
+      { file: "buttons", title: "Without buttons", description: "The text is saved as soon as people leave the field." },
+      { file: "disabled", title: "Disabled" },
     ],
   },
   {
@@ -294,6 +446,8 @@ export const components: ComponentPage[] = [
       "InputGroupSelectTrigger",
       "InputGroupButton",
       { name: "InputGroupIconButton", description: "An icon button that fills one end of the group." },
+      "NumberInput",
+      "CodeInput",
     ],
     baseUi: "input",
     examples: [
@@ -305,6 +459,10 @@ export const components: ComponentPage[] = [
       { file: "password", title: "Password" },
       { file: "textarea", title: "Textarea" },
       { file: "count", title: "Character count" },
+      { file: "number", title: "Numbers" },
+      { file: "phone", title: "Phone number" },
+      { file: "between", title: "Between two values" },
+      { file: "code", title: "Code", description: "`highlight` colors the code. Without it, the code is white." },
     ],
   },
   {
@@ -341,6 +499,85 @@ export const components: ComponentPage[] = [
     ],
   },
   {
+    slug: "page-header",
+    title: "Page Header",
+    description: "The top of a page, with its title and main actions.",
+    guidelines: [
+      "Use it once per page. `PageHeaderTitle` is the `h1`.",
+      "Keep one primary button, and put the rest in a menu.",
+    ],
+    parts: [
+      "PageHeader",
+      { name: "PageHeaderTitle", description: "The name of the page." },
+      "PageHeaderActions",
+    ],
+    examples: [{ file: "title", title: "Without actions" }],
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    description: "Moves through a long list, one page at a time.",
+    guidelines: [
+      "Pass `getHref` when each page has its own address, so that people can open it in a new tab.",
+      "A [Table](/table) has its own `DataTablePagination`.",
+    ],
+    parts: [
+      "Pagination",
+      "PaginationPageSize",
+      "PaginationJumper",
+    ],
+    examples: [
+      { file: "many", title: "Many pages" },
+      { file: "size", title: "With rows per page" },
+      { file: "jumper", title: "With a page field" },
+      { file: "links", title: "With links" },
+    ],
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    description: "A small panel next to a button.",
+    guidelines: [
+      "Name it with a `PopoverTitle`, or an `aria-label` on `PopoverContent`.",
+      "For a list of actions, use a [Dropdown Menu](/dropdown-menu). For a short hint, use a [Tooltip](/tooltip).",
+    ],
+    keyboard: [
+      ["Enter", "Opens the panel."],
+      ["Esc", "Closes it and goes back to the button."],
+    ],
+    parts: [
+      "Popover",
+      "PopoverTrigger",
+      "PopoverContent",
+      { name: "PopoverTitle", description: "The title. Screen readers read it when the panel opens." },
+      { name: "PopoverDescription", description: "The text under the title." },
+      "PopoverClose",
+    ],
+    baseUi: "popover",
+    examples: [
+      { file: "sides", title: "Sides" },
+    ],
+  },
+  {
+    slug: "progress",
+    title: "Progress",
+    description: "Shows how far along something is.",
+    guidelines: [
+      "Always set `aria-label`, or `aria-labelledby`.",
+      "When you cannot tell how long it takes, pass `null` as the value. For a short wait, use a [Spinner](/spinner).",
+    ],
+    parts: [
+      "Progress",
+      "ProgressCircle",
+    ],
+    baseUi: "progress",
+    examples: [
+      { file: "status", title: "Status" },
+      { file: "unknown", title: "Unknown length" },
+      { file: "circle", title: "Circle" },
+    ],
+  },
+  {
     slug: "radio",
     title: "Radio",
     description: "Lets people select one option from a list.",
@@ -360,6 +597,47 @@ export const components: ComponentPage[] = [
     examples: [
       { file: "description", title: "With help text" },
       { file: "disabled", title: "Disabled option" },
+    ],
+  },
+  {
+    slug: "range",
+    title: "Range",
+    description: "Lets people pick a number, or two, by moving a handle.",
+    guidelines: [
+      "Use it when a rough value is enough. For an exact one, use a [NumberInput](/input).",
+      "Show the value next to it when people need to know it.",
+    ],
+    keyboard: [
+      ["→ ←", "Changes the value by one step."],
+      ["Page Up, Page Down", "Changes it by a larger step."],
+      ["Home, End", "Goes to the lowest or highest value."],
+    ],
+    parts: ["Range"],
+    baseUi: "slider",
+    examples: [
+      { file: "two", title: "Two handles", description: "`thumbLabels` names each handle." },
+      { file: "disabled", title: "Disabled" },
+    ],
+  },
+  {
+    slug: "rating",
+    title: "Rating",
+    description: "Lets people say how much they like something.",
+    guidelines: [
+      "Ask the question in `aria-label`, or in a [Field](/form) label.",
+      "Use `readOnly` to show a rating that people cannot change.",
+    ],
+    keyboard: [
+      ["Arrow keys", "Choose a lower or higher rating."],
+    ],
+    parts: [
+      "Rating",
+      "EmojiRating",
+    ],
+    baseUi: "radio",
+    examples: [
+      { file: "emoji", title: "Emoji" },
+      { file: "states", title: "Read only and disabled" },
     ],
   },
   {
@@ -423,6 +701,38 @@ export const components: ComponentPage[] = [
     ],
   },
   {
+    slug: "table",
+    title: "Table",
+    description: "Shows rows of data that people can sort, search, filter and select.",
+    guidelines: [
+      "`useDataTable` takes the same options as [TanStack Table](https://tanstack.com/table), and returns its table with every method.",
+      "Create the columns outside the component, so that they stay the same between renders.",
+      "For a few rows that never change, use the plain `Table`.",
+    ],
+    keyboard: [
+      ["Enter", "Sorts by the column in focus."],
+      ["↓ ↑", "On a handle in the column settings, moves the column."],
+    ],
+    parts: [
+      "DataTable",
+      "DataTableSearch",
+      { name: "DataTablePagination", description: "Moves through the pages of the table." },
+      "ColumnList",
+      "Table",
+      { name: "TableHeader", description: "The gray row at the top." },
+      { name: "TableBody", description: "Holds the rows." },
+      { name: "TableRow", description: "One row." },
+      "TableHead",
+      { name: "TableCell", description: "One value." },
+    ],
+    otherProps: "element",
+    examples: [
+      { file: "full", title: "With search, filter and column settings" },
+      { file: "plain", title: "Plain table" },
+      { file: "columns", title: "Column settings on their own", description: "`lockable` lets people keep a column in its place." },
+    ],
+  },
+  {
     slug: "tabs",
     title: "Tabs",
     description: "Organizes content within one page.",
@@ -462,6 +772,27 @@ export const components: ComponentPage[] = [
       { file: "status", title: "Status" },
       { file: "removable", title: "Removable" },
       { file: "link", title: "As a link" },
+    ],
+  },
+  {
+    slug: "time-picker",
+    title: "Time Picker",
+    description: "Lets people choose an hour and a minute.",
+    guidelines: [
+      "Give it a label with [Field](/form), or an `aria-label`.",
+      "The value is always in 24 hours, such as `15:40`, also when people see AM and PM.",
+    ],
+    keyboard: [
+      ["↓ ↑", "Changes the hour or minute."],
+      ["Tab", "Goes to the next column."],
+      ["Esc", "Closes the list."],
+    ],
+    parts: ["TimePicker"],
+    otherProps: "none",
+    examples: [
+      { file: "hours", title: "24 hours" },
+      { file: "steps", title: "Fewer minutes" },
+      { file: "date", title: "With a date" },
     ],
   },
   {
@@ -505,21 +836,6 @@ export const components: ComponentPage[] = [
 ];
 
 /** In Figma, but not in code yet. */
-export const planned: string[] = [
-  "Autocomplete",
-  "Banner",
-  "Breadcrumb",
-  "Comment",
-  "Date-Time Picker",
-  "Empty",
-  "Inline Edit",
-  "Page Header",
-  "Pagination",
-  "Progress",
-  "Range",
-  "Rating",
-  "Table",
-];
 
 /** The sidebar, and the order of the previous and next links. */
 export const sections: { title: string; pages: PlainPage[] }[] = [

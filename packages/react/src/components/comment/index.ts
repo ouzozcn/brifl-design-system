@@ -1,0 +1,16 @@
+export {
+  Comment,
+  CommentActions,
+  type CommentActionsProps,
+  CommentLikeButton,
+  type CommentLikeButtonProps,
+  type CommentProps,
+  CommentReplies,
+  type CommentRepliesProps,
+  CommentReplyButton,
+  type CommentReplyButtonProps,
+  CommentReplyForm,
+  type CommentReplyFormProps,
+  CommentText,
+  type CommentTextProps,
+} from "./comment";
