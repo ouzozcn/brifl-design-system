@@ -30,6 +30,12 @@ const facts = [
     to: "/icons",
     link: "Find an icon",
   },
+  {
+    title: "Ready for AI assistants",
+    text: "Claude, Codex and Gemini can read every page as plain text, and learn the rules from one skill.",
+    to: "/ai",
+    link: "Set up your assistant",
+  },
 ];
 
 export function HomePage() {
@@ -52,7 +58,7 @@ export function HomePage() {
         </div>
       </div>
       <Showcase />
-      <ul className="grid gap-x-8 gap-y-10 py-16 sm:grid-cols-2 md:py-24 lg:grid-cols-4">
+      <ul className="grid gap-x-8 gap-y-10 py-16 sm:grid-cols-2 md:py-24 lg:grid-cols-3 xl:grid-cols-5">
         {facts.map(({ title, text, to, link }) => (
           <li key={title}>
             <h2 className="font-medium">{title}</h2>

@@ -2,7 +2,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { Link } from "react-router";
 
 import { CodeBlock, CopyButton } from "../layout/code-block";
-import { DocPage, Heading, Text } from "../layout/doc-page";
+import { DocPage, Heading, ReleaseNote, Text } from "../layout/doc-page";
 import { InlineCode, linkStyle } from "../layout/rich-text";
 import type { TocItem } from "../layout/table-of-contents";
 import { getPage } from "../lib/pages";
@@ -25,10 +25,7 @@ const toc: TocItem[] = [
 export function InstallationPage() {
   return (
     <DocPage page={page} toc={toc}>
-      <p className="rounded-xl border border-line bg-panel px-4 py-3 text-sm leading-relaxed">
-        <strong className="font-medium">brifl is not on npm yet.</strong>{" "}
-        <span className="text-quiet">These steps will work after the first release.</span>
-      </p>
+      <ReleaseNote>These steps will work after the first release.</ReleaseNote>
 
       <Heading>Requirements</Heading>
       <Text>React 19. Tailwind CSS 4 is optional, because the package also has a ready-made stylesheet.</Text>

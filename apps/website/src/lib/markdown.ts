@@ -1,12 +1,23 @@
 import { getApi } from "./api";
-import { getCode } from "./examples";
-import { components, type ComponentPage } from "./pages";
+import { getCode } from "./code";
+import type { ComponentPage } from "./pages";
+import { siteUrl } from "./site";
 
 const code = (page: ComponentPage, file: string) => `\`\`\`tsx\n${getCode(page, file).source}\n\`\`\``;
 const cell = (text: string) => text.replaceAll("|", "\\|").replaceAll("\n", " ");
 
-/** A component's page as Markdown, for people who paste it into an AI assistant. */
-export function getMarkdown(page: ComponentPage) {
+/** Turns a link such as `/button` or `/form#field` into one that works outside the website. */
+export type LinkTo = (slug: string, hash: string) => string;
+
+const linkToSite: LinkTo = (slug, hash) => `${siteUrl}/${slug}.md${hash}`;
+
+/** Text from `pages.ts`, with its links to other pages replaced. */
+export function replaceLinks(text: string, linkTo: LinkTo) {
+  return text.replaceAll(/\]\(\/([\w-]+)(#[\w-]+)?\)/g, (_, slug: string, hash = "") => `](${linkTo(slug, hash)})`);
+}
+
+/** A component's page as Markdown, for AI assistants. */
+export function getMarkdown(page: ComponentPage, linkTo = linkToSite) {
   const blocks = [
     `# ${page.title}`,
     page.description,
@@ -35,6 +46,7 @@ export function getMarkdown(page: ComponentPage) {
   if (page.baseUi) {
     blocks.push(`Built on Base UI: https://base-ui.com/react/components/${page.baseUi}.md`);
   }
+  blocks.push(getOtherProps(page));
   for (const { name, description, props } of getApi(page)) {
     blocks.push(`### ${name}`, description);
     if (props.length === 0) continue;
@@ -49,11 +61,11 @@ export function getMarkdown(page: ComponentPage) {
       ].join("\n"),
     );
   }
-  return `${blocks.join("\n\n")}\n`;
+  return `${replaceLinks(blocks.join("\n\n"), linkTo)}\n`;
 }
 
-/** The index that AI assistants look for at /llms.txt. */
-export function getLlmsIndex(summary: string) {
-  const links = components.map(({ slug, title, description }) => `- [${title}](/${slug}.md): ${description}`);
-  return `# brifl design system\n\n> ${summary}\n\n## Components\n\n${links.join("\n")}\n`;
+function getOtherProps({ baseUi, otherProps }: ComponentPage) {
+  if (otherProps === "none") return "The tables list every prop.";
+  if (baseUi && !otherProps) return "The tables list the props that brifl adds. Props of the Base UI component work too.";
+  return "The tables list the props that brifl adds. Other props go to the HTML element.";
 }

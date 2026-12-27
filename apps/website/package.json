@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
+    "build:docs": "vite build --ssr src/entry-docs.ts --outDir dist-docs && node scripts/package-docs.mjs",
     "build:preview": "vite build --mode preview",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json"

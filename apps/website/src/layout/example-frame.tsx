@@ -13,7 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import { type ComponentProps, type ComponentType, Fragment, useEffect, useRef, useState } from "react";
 
-import type { Code } from "../lib/examples";
+import type { Code } from "../lib/code";
 import type { Accessibility } from "../lib/pages";
 import { AccessibilityPanel } from "./accessibility-panel";
 import { CopyButton, HighlightedCode } from "./code-block";

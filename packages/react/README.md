@@ -27,6 +27,10 @@ export default function CreateBrief() {
 
 It needs React 19. See [the documentation](https://brifl-design-system.vercel.app) for every component.
 
+## AI assistants
+
+The documentation is in this package as Markdown, in `dist/docs/README.md`. To teach your assistant how to use it, run `npx skills add ouzozcn/brifl-design-system`.
+
 ## License
 
 MIT

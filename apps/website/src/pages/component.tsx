@@ -8,8 +8,9 @@ import { KeyList } from "../layout/key-list";
 import { InlineCode, linkStyle, RichText } from "../layout/rich-text";
 import type { TocItem } from "../layout/table-of-contents";
 import { getApi } from "../lib/api";
+import { getCode } from "../lib/code";
 import { useCopy } from "../lib/copy";
-import { getCode, getPreview, getPreviewPath } from "../lib/examples";
+import { getPreview, getPreviewPath } from "../lib/examples";
 import { getMarkdown } from "../lib/markdown";
 import type { ComponentPage as Page } from "../lib/pages";
 
