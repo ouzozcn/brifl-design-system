@@ -2,7 +2,11 @@
 
 React components for the brifl design system, built with Tailwind CSS and [Base UI](https://base-ui.com), starting from [shadcn/ui](https://ui.shadcn.com).
 
-> In development. Nothing is published to npm yet. Button and the everyday controls (fields, choices, tags, avatars and more) are ready to review.
+```sh
+npm install @brifl/react @phosphor-icons/react
+```
+
+[The documentation](https://brifl-design-system.vercel.app) covers setup and every component. Versions before 1.0 can have breaking changes, which the [changelog](packages/react/CHANGELOG.md) lists.
 
 | Package | Contents |
 | --- | --- |
