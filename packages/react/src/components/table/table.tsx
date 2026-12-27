@@ -19,7 +19,7 @@ export function Table({ className, ...props }: TableProps): ReactElement {
 export type TableHeaderProps = ComponentProps<"thead">;
 
 export function TableHeader({ className, ...props }: TableHeaderProps): ReactElement {
-  return <thead data-slot="table-header" {...props} className={cn("bg-muted/50", className)} />;
+  return <thead data-slot="table-header" {...props} className={cn("border-b border-border bg-muted", className)} />;
 }
 
 export type TableBodyProps = ComponentProps<"tbody">;
@@ -39,7 +39,7 @@ export function TableRow({ selected, className, ...props }: TableRowProps): Reac
       data-slot="table-row"
       data-selected={selected ? "" : undefined}
       {...props}
-      className={cn("data-selected:bg-accent", className)}
+      className={cn("border-b border-border last:border-0 hover:bg-muted/50 data-selected:bg-accent", className)}
     />
   );
 }
@@ -54,7 +54,7 @@ export function TableHead({ className, ...props }: TableHeadProps): ReactElement
       data-slot="table-head"
       {...props}
       className={cn(
-        "h-12 px-3 text-left font-medium whitespace-nowrap text-muted-foreground first:pl-4 last:pr-4",
+        "h-10 px-3 text-left text-xs font-medium whitespace-nowrap text-muted-foreground first:pl-4 last:pr-4",
         className,
       )}
     />
@@ -65,6 +65,6 @@ export type TableCellProps = ComponentProps<"td">;
 
 export function TableCell({ className, ...props }: TableCellProps): ReactElement {
   return (
-    <td data-slot="table-cell" {...props} className={cn("h-16 px-3 first:pl-4 last:pr-4", className)} />
+    <td data-slot="table-cell" {...props} className={cn("h-14 px-3 first:pl-4 last:pr-4", className)} />
   );
 }

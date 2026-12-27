@@ -72,7 +72,7 @@ export const Primary: Story = {
   play: async ({ canvas }) => {
     onSelect.mockClear();
     const trigger = canvas.getByRole("button", { name: "Select an option" });
-    await expect(trigger.offsetHeight).toBe(48);
+    await expect(trigger.offsetHeight).toBe(40);
     await userEvent.tab();
     await userEvent.keyboard("{ArrowDown}");
     const menu = await screen.findByRole("menu");
@@ -230,6 +230,8 @@ export const Actions: Story = {
     await waitFor(() => expect(share).toHaveFocus());
     await userEvent.click(screen.getByRole("menuitem", { name: "Delete" }));
     await expect(onSelect).toHaveBeenCalledExactlyOnceWith("delete");
+    // The accessibility check runs next, so let the closing animation end first.
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
   },
 };
 

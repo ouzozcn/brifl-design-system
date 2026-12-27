@@ -31,7 +31,7 @@ export const Default: Story = {
   ),
   play: async ({ canvas }) => {
     const brief = canvas.getByRole("tab", { name: "Brief" });
-    await expect(brief.offsetHeight).toBe(36);
+    await expect(brief.offsetHeight).toBe(32);
     await userEvent.tab();
     await expect(brief).toHaveFocus();
     await userEvent.keyboard("{ArrowRight}{Enter}");

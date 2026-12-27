@@ -5,9 +5,9 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 export type EmptyVariant = "no-data" | "no-access" | "missing";
 
 const icons = {
-  "no-data": <FileIcon weight="fill" />,
-  "no-access": <LockKeyIcon weight="fill" />,
-  missing: <PuzzlePieceIcon weight="fill" />,
+  "no-data": <FileIcon />,
+  "no-access": <LockKeyIcon />,
+  missing: <PuzzlePieceIcon />,
 } satisfies Record<EmptyVariant, ReactNode>;
 
 export interface EmptyProps extends ComponentProps<"div"> {
@@ -35,11 +35,11 @@ export function Empty({
       {...props}
       className={cn("flex flex-col items-center gap-4 text-center font-brifl", className)}
     >
-      <div className="flex flex-col items-center gap-2">
-        <span aria-hidden className="flex text-disabled-foreground/50 [&_svg]:size-20">
+      <div className="flex flex-col items-center gap-3">
+        <span aria-hidden className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground [&_svg]:size-7">
           {icon ?? icons[variant]}
         </span>
-        <div className="text-base leading-tight text-placeholder">{children}</div>
+        <div className="text-sm leading-normal text-muted-foreground">{children}</div>
       </div>
       {action}
     </div>

@@ -41,16 +41,16 @@ export function Progress({
       data-status={status}
       getAriaValueText={getValueText(statusLabel)}
       {...props}
-      className={cn("flex w-full items-center gap-2 font-brifl text-base leading-tight text-foreground", className)}
+      className={cn("flex w-full items-center gap-2 font-brifl text-sm leading-tight text-foreground", className)}
     >
-      <BaseProgress.Track className="h-3 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
+      <BaseProgress.Track className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-border">
         <BaseProgress.Indicator
           className={cn(
             "h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none forced-colors:bg-[Highlight]",
             "data-indeterminate:w-1/3 data-indeterminate:animate-brifl-slide",
-            status === "progress" && "bg-info",
-            status === "success" && "bg-success",
-            status === "failure" && "bg-destructive",
+            status === "progress" && "bg-primary",
+            status === "success" && "bg-success-strong",
+            status === "failure" && "bg-destructive-strong",
           )}
         />
       </BaseProgress.Track>
@@ -59,8 +59,8 @@ export function Progress({
       ) : (
         status === "progress" && <BaseProgress.Value className="shrink-0 tabular-nums empty:hidden" />
       )}
-      {status === "success" && <CheckCircleIcon aria-hidden size={24} className="shrink-0 text-success" />}
-      {status === "failure" && <XCircleIcon aria-hidden size={24} className="shrink-0 text-destructive" />}
+      {status === "success" && <CheckCircleIcon aria-hidden size={20} className="shrink-0 text-success-strong" />}
+      {status === "failure" && <XCircleIcon aria-hidden size={20} className="shrink-0 text-destructive-strong" />}
     </BaseProgress.Root>
   );
 }
@@ -89,7 +89,7 @@ export function ProgressCircle({
       max={max}
       {...props}
       className={cn(
-        "relative flex size-30 items-center justify-center font-brifl text-base leading-tight text-foreground",
+        "relative flex size-30 items-center justify-center font-brifl text-sm leading-tight text-foreground",
         className,
       )}
     >
@@ -103,7 +103,7 @@ export function ProgressCircle({
           value === null && "animate-spin motion-reduce:animate-none",
         )}
       >
-        <circle cx={60} cy={60} r={56} className="stroke-muted" />
+        <circle cx={60} cy={60} r={56} className="stroke-border" />
         {percent > 0 && (
           <circle
             cx={60}
@@ -114,9 +114,9 @@ export function ProgressCircle({
             strokeLinecap={percent < 100 ? "round" : "butt"}
             className={cn(
               "transition-[stroke-dasharray] duration-300 motion-reduce:transition-none",
-              status === "progress" && "stroke-info",
-              status === "success" && "stroke-success",
-              status === "failure" && "stroke-destructive",
+              status === "progress" && "stroke-primary",
+              status === "success" && "stroke-success-strong",
+              status === "failure" && "stroke-destructive-strong",
             )}
           />
         )}
@@ -124,8 +124,8 @@ export function ProgressCircle({
       {children ??
         {
           progress: <BaseProgress.Value className="tabular-nums" />,
-          success: <CheckIcon aria-hidden className="size-1/4 text-success" />,
-          failure: <XIcon aria-hidden className="size-1/4 text-destructive" />,
+          success: <CheckIcon aria-hidden className="size-1/4 text-success-strong" />,
+          failure: <XIcon aria-hidden className="size-1/4 text-destructive-strong" />,
         }[status]}
     </BaseProgress.Root>
   );

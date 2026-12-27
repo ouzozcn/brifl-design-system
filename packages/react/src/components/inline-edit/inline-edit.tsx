@@ -21,7 +21,7 @@ export interface InlineEditProps {
    * cancels.
    */
   buttons?: boolean;
-  /** `md` is 48 px high. `sm` fits in a line of text or a ChoiceField. */
+  /** `md` is 40 px high. `sm` fits in a line of text or a ChoiceField. */
   size?: "md" | "sm";
   disabled?: boolean;
   maxLength?: number;
@@ -78,11 +78,11 @@ export function InlineEdit({
         disabled={disabled}
         onClick={() => setDraft(value)}
         className={cn(
-          "max-w-full cursor-text truncate rounded-md border border-transparent text-left font-brifl text-base leading-tight text-foreground",
+          "max-w-full cursor-text truncate rounded-lg border border-transparent text-left font-brifl text-sm leading-tight text-foreground",
           "transition-colors not-disabled:hover:bg-accent motion-reduce:transition-none",
           "disabled:cursor-not-allowed disabled:text-muted-foreground",
           focusRing,
-          size === "md" ? "h-12 px-[15px]" : "h-7 rounded-sm px-[3px]",
+          size === "md" ? "h-10 px-[11px]" : "h-7 rounded-sm px-[3px]",
           !value && "text-placeholder",
           className,
         )}
@@ -125,7 +125,7 @@ export function InlineEdit({
   if (!showButtons) return field;
 
   const button = cn(
-    "flex size-10 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-accent motion-reduce:transition-none",
+    "flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-accent motion-reduce:transition-none",
     focusRing,
   );
   return (
@@ -138,7 +138,7 @@ export function InlineEdit({
           onClick={() => close(false, true)}
           className={cn(button, "text-destructive-strong")}
         >
-          <XIcon aria-hidden size={24} />
+          <XIcon aria-hidden size={20} />
         </button>
         <button
           type="button"
@@ -146,7 +146,7 @@ export function InlineEdit({
           onClick={() => close(true, true)}
           className={cn(button, "text-success-strong")}
         >
-          <CheckIcon aria-hidden size={24} />
+          <CheckIcon aria-hidden size={20} />
         </button>
       </div>
     </div>

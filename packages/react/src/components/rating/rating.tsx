@@ -102,7 +102,7 @@ export function Rating({
             onMouseEnter={locked ? undefined : () => setHovered(star)}
             className={cn(
               option,
-              lit ? "text-brifl-yellow data-disabled:opacity-60" : "text-input data-disabled:text-border",
+              lit ? "text-brifl-amber data-disabled:opacity-60" : "text-input data-disabled:text-border",
             )}
           >
             <StarIcon aria-hidden weight={lit && hovered === undefined ? "fill" : "regular"} />
@@ -116,9 +116,9 @@ export function Rating({
 export type EmojiRatingValue = "dislike" | "neutral" | "like";
 
 const emojis = [
-  { value: "dislike", icon: <SmileySadIcon aria-hidden />, on: "text-destructive", hover: "hover:text-destructive" },
-  { value: "neutral", icon: <SmileyMehIcon aria-hidden />, on: "text-warning", hover: "hover:text-warning" },
-  { value: "like", icon: <SmileyIcon aria-hidden />, on: "text-success", hover: "hover:text-success" },
+  { value: "dislike", icon: <SmileySadIcon aria-hidden />, on: "text-destructive-strong", hover: "hover:text-destructive-strong" },
+  { value: "neutral", icon: <SmileyMehIcon aria-hidden />, on: "text-warning-strong", hover: "hover:text-warning-strong" },
+  { value: "like", icon: <SmileyIcon aria-hidden />, on: "text-success-strong", hover: "hover:text-success-strong" },
 ] as const;
 
 const emojiLabels: Record<EmojiRatingValue, string> = { dislike: "Dislike", neutral: "Neutral", like: "Like" };
@@ -164,7 +164,7 @@ export function EmojiRating({
             option,
             value === emoji.value
               ? [emoji.on, "data-disabled:opacity-60"]
-              : [value || props.disabled ? "text-disabled-foreground/60" : "text-input", !locked && emoji.hover],
+              : [value || props.disabled ? "text-disabled-foreground" : "text-input", !locked && emoji.hover],
           )}
         >
           {emoji.icon}

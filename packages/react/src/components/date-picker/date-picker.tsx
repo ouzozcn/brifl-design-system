@@ -64,7 +64,7 @@ export function DatePicker({
       icon={<CalendarDotsIcon aria-hidden />}
       text={<PickerText filled={value !== null}>{value ? formatter.format(value) : placeholder}</PickerText>}
       popupLabel={placeholder}
-      popupClassName="p-[5px]"
+      popupClassName="p-[11px]"
       name={name}
       disabled={disabled}
       id={id}
@@ -135,7 +135,7 @@ export function DateRangePicker({
         </>
       }
       popupLabel={`${startPlaceholder}, ${endPlaceholder}`}
-      popupClassName="p-[5px]"
+      popupClassName="p-[11px]"
       name={name}
       disabled={disabled}
       id={id}
@@ -148,7 +148,7 @@ export function DateRangePicker({
         // The popup just opened, so the keyboard belongs in it.
         // oxlint-disable-next-line jsx-a11y/no-autofocus
         autoFocus
-        className="w-67"
+        className="w-72"
         value={value}
         onValueChange={(next) => {
           setOwnValue(next);

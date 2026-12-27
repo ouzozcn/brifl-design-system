@@ -33,7 +33,7 @@ const colors = {
   aqua: "bg-brifl-secondary-6 text-foreground",
   navy: "bg-brifl-secondary-7 text-white",
   violet: "bg-brifl-secondary-8 text-white",
-  coral: "bg-brifl-secondary-9 text-black",
+  coral: "bg-brifl-secondary-9 text-foreground",
   amber: "bg-brifl-secondary-10 text-foreground",
   ice: "bg-brifl-secondary-11 text-foreground",
   lemon: "bg-brifl-secondary-12 text-foreground",
@@ -42,13 +42,13 @@ const colors = {
 const colorNames = Object.keys(colors) as AvatarColor[];
 
 const circleVariants = cva(
-  "flex size-full items-center justify-center overflow-hidden rounded-full font-brifl leading-none font-normal select-none",
+  "flex size-full items-center justify-center overflow-hidden rounded-full font-brifl leading-none font-medium select-none",
   {
     variants: {
       size: {
-        sm: "text-xs [&_svg]:size-4",
-        md: "text-xl leading-none [&_svg]:size-6",
-        lg: "text-2xl leading-none [&_svg]:size-10",
+        sm: "text-[0.625rem] [&_svg]:size-4",
+        md: "text-sm leading-none [&_svg]:size-6",
+        lg: "text-lg leading-none [&_svg]:size-10",
       },
     },
   },
@@ -57,8 +57,8 @@ const circleVariants = cva(
 const sizes = { sm: "size-6", md: "size-10", lg: "size-14" } satisfies Record<AvatarSize, string>;
 
 const statuses = {
-  online: { label: "online", className: "right-0.5 bottom-0.5 bg-success" },
-  notification: { label: "new notification", className: "top-0.5 right-0.5 bg-destructive" },
+  online: { label: "online", className: "right-0 bottom-0 bg-success" },
+  notification: { label: "new notification", className: "top-0 right-0 bg-destructive" },
 } satisfies Record<AvatarStatus, { label: string; className: string }>;
 
 export interface AvatarProps extends Omit<ComponentProps<"span">, "color" | "children"> {
@@ -101,7 +101,7 @@ export function Avatar({
         data-slot="avatar-circle"
         className={cn(
           circleVariants({ size }),
-          size === "lg" && initials?.length === 1 && "text-4xl leading-none",
+          size === "lg" && initials?.length === 1 && "text-2xl leading-none",
           colors[color],
         )}
       >
@@ -116,8 +116,8 @@ export function Avatar({
         <span
           data-slot="avatar-status"
           className={cn(
-            "absolute rounded-full ring-1 ring-background",
-            size === "lg" ? "size-3" : "size-2",
+            "absolute rounded-full ring-2 ring-background",
+            size === "lg" ? "size-3" : size === "md" ? "size-2.5" : "size-1.5",
             statuses[status].className,
           )}
         />
@@ -149,8 +149,8 @@ export function AvatarGroup({
       data-slot="avatar-group"
       {...props}
       className={cn(
-        "flex w-fit *:ring-1 *:ring-background",
-        size === "sm" ? "-space-x-2" : size === "md" ? "-space-x-3" : "-space-x-4",
+        "flex w-fit *:ring-2 *:ring-background",
+        size === "sm" ? "-space-x-1" : size === "md" ? "-space-x-2" : "-space-x-3",
         className,
       )}
     >
@@ -160,7 +160,7 @@ export function AvatarGroup({
           data-slot="avatar-group-count"
           className={cn("relative inline-flex shrink-0 rounded-full", sizes[size])}
         >
-          <span className={cn(circleVariants({ size }), "bg-muted text-muted-foreground", size === "md" && "text-base")}>
+          <span className={cn(circleVariants({ size }), "bg-muted text-muted-foreground", size === "md" && "text-sm")}>
             +{hidden}
           </span>
         </span>

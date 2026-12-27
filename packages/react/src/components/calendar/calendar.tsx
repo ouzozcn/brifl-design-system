@@ -68,8 +68,8 @@ const YearLabelsContext = createContext(defaultLabels);
 const classNames = {
   months: "relative",
   month_grid: "w-full border-collapse",
-  weekday: "h-7 text-xs font-normal text-muted-foreground",
-  day: "h-7 bg-clip-padding border-y-2 border-transparent p-0 text-center text-xs",
+  weekday: "h-9 text-xs font-normal text-muted-foreground",
+  day: "h-9 bg-clip-padding border-y-2 border-transparent p-0 text-center text-sm",
   // The days in between form one bar per week.
   range_middle: "bg-accent-strong",
   range_start: "not-[.range-end]:bg-linear-to-r from-transparent from-50% to-accent-strong to-50%",
@@ -91,19 +91,19 @@ function MonthCaption({ calendarMonth }: MonthCaptionProps) {
   return (
     <div className="flex h-9 items-center">
       <CaptionButton label={labels.previousYear} onClick={previousMonth && (() => moveYear(-1))}>
-        <CaretDoubleLeftIcon aria-hidden size={14} weight="bold" />
+        <CaretDoubleLeftIcon aria-hidden size={16} weight="bold" />
       </CaptionButton>
       <CaptionButton label={labels.previousMonth} onClick={previousMonth && (() => goToMonth(previousMonth))}>
-        <CaretLeftIcon aria-hidden size={14} weight="bold" />
+        <CaretLeftIcon aria-hidden size={16} weight="bold" />
       </CaptionButton>
-      <span aria-live="polite" className="flex-1 text-center text-base leading-tight">
+      <span aria-live="polite" className="flex-1 text-center text-sm leading-tight font-medium">
         {formatters.formatCaption(calendarMonth.date)}
       </span>
       <CaptionButton label={labels.nextMonth} onClick={nextMonth && (() => goToMonth(nextMonth))}>
-        <CaretRightIcon aria-hidden size={14} weight="bold" />
+        <CaretRightIcon aria-hidden size={16} weight="bold" />
       </CaptionButton>
       <CaptionButton label={labels.nextYear} onClick={nextMonth && (() => moveYear(1))}>
-        <CaretDoubleRightIcon aria-hidden size={14} weight="bold" />
+        <CaretDoubleRightIcon aria-hidden size={16} weight="bold" />
       </CaptionButton>
     </div>
   );
@@ -125,7 +125,7 @@ function CaptionButton({
       aria-disabled={!onClick || undefined}
       onClick={onClick}
       className={cn(
-        "flex size-6 cursor-pointer items-center justify-center rounded-sm text-placeholder hover:bg-accent hover:text-foreground",
+        "flex size-8 cursor-pointer items-center justify-center rounded-sm text-placeholder hover:bg-accent hover:text-foreground",
         "aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-disabled-foreground",
         focusRing,
         "outline-offset-0",
@@ -148,7 +148,7 @@ function DayButton({ day, modifiers, ...props }: DayButtonProps) {
       {...props}
       data-day={day.isoDate}
       className={cn(
-        "inline-flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-sm tabular-nums",
+        "inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-md tabular-nums",
         "disabled:cursor-not-allowed",
         focusRing,
         "outline-offset-0",
@@ -222,7 +222,7 @@ export function Calendar(props: CalendarProps): ReactElement {
   };
 
   return (
-    <div data-slot="calendar" className={cn("w-62 font-brifl text-foreground", className)}>
+    <div data-slot="calendar" className={cn("w-72 font-brifl text-foreground", className)}>
       <YearLabelsContext value={labels}>
         {props.mode === "range" ? (
           <DayPicker

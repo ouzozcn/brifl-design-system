@@ -36,18 +36,18 @@ export function Comment({
       aria-labelledby={id}
       data-slot="comment"
       {...props}
-      className={cn("flex w-full gap-4 font-brifl text-foreground", className)}
+      className={cn("flex w-full gap-3 font-brifl text-foreground", className)}
     >
       {avatar && <div className="shrink-0">{avatar}</div>}
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
         <header>
-          <div className="flex flex-wrap items-baseline gap-x-4">
-            <span id={id} className="text-xl leading-tight">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span id={id} className="text-sm leading-tight font-medium">
               {author}
             </span>
-            {detail && <span className="text-sm leading-tight text-muted-foreground">{detail}</span>}
+            {detail && <span className="text-xs leading-tight text-muted-foreground">{detail}</span>}
           </div>
-          {time && <div className="text-sm leading-tight text-muted-foreground">{time}</div>}
+          {time && <div className="mt-0.5 text-xs leading-tight text-muted-foreground">{time}</div>}
         </header>
         {children}
       </div>
@@ -62,7 +62,7 @@ export function CommentText({ className, ...props }: CommentTextProps): ReactEle
     <div
       data-slot="comment-text"
       {...props}
-      className={cn("text-base leading-tight wrap-anywhere [&_a]:text-info-strong [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-3 [&_a]:hover:decoration-2", className)}
+      className={cn("text-sm leading-normal wrap-anywhere [&_a]:text-primary [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-3 [&_a]:hover:decoration-2", className)}
     />
   );
 }
@@ -104,7 +104,7 @@ export function CommentLikeButton({
     >
       <HeartIcon
         aria-hidden
-        size={24}
+        size={20}
         className="group-data-pressed/like:text-destructive"
       />
       {count}
@@ -132,7 +132,7 @@ export function CommentReplyButton({
       {...props}
       className={cn(actionStyle, className)}
     >
-      <ChatTextIcon aria-hidden size={24} />
+      <ChatTextIcon aria-hidden size={20} />
       {count}
     </button>
   );
@@ -182,7 +182,7 @@ export function CommentReplyForm({
         autoFocus={autoFocus}
         value={text}
         onChange={(event) => setText(event.target.value)}
-        className="block min-h-25 w-full resize-y bg-transparent px-[15px] py-[15px] leading-normal outline-none placeholder:text-placeholder"
+        className="block min-h-20 w-full resize-y bg-transparent px-[11px] py-[9px] leading-normal outline-none placeholder:text-placeholder"
       />
       <div className="flex items-center gap-2 border-t border-border py-[5px] pr-[7px] pl-[7px]">
         {tools}
@@ -211,7 +211,7 @@ export function CommentReplies({
   return (
     <Collapsible.Root data-slot="comment-replies" {...props} className={cn("w-full", className)}>
       <Collapsible.Trigger
-        className={cn(actionStyle, "group/replies -mx-1 text-base leading-tight")}
+        className={cn(actionStyle, "group/replies -mx-1 text-sm leading-tight")}
       >
         <CaretDownIcon
           aria-hidden

@@ -57,7 +57,7 @@ export const Default: Story = {
         <ModalFooter>
           <ModalClose
             render={
-              <Button variant="text" className="text-muted-foreground">
+              <Button variant="text">
                 Skip
               </Button>
             }
@@ -105,7 +105,7 @@ export const Warning: Story = {
         <ModalFooter>
           <ModalClose
             render={
-              <Button variant="text" className="text-muted-foreground">
+              <Button variant="text">
                 Cancel
               </Button>
             }
@@ -121,7 +121,6 @@ export const Warning: Story = {
   },
 };
 
-/** The Delete button is a darker red than in Figma, so that its label is readable. */
 export const Danger: Story = {
   render: () => (
     <Modal defaultOpen>
@@ -135,7 +134,7 @@ export const Danger: Story = {
         <ModalFooter>
           <ModalClose
             render={
-              <Button variant="text" className="text-muted-foreground">
+              <Button variant="text">
                 Cancel
               </Button>
             }
@@ -167,7 +166,7 @@ export const WithForm: Story = {
           <ModalFooter>
             <ModalClose
               render={
-                <Button variant="text" className="text-muted-foreground">
+                <Button variant="text">
                   Cancel
                 </Button>
               }
@@ -209,7 +208,7 @@ export const WithMedia: Story = {
         <ModalFooter className="justify-center">
           <ModalClose
             render={
-              <Button variant="text" className="text-muted-foreground">
+              <Button variant="text">
                 Skip
               </Button>
             }

@@ -5,7 +5,7 @@ import type { ComponentProps, ReactElement } from "react";
 export type BadgeVariant = "default" | "primary" | "important" | "added" | "removed";
 
 const badgeVariants = cva(
-  "inline-flex h-3.75 min-w-3.75 items-center justify-center rounded-md px-1 font-brifl text-xs leading-none whitespace-nowrap tabular-nums",
+  "inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-brifl text-xs font-medium leading-none whitespace-nowrap tabular-nums",
   {
     variants: {
       variant: {

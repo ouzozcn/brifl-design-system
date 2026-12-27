@@ -33,10 +33,10 @@ export function AutocompleteInput({
       data-slot="autocomplete-input"
       className={cn(
         fieldBox,
-        "flex h-12 cursor-text items-center gap-1.5 pl-[15px]",
+        "flex h-10 cursor-text items-center gap-2 pl-[11px]",
         "not-focus-within:not-data-disabled:hover:bg-accent",
         "outline-1 outline-transparent focus-within:border-ring focus-within:outline-ring",
-        "data-invalid:border-destructive data-invalid:focus-within:outline-destructive",
+        "data-invalid:border-destructive-strong data-invalid:focus-within:outline-destructive-strong",
         "data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-disabled",
         className,
       )}
@@ -44,7 +44,7 @@ export function AutocompleteInput({
       {startIcon && <span className="flex shrink-0 text-placeholder [&_svg]:size-6">{startIcon}</span>}
       <BaseAutocomplete.Input
         {...props}
-        className="h-full min-w-0 flex-1 bg-transparent pr-[15px] outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-muted-foreground"
+        className="h-full min-w-0 flex-1 bg-transparent pr-[11px] outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-muted-foreground"
       />
     </BaseAutocomplete.InputGroup>
   );

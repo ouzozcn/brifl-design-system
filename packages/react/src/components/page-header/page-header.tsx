@@ -24,7 +24,7 @@ export function PageHeaderTitle({ className, children, ...props }: PageHeaderTit
     <h1
       data-slot="page-header-title"
       {...props}
-      className={cn("min-w-0 text-heading-3 wrap-break-word", className)}
+      className={cn("min-w-0 text-heading-4 wrap-break-word", className)}
     >
       {children}
     </h1>
@@ -39,7 +39,7 @@ export function PageHeaderActions({ className, ...props }: PageHeaderActionsProp
     <div
       data-slot="page-header-actions"
       {...props}
-      className={cn("flex flex-wrap items-center gap-4 sm:ml-auto", className)}
+      className={cn("flex flex-wrap items-center gap-2 sm:ml-auto", className)}
     />
   );
 }

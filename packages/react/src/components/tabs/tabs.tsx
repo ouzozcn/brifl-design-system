@@ -29,7 +29,7 @@ export function TabsList({ className, ...props }: TabsListProps): ReactElement {
       data-slot="tabs-list"
       {...props}
       className={cn(
-        "flex shrink-0 overflow-x-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:overflow-visible",
+        "flex w-fit max-w-full shrink-0 gap-1 overflow-x-auto rounded-lg bg-muted p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:overflow-visible",
         className,
       )}
     />
@@ -44,10 +44,10 @@ export function Tab({ className, ...props }: TabProps): ReactElement {
       data-slot="tab"
       {...props}
       className={cn(
-        "flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md px-4 text-base leading-tight whitespace-nowrap text-muted-foreground select-none",
+        "flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-md px-3 text-sm font-medium leading-tight whitespace-nowrap text-muted-foreground select-none",
         "transition-colors motion-reduce:transition-none",
-        "not-data-disabled:not-data-active:hover:bg-accent",
-        "data-active:bg-accent-strong data-active:text-accent-foreground",
+        "not-data-disabled:not-data-active:hover:text-foreground",
+        "data-active:bg-background data-active:text-accent-foreground data-active:shadow-raised",
         "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
         "[&_svg]:size-4 [&_svg]:shrink-0",
         focusRing,
@@ -67,7 +67,7 @@ export function TabPanel({ className, ...props }: TabPanelProps): ReactElement {
     <BaseTabs.Panel
       data-slot="tab-panel"
       {...props}
-      className={cn("min-w-0 flex-1 rounded-sm text-base leading-normal text-foreground", focusRing, className)}
+      className={cn("min-w-0 flex-1 rounded-sm text-sm leading-normal text-foreground", focusRing, className)}
     />
   );
 }

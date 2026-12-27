@@ -66,7 +66,7 @@ export const Default: Story = {
     onValueChange.mockClear();
     const trigger = canvas.getByRole("combobox", { name: "Field of design" });
     await expect(trigger).toHaveTextContent("Select an option");
-    await expect(trigger.offsetHeight).toBe(48);
+    await expect(trigger.offsetHeight).toBe(40);
 
     // Keyboard: open, type to find, choose.
     await userEvent.tab();
@@ -103,8 +103,8 @@ export const Opened: Story = {
     const text = option.querySelector("[data-slot=select-item-text]")!;
     const items = screen.getAllByRole("option");
     await waitFor(async () => {
-      await expect(popup.offsetHeight).toBe(252);
-      await expect(items[1]!.getBoundingClientRect().top - items[0]!.getBoundingClientRect().top).toBeCloseTo(40);
+      await expect(popup.offsetHeight).toBe(224);
+      await expect(items[1]!.getBoundingClientRect().top - items[0]!.getBoundingClientRect().top).toBeCloseTo(36);
       const box = trigger.getBoundingClientRect();
       const list = popup.getBoundingClientRect();
       await expect(Math.abs(list.top - box.bottom - 8)).toBeLessThanOrEqual(1);
@@ -160,7 +160,7 @@ export const Multiple: Story = {
   ),
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("combobox");
-    await expect(trigger.offsetHeight).toBe(48);
+    await expect(trigger.offsetHeight).toBe(40);
     await userEvent.click(trigger);
     await userEvent.click(await screen.findByRole("option", { name: "Graphic Design" }));
     await expect(trigger).toHaveTextContent("Product Design, Graphic Design");
@@ -190,7 +190,7 @@ export const MultipleWithCheckboxes: Story = {
   ),
   play: async () => {
     const option = await screen.findByRole("option", { name: "Industrial Design" });
-    await expect(option.offsetHeight).toBe(40);
+    await expect(option.offsetHeight).toBe(36);
     await userEvent.click(option);
     await expect(option).toHaveAttribute("aria-selected", "true");
     await userEvent.click(option);
@@ -276,6 +276,8 @@ export const WithSearch: Story = {
     await userEvent.clear(search);
     await userEvent.keyboard("canada{Enter}");
     await waitFor(() => expect(trigger).toHaveTextContent("Canada"));
+    // The accessibility check runs next, so let the closing animation end first.
+    await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
   },
 };
 

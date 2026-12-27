@@ -53,7 +53,7 @@ export function ModalContent({ className, ...props }: ModalContentProps): ReactE
           data-slot="modal-content"
           {...props}
           className={cn(
-            "flex max-h-full w-full max-w-200 flex-col overflow-hidden rounded-md bg-popover font-brifl text-base leading-tight text-popover-foreground shadow-soft outline-none forced-colors:border",
+            "flex max-h-full w-full max-w-120 flex-col overflow-hidden rounded-xl bg-popover font-brifl text-sm leading-normal text-popover-foreground shadow-dialog outline-none forced-colors:border",
             "transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
             className,
           )}
@@ -73,12 +73,12 @@ export function ModalHeader({ status, children, className, ...props }: ModalHead
     <div
       data-slot="modal-header"
       {...props}
-      className={cn("flex shrink-0 items-center gap-2 border-b border-border px-4 py-[15px]", className)}
+      className={cn("flex shrink-0 items-center gap-2.5 px-6 pt-6", className)}
     >
       {status && (
         <WarningCircleIcon
           aria-hidden
-          className={cn("size-6 shrink-0", status === "warning" ? "text-warning" : "text-destructive")}
+          className={cn("size-6 shrink-0", status === "warning" ? "text-warning-strong" : "text-destructive-strong")}
         />
       )}
       {children}
@@ -94,7 +94,7 @@ export function ModalTitle({ className, ...props }: ModalTitleProps): ReactEleme
     <BaseDialog.Title
       data-slot="modal-title"
       {...props}
-      className={cn("text-heading-4", className)}
+      className={cn("text-lg leading-tight font-medium", className)}
     />
   );
 }
@@ -116,7 +116,7 @@ export function ModalBody({ className, ...props }: ComponentProps<"div">): React
     <div
       data-slot="modal-body"
       {...props}
-      className={cn("flex min-h-0 flex-col gap-5 overflow-y-auto p-4", className)}
+      className={cn("flex min-h-0 flex-col gap-5 overflow-y-auto px-6 pt-4 pb-1 last:pb-6 -outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring", className)}
     />
   );
 }
@@ -125,7 +125,7 @@ export type ModalDescriptionProps = WithClassName<BaseDialog.Description.Props>;
 
 /** Text that screen readers read when the modal opens. */
 export function ModalDescription({ className, ...props }: ModalDescriptionProps): ReactElement {
-  return <BaseDialog.Description data-slot="modal-description" {...props} className={className} />;
+  return <BaseDialog.Description data-slot="modal-description" {...props} className={cn("text-muted-foreground", className)} />;
 }
 
 export function ModalFooter({ className, ...props }: ComponentProps<"div">): ReactElement {
@@ -133,7 +133,7 @@ export function ModalFooter({ className, ...props }: ComponentProps<"div">): Rea
     <div
       data-slot="modal-footer"
       {...props}
-      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-4 px-4 pt-2.5 pb-4", className)}
+      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-3 px-6 pt-5 pb-6", className)}
     />
   );
 }

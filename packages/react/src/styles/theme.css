@@ -14,33 +14,34 @@
 :root {
   /* Surfaces and text */
   --background: #ffffff;
-  --foreground: #313131;
+  --foreground: #1b2130;
   --card: #ffffff;
-  --card-foreground: #313131;
+  --card-foreground: #1b2130;
   --popover: #ffffff;
-  --popover-foreground: #313131;
-  --muted: #f3f3f3;
-  --muted-foreground: #5a5a5a;
+  --popover-foreground: #1b2130;
+  --muted: #f2f4f8;
+  --muted-foreground: #545c6e;
 
   /* Actions */
   --primary: #1f4fde;
   --primary-hover: #193fb2;
-  --primary-active-border: #0984e3;
+  --primary-active-border: #0f2c85;
   --primary-foreground: #ffffff;
   --secondary: #ffffff;
-  --secondary-foreground: #1f4fde;
-  --accent: rgb(233 237 252 / 50%);
-  --accent-active: #d2dcf8;
-  --accent-strong: #e9edfc;
+  --secondary-foreground: #1b2130;
+  --accent: #eef2fd;
+  --accent-active: #dbe4fb;
+  --accent-strong: #e4ebfd;
   --accent-foreground: #1f4fde;
-  --disabled: #f3f3f3;
-  --disabled-foreground: #aaaaaa;
+  --disabled: #f2f4f8;
+  --disabled-foreground: #9aa1b0;
 
   /* Lines. `border` is decorative; `input` outlines controls and needs 3:1 contrast. */
-  --border: #e4e4e4;
-  --input: #8b8b8b;
+  --border: #e1e5ec;
+  --border-strong: #c8ceda;
+  --input: #858d9e;
   --ring: #1f4fde;
-  --placeholder: #6d6d6d;
+  --placeholder: #666e80;
 
   /*
    * Status. The base color is the 2019 original, for fills and icons.
@@ -82,6 +83,7 @@
   --color-disabled: var(--disabled);
   --color-disabled-foreground: var(--disabled-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-placeholder: var(--placeholder);
@@ -100,8 +102,10 @@
 }
 
 @theme static {
-  /* The soft shadow of dashboard cards and tooltips. */
-  --shadow-soft: 0 4px 16px rgb(49 49 49 / 10%);
+  /* Three heights above the page: a card, a list or tooltip, and a dialog. */
+  --shadow-raised: 0 1px 2px rgb(27 33 48 / 6%);
+  --shadow-soft: 0 1px 2px rgb(27 33 48 / 6%), 0 8px 24px rgb(27 33 48 / 12%);
+  --shadow-dialog: 0 2px 6px rgb(27 33 48 / 8%), 0 24px 64px rgb(27 33 48 / 24%);
 
   /* The full palette from the Figma Color page. */
   --color-brifl-blue: #1f4fde;
@@ -112,6 +116,24 @@
   --color-brifl-purple: #5f27cd;
   --color-brifl-pink: #f368e0;
   --color-brifl-yellow: #fed330;
+  /* Pale tints of the palette, each with a dark shade that is readable as text on it. For tags. */
+  --color-brifl-orange-subtle: #ffedcf;
+  --color-brifl-orange-strong: #7a4a00;
+  --color-brifl-purple-subtle: #ece4fb;
+  --color-brifl-purple-strong: #4f1fb0;
+  --color-brifl-pink-subtle: #fde3fa;
+  --color-brifl-pink-strong: #8d1c7d;
+  --color-brifl-yellow-subtle: #fdf2c4;
+  --color-brifl-yellow-strong: #685200;
+  --color-brifl-sky-subtle: #dff0fd;
+  --color-brifl-sky-strong: #045a9c;
+  --color-brifl-green-subtle: #d9f7e5;
+  --color-brifl-green-strong: #04663a;
+  --color-brifl-red-subtle: #ffe1e4;
+  --color-brifl-red-strong: #b00d2c;
+  /* Filled stars. */
+  --color-brifl-amber: #e59500;
+
   --color-brifl-secondary-1: #60a3bc;
   --color-brifl-secondary-2: #4a69bd;
   --color-brifl-secondary-3: #f8c291;
@@ -140,8 +162,8 @@
 
   /*
    * Headings, with the line heights from the Figma Typography page.
-   * Smaller text uses Tailwind's own sizes, which match Figma: text-xl 20, text-base 16,
-   * text-sm 14, text-xs 12. So do its corners: rounded-sm 4, rounded-md 6, rounded-xl 12.
+   * Smaller text uses Tailwind's own sizes, which match its type scale: text-xl 20, text-base 16,
+   * text-sm 14, text-xs 12. So do its corners: rounded-sm 4. Small parts use rounded-md 6, controls rounded-lg 8, and panels rounded-xl 12.
    */
   --text-heading-1: 3rem;
   --text-heading-1--line-height: 3.5rem;

@@ -48,14 +48,14 @@ export function CodeInput({
     <div
       data-slot="code-input"
       className={cn(
-        "w-full overflow-hidden rounded-md bg-brifl-secondary-7 font-brifl text-base leading-tight text-white",
+        "w-full overflow-hidden rounded-lg bg-brifl-secondary-7 font-brifl text-sm leading-tight text-white",
         "outline-2 outline-offset-2 outline-transparent has-[textarea:focus-visible]:outline-ring",
         disabled && "opacity-60",
         className,
       )}
     >
       {header && (
-        <div className="flex min-h-14 items-center justify-between gap-4 border-b border-white/50 px-4">{header}</div>
+        <div className="flex min-h-12 items-center justify-between gap-4 border-b border-white/50 px-4">{header}</div>
       )}
       <div className="flex max-h-120 overflow-auto py-3">
         <div aria-hidden className="sticky left-0 z-1 w-12 shrink-0 bg-inherit pl-4 text-white/70 select-none">

@@ -107,7 +107,7 @@ export function ColumnList({
   };
 
   return (
-    <div data-slot="column-list" className={cn("w-full font-brifl text-base leading-tight", className)}>
+    <div data-slot="column-list" className={cn("w-full font-brifl text-sm leading-tight", className)}>
       <ul ref={list}>
         {columns.map(({ id, label, visible, locked = false }) => (
           <li
@@ -127,7 +127,7 @@ export function ColumnList({
                 "outline-offset-0",
               )}
             >
-              <DotsSixVerticalIcon aria-hidden size={24} />
+              <DotsSixVerticalIcon aria-hidden size={20} />
             </button>
             {/* The switch is a control inside the label, which names it. */}
             <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 has-data-disabled:cursor-not-allowed">

@@ -39,6 +39,17 @@ const groups: { title: string; description: string; colors: [token: string, name
     ],
   },
   {
+    title: "Tints",
+    description: "Pale backgrounds for tags. Each has a darker shade for the text on it.",
+    colors: ["orange", "purple", "pink", "yellow", "sky", "green", "red"].flatMap((name): [string, string][] => {
+      const label = name[0]!.toUpperCase() + name.slice(1);
+      return [
+        [`color-brifl-${name}-subtle`, `${label} tint`],
+        [`color-brifl-${name}-strong`, `${label} text`],
+      ];
+    }),
+  },
+  {
     title: "Secondary colors",
     description: "For avatars, card strips and charts.",
     colors: Array.from({ length: 12 }, (_, index) => [`color-brifl-secondary-${index + 1}`, `Secondary ${index + 1}`]),

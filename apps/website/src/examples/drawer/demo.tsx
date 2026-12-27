@@ -32,7 +32,7 @@ export default function DrawerDemo() {
         <DrawerFooter>
           <DrawerClose
             render={
-              <Button variant="text" className="text-muted-foreground">
+              <Button variant="text">
                 Cancel
               </Button>
             }

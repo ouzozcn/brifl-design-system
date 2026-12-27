@@ -15,7 +15,7 @@ export type BreadcrumbProps = ComponentProps<"nav">;
 export function Breadcrumb({ className, children, ...props }: BreadcrumbProps): ReactElement {
   return (
     <nav aria-label="Breadcrumb" data-slot="breadcrumb" {...props} className={cn("font-brifl", className)}>
-      <ol className="flex flex-wrap items-center gap-y-1 text-base leading-tight text-placeholder">{children}</ol>
+      <ol className="flex flex-wrap items-center gap-y-1 text-sm leading-tight text-muted-foreground">{children}</ol>
     </nav>
   );
 }
@@ -36,7 +36,7 @@ export function BreadcrumbItem({ className, ...props }: BreadcrumbItemProps): Re
   );
 }
 
-const crumb = "inline-flex min-w-0 items-center gap-1 rounded-sm [&_svg]:size-5 [&_svg]:shrink-0";
+const crumb = "inline-flex min-w-0 items-center gap-1 rounded-sm [&_svg]:size-4 [&_svg]:shrink-0";
 
 export interface BreadcrumbLinkProps extends ComponentProps<"a"> {
   /** Renders another element, for example a router link. */
@@ -66,7 +66,7 @@ export function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps): Re
       aria-current="page"
       data-slot="breadcrumb-page"
       {...props}
-      className={cn(crumb, "text-info-strong", className)}
+      className={cn(crumb, "font-medium text-foreground", className)}
     />
   );
 }

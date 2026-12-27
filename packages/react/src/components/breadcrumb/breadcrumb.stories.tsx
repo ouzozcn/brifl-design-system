@@ -1,6 +1,6 @@
 import { HouseIcon, PaintBrushIcon, PlanetIcon, SparkleIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, screen, userEvent } from "storybook/test";
+import { expect, screen, userEvent, waitFor } from "storybook/test";
 
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbMenuTrigger, BreadcrumbPage } from ".";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLinkItem } from "../dropdown-menu";
@@ -79,6 +79,8 @@ export const WithMenus: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Pages in between" }));
     await expect(await screen.findByRole("menuitem", { name: "Developer" })).toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
+    // The accessibility check runs next, so let the closing animation end first.
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
   },
 };
 

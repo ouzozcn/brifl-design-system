@@ -9,11 +9,11 @@ import { focusRing } from "../../lib/styles";
 import { SpinnerGraphic } from "../spinner/spinner-graphic";
 
 export type ButtonVariant = "primary" | "secondary" | "text" | "warning" | "destructive";
-export type ButtonSize = "md" | "sm";
+export type ButtonSize = "lg" | "md" | "sm";
 
 const buttonVariants = cva(
   [
-    "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent",
+    "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent",
     "font-brifl font-medium whitespace-nowrap select-none",
     "transition-colors motion-reduce:transition-none",
     focusRing,
@@ -31,13 +31,13 @@ const buttonVariants = cva(
           "data-disabled:bg-disabled",
         ],
         secondary: [
-          "border-primary text-secondary-foreground",
-          "not-data-disabled:hover:bg-accent not-data-disabled:active:bg-accent-active",
+          "border-border-strong bg-secondary text-secondary-foreground",
+          "not-data-disabled:hover:bg-muted not-data-disabled:active:bg-border",
           "data-disabled:border-border",
         ],
         text: [
           "text-secondary-foreground",
-          "not-data-disabled:hover:bg-accent not-data-disabled:active:bg-accent-active",
+          "not-data-disabled:hover:bg-muted not-data-disabled:active:bg-border",
         ],
         warning: [
           "bg-warning text-foreground",
@@ -50,16 +50,18 @@ const buttonVariants = cva(
           "data-disabled:bg-disabled",
         ],
       },
-      // Figma draws borders inside the button, so the padding is one pixel short of 16 and 8.
+      // The border is inside the button, so the padding is one pixel short.
       size: {
-        md: "h-11.25 px-[15px] text-xl leading-tight [&_svg]:size-6",
-        sm: "h-9 px-[7px] text-base leading-tight [&_svg]:size-4",
+        lg: "h-12 px-[19px] text-base leading-tight [&_svg]:size-5",
+        md: "h-10 px-[15px] text-sm leading-tight [&_svg]:size-5",
+        sm: "h-8 px-[11px] text-sm leading-tight [&_svg]:size-4",
       },
       iconOnly: { true: "px-0", false: "" },
     },
     compoundVariants: [
-      { iconOnly: true, size: "md", className: "w-11.25" },
-      { iconOnly: true, size: "sm", className: "w-9" },
+      { iconOnly: true, size: "lg", className: "w-12" },
+      { iconOnly: true, size: "md", className: "w-10" },
+      { iconOnly: true, size: "sm", className: "w-8" },
     ],
   },
 );
@@ -70,7 +72,7 @@ interface SharedProps extends Omit<ComponentProps<"button">, "children" | "class
    * `warning` and `destructive` confirm a risky step, usually in a Modal.
    */
   variant?: ButtonVariant;
-  /** `md` is 45 px high, `sm` is 36 px. */
+  /** `lg` is 48 px high, `md` is 40 px, `sm` is 32 px. */
   size?: ButtonSize;
   /** Shows a spinner and blocks clicks, while keeping the width and keyboard focus. */
   loading?: boolean;

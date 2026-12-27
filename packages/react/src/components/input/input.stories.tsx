@@ -1,7 +1,7 @@
 import { CopyIcon, GithubLogoIcon, MagnifyingGlassIcon, UserIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, fn, screen, userEvent } from "storybook/test";
+import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
 
 import {
   CharacterCount,
@@ -51,7 +51,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox");
-    await expect(input.getBoundingClientRect().height).toBe(48);
+    await expect(input.getBoundingClientRect().height).toBe(40);
     await userEvent.tab();
     await expect(input).toHaveFocus();
     await userEvent.keyboard("I am going to be a good title");
@@ -79,14 +79,14 @@ export const WithIcon: Story = {
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
-    // The icon starts 16 px from the edge and the text 46 px from it, as in Figma.
+    // The icon starts 12 px from the edge and the text 38 px from it.
     const group = canvas.getAllByRole("group")[0]!.getBoundingClientRect();
     const icon = canvasElement.querySelector("svg")!;
-    await expect(icon.getBoundingClientRect().left - group.left).toBe(16);
+    await expect(icon.getBoundingClientRect().left - group.left).toBe(12);
     const input = canvas.getByRole("textbox", { name: "Search" });
     const textStart =
       input.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(input).paddingLeft);
-    await expect(Math.abs(textStart - group.left - 46)).toBeLessThanOrEqual(1);
+    await expect(Math.abs(textStart - group.left - 38)).toBeLessThanOrEqual(1);
     await userEvent.click(icon);
     await expect(input).toHaveFocus();
   },
@@ -151,7 +151,9 @@ export const WithDropdownTabs: Story = {
     await userEvent.click(ending);
     await userEvent.click(await screen.findByRole("option", { name: ".org" }));
     await expect(ending).toHaveTextContent(".org");
-    await expect(canvas.getByRole("group").getBoundingClientRect().height).toBe(48);
+    await expect(canvas.getByRole("group").getBoundingClientRect().height).toBe(40);
+    // The accessibility check runs next, so let the closing animation end first.
+    await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
   },
 };
 
@@ -221,7 +223,7 @@ export const WithCharacterCount: Story = {
     await userEvent.type(canvas.getByRole("textbox", { name: "Title" }), "This title is far too long");
     await expect(canvas.getByText("20 / 20")).toBeVisible();
     const story = canvas.getByRole("textbox", { name: "Story" });
-    await expect(story.getBoundingClientRect().height).toBe(150);
+    await expect(story.getBoundingClientRect().height).toBe(96);
     await userEvent.type(story, "Once");
     await expect(canvas.getByText("4 / 240")).toBeVisible();
   },
@@ -245,7 +247,7 @@ export const Numbers: Story = {
   play: async ({ canvas }) => {
     const amount = canvas.getByRole("textbox", { name: "Amount" });
     const [increase] = canvas.getAllByRole("button", { name: "Increase" });
-    await expect(canvas.getAllByRole("group")[0]!.getBoundingClientRect().height).toBe(48);
+    await expect(canvas.getAllByRole("group")[0]!.getBoundingClientRect().height).toBe(40);
     await userEvent.click(increase!);
     await expect(onNumber).toHaveBeenLastCalledWith(679);
     await userEvent.click(amount);

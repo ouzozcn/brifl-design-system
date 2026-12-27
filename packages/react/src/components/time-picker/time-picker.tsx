@@ -90,7 +90,7 @@ export function TimePicker({
       id={id}
       aria-label={label}
       popupLabel={placeholder}
-      popupClassName="flex h-50 w-(--anchor-width) divide-x divide-border overflow-hidden p-0"
+      popupClassName="flex h-58 w-(--anchor-width) divide-x divide-border overflow-hidden p-0"
       className={cn("w-45", className)}
     >
         <Column
@@ -155,7 +155,7 @@ function Column({
           key={option.value}
           value={option.value}
           className={cn(
-            "flex h-6 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-sm px-1 text-xs tabular-nums select-none",
+            "flex h-8 min-w-10 shrink-0 cursor-pointer items-center justify-center rounded-sm px-2 text-sm tabular-nums select-none",
             "not-data-checked:hover:bg-accent-strong data-checked:bg-primary data-checked:text-primary-foreground",
             focusRing,
             "-outline-offset-2 data-checked:focus-visible:outline-primary-foreground",
@@ -171,5 +171,5 @@ function Column({
 /** Runs once, when the popup opens. */
 function scrollToChosen(column: HTMLElement | null) {
   const chosen = column?.querySelector<HTMLElement>("[data-checked]");
-  if (column && chosen) column.scrollTop = chosen.offsetTop - column.offsetTop - column.clientHeight / 2 + 12;
+  if (column && chosen) column.scrollTop = chosen.offsetTop - column.offsetTop - column.clientHeight / 2 + 16;
 }

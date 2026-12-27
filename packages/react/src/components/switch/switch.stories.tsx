@@ -12,12 +12,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The off color is darker than in Figma, so that the switch stands out from a white page. */
+/** The off color is dark enough that the switch stands out from a white page. */
 export const Off: Story = {
   play: async ({ args, canvas }) => {
     const toggle = canvas.getByRole("switch");
     const { width, height } = toggle.getBoundingClientRect();
-    await expect([width, height]).toEqual([48, 24]);
+    await expect([width, height]).toEqual([40, 24]);
     await userEvent.tab();
     await userEvent.keyboard(" ");
     await expect(toggle).toBeChecked();

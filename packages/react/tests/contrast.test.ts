@@ -35,6 +35,12 @@ describe("theme contrast", () => {
     ["secondary-foreground", "background"],
     ["accent-foreground", "accent-active"],
     ["accent-foreground", "accent-strong"],
+    ["primary-hover", "accent-strong"],
+    ["primary", "muted"],
+    ...["orange", "purple", "pink", "yellow", "sky", "green", "red"].map((color) => [
+      `color-brifl-${color}-strong`,
+      `color-brifl-${color}-subtle`,
+    ]),
     ...["success", "destructive", "warning", "info"].flatMap((status) => [
       [`${status}-strong`, "background"],
       [`${status}-strong`, `${status}-subtle`],

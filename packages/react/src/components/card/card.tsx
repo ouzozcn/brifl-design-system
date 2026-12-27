@@ -17,8 +17,8 @@ export function Card({ render, className, ...props }: CardProps): ReactElement {
       "data-slot": "card",
       ...props,
       className: cn(
-        "flex flex-col overflow-hidden rounded-md bg-card text-left font-brifl text-base leading-normal text-card-foreground shadow-soft forced-colors:border",
-        "[a&,button&]:cursor-pointer [a&,button&]:transition-shadow [a&,button&]:hover:shadow-lg",
+        "flex flex-col overflow-hidden rounded-xl border border-border bg-card text-left font-brifl text-sm leading-normal text-card-foreground shadow-raised",
+        "[a&,button&]:cursor-pointer [a&,button&]:transition-shadow [a&,button&]:hover:shadow-soft",
         "outline-2 outline-offset-2 outline-transparent focus-visible:outline-ring",
         className,
       ),

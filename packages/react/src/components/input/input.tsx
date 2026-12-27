@@ -16,10 +16,10 @@ export function Input({ className, ...props }: InputProps): ReactElement {
       {...props}
       className={cn(
         fieldBox,
-        "h-12 px-[15px] placeholder:text-placeholder",
-        "not-data-disabled:not-focus:hover:bg-accent",
+        "h-10 px-[11px] placeholder:text-placeholder",
+        "not-data-disabled:not-focus:hover:border-foreground/70",
         "outline-1 outline-transparent focus:border-ring focus:outline-ring",
-        "data-invalid:border-destructive data-invalid:focus:outline-destructive",
+        "data-invalid:border-destructive-strong data-invalid:focus:outline-destructive-strong",
         "data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-disabled data-disabled:text-muted-foreground",
         className,
       )}

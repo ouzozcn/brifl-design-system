@@ -67,7 +67,6 @@ export const WithDescription: Story = {
   },
 };
 
-/** The error text is a darker red than in Figma, so that it is readable. */
 export const Invalid: Story = {
   args: { invalid: true },
   render: (args) => (
@@ -124,7 +123,7 @@ export const Choices: Story = {
               <FieldLabel>
                 <Checkbox value="source" /> Source files
               </FieldLabel>
-              <FieldDescription className="pl-8">For example .ai, .psd or .fig</FieldDescription>
+              <FieldDescription className="pl-7">For example .ai, .psd or .fig</FieldDescription>
             </FieldItem>
           </CheckboxGroup>
         </Field>
@@ -223,7 +222,7 @@ export const BoxedChoices: Story = {
   ),
   play: async ({ canvas }) => {
     const text = canvas.getByText("You can select me and my friends");
-    await expect(text.getBoundingClientRect().height).toBe(48);
+    await expect(text.getBoundingClientRect().height).toBe(40);
     await userEvent.click(text);
     await expect(canvas.getByRole("checkbox", { name: "You can select me and my friends" })).toBeChecked();
     await userEvent.click(canvas.getByRole("button", { name: "Answer: Type answer" }));

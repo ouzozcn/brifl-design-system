@@ -87,16 +87,16 @@ export function Pagination({
       aria-label="Pagination"
       data-slot="pagination"
       {...props}
-      className={cn("flex flex-wrap items-center gap-2 font-brifl text-base leading-tight", className)}
+      className={cn("flex flex-wrap items-center gap-2 font-brifl text-sm leading-tight", className)}
     >
-      <ul className="flex flex-wrap items-center gap-2">
+      <ul className="flex flex-wrap items-center sm:gap-1">
         <li>{link(page - 1, previousLabel, <CaretLeftIcon aria-hidden size={16} weight="bold" />)}</li>
         {getPages(page, count).map((entry) => (
           <li key={entry}>
             {typeof entry === "number" ? (
               link(entry, getPageLabel(entry), entry, entry === page)
             ) : (
-              <span className="flex size-8 items-center justify-center text-foreground">
+              <span className="flex h-8 w-6 items-center justify-center text-foreground sm:w-8">
                 <DotsThreeIcon aria-hidden size={20} weight="bold" />
               </span>
             )}
@@ -129,11 +129,11 @@ function PageButton({
     "aria-label": label,
     "aria-current": current ? ("page" as const) : undefined,
     className: cn(
-      "flex h-8 min-w-8 items-center justify-center rounded-md border border-border bg-background px-1 text-foreground tabular-nums select-none",
+      "flex h-8 min-w-8 items-center justify-center rounded-md border border-transparent px-1 text-foreground tabular-nums select-none",
       "transition-colors motion-reduce:transition-none",
       focusRing,
-      disabled ? "cursor-not-allowed bg-disabled text-disabled-foreground" : "cursor-pointer hover:bg-accent",
-      current && !disabled && "border-primary text-primary",
+      disabled ? "cursor-not-allowed text-disabled-foreground" : "cursor-pointer hover:bg-muted",
+      current && !disabled && "bg-accent-strong font-medium text-primary",
     ),
   };
   if (href !== undefined && !disabled) {

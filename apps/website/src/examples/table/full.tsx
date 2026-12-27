@@ -43,7 +43,7 @@ const columns = column.columns([
     // This column always shows.
     enableHiding: false,
     cell: ({ getValue }) => (
-      <span className="flex items-center gap-2 text-base whitespace-nowrap">
+      <span className="flex items-center gap-2 whitespace-nowrap">
         <Avatar aria-hidden name={getValue()} />
         {getValue()}
       </span>

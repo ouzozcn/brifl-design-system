@@ -25,7 +25,7 @@ export default function DangerModal() {
         <ModalFooter>
           <ModalClose
             render={
-              <Button variant="text" className="text-muted-foreground">
+              <Button variant="text">
                 Cancel
               </Button>
             }

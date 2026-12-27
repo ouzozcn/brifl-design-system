@@ -8,13 +8,13 @@ export default function RadioWithHelp() {
           <FieldLabel>
             <Radio value="team" /> My team
           </FieldLabel>
-          <FieldDescription className="pl-8">Only people in your workspace.</FieldDescription>
+          <FieldDescription className="pl-7">Only people in your workspace.</FieldDescription>
         </FieldItem>
         <FieldItem>
           <FieldLabel>
             <Radio value="link" /> Anyone with the link
           </FieldLabel>
-          <FieldDescription className="pl-8">They do not need an account.</FieldDescription>
+          <FieldDescription className="pl-7">They do not need an account.</FieldDescription>
         </FieldItem>
       </RadioGroup>
     </Field>

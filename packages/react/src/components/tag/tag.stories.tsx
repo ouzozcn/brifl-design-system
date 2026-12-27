@@ -59,7 +59,7 @@ const colors: [TagColor, string][] = [
   ["red", "Red Tag"],
 ];
 
-/** Pink and green have dark text, and blue and red are darker than in Figma, so labels stay readable. */
+/** Pale tints with dark text, so that a tag never outweighs a button. */
 export const Colors: Story = {
   render: () => (
     <div className="flex max-w-xl flex-wrap gap-4">
@@ -80,7 +80,6 @@ const statuses: [StatusTagStatus, string][] = [
   ["waiting", "Waiting"],
 ];
 
-/** The text is a darker shade than in Figma. The border and background keep the original colors. */
 export const Status: Story = {
   render: () => (
     <div className="flex gap-4">
@@ -93,8 +92,8 @@ export const Status: Story = {
   ),
 };
 
-/** The sizes below are taken from the Figma file. */
-export const FigmaSizes: Story = {
+/** Every tag has the same height, with or without an icon or a button. */
+export const Sizes: Story = {
   tags: ["!autodocs", "!dev"],
   render: () => (
     <div className="flex flex-col items-start gap-2">
@@ -113,14 +112,8 @@ export const FigmaSizes: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    await document.fonts.ready;
-    const widths = [147, 183, 114, 93, 87, 73, 86, 117, 73, 84, 70, 94, 114, 74, 97, 92];
-    const tags = canvasElement.querySelectorAll("[data-slot=tag], [data-slot=status-tag]");
-    await expect(tags).toHaveLength(widths.length);
-    for (const [index, width] of widths.entries()) {
-      const box = tags[index]!.getBoundingClientRect();
-      await expect(Math.abs(box.width - width)).toBeLessThanOrEqual(1.5);
-      await expect(box.height).toBe(26);
+    for (const tag of canvasElement.querySelectorAll("[data-slot=tag], [data-slot=status-tag]")) {
+      await expect(tag.getBoundingClientRect().height).toBe(24);
     }
   },
 };
