@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, CheckIcon, CopyIcon, FileTextIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadSimpleIcon, FileTextIcon } from "@phosphor-icons/react";
 import type { ComponentProp } from "virtual:component-props";
 
 import { CodeBlock } from "../layout/code-block";
@@ -112,9 +112,14 @@ function Actions({ page }: { page: Page }) {
       </button>
       {/* The preview is one HTML file, so it has no Markdown files next to it. */}
       {import.meta.env.MODE !== "preview" && (
-        <a href={`/${page.slug}.md`} className={action}>
-          <FileTextIcon size={16} /> View as Markdown
-        </a>
+        <>
+          <a href={`/${page.slug}.md`} className={action}>
+            <FileTextIcon size={16} /> View as Markdown
+          </a>
+          <a href={`/${page.slug}.md`} download={`brifl-${page.slug}.md`} className={action}>
+            <DownloadSimpleIcon size={16} /> Download
+          </a>
+        </>
       )}
       {page.baseUi && (
         <a href={getBaseUiLink(page.baseUi)} className={action}>

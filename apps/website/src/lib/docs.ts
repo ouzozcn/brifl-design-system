@@ -10,8 +10,8 @@ import theme from "../snippets/theme.css?example-code";
 import usage from "../snippets/usage.tsx?example-code";
 import { getMarkdown, type LinkTo, replaceLinks } from "./markdown";
 import { type ComponentPage, components, foundations, getPage, guides, home, type PlainPage } from "./pages";
-import { isReleased, siteUrl } from "./site";
-import { getColor, palette, textStyles, themeGroups } from "./tokens";
+import { downloads, isReleased, siteUrl } from "./site";
+import { getColor, getShadow, palette, textStyles, themeGroups } from "./tokens";
 
 const css = ({ source }: { source: string }) => `\`\`\`css\n${source}\n\`\`\``;
 const tsx = ({ source }: { source: string }) => `\`\`\`tsx\n${source}\n\`\`\``;
@@ -122,14 +122,94 @@ const getPages = (linkTo: LinkTo) => [
   ...components.map((page) => [`${page.slug}.md`, getMarkdown(page, linkTo)] as const),
 ];
 
-/** For the website: an index, every page, and everything in one file. */
+/** The look of brifl without the React package, for designers who want a mockup from an assistant. */
+function getDesignGuide(linkTo: LinkTo) {
+  const blocks = [
+    "# brifl design guide",
+    "How brifl looks, and when to use each component. Use it to make mockups and prototypes in the brifl style, in HTML and CSS or in a design tool.",
+    "Do not import `@brifl/react` in a mockup, unless the project already has it. Draw the components with the values below. For production code, read the React documentation at " +
+      `${siteUrl}/llms.txt.`,
+    "## Principles",
+    [
+      "- Pages are white and calm. Blue marks the main action and what is selected. Use one main button per view.",
+      "- Use the status colors only for a status, with an icon or text that says the same.",
+      "- Text needs a contrast of at least 4.5:1. For text in a status color, use the `-strong` shade.",
+      "- Every field has a visible label above it. A placeholder is not a label.",
+      "- There is no dark theme.",
+      "- Icons are from Phosphor (https://phosphoricons.com), in the regular weight. They are 20 px in buttons and fields, and 16 px in small buttons.",
+    ].join("\n"),
+    "## Theme colors",
+    ...themeGroups.flatMap(({ title, tokens }) => [
+      `### ${title}`,
+      table(
+        ["Name", "Value", "Use"],
+        tokens.map(([name, use]) => [name, `\`${getColor(name)}\``, use]),
+      ),
+    ]),
+    "## Palette",
+    "For tags, avatars, illustrations and charts. Use the theme colors for everything else.",
+    ...palette
+      .filter(({ title }) => title !== "Readable shades")
+      .flatMap(({ title, description, colors }) => [
+        `### ${title}`,
+        description,
+        table(
+          ["Name", "Value"],
+          colors.map(([token, name]) => [name, `\`${getColor(token)}\``]),
+        ),
+      ]),
+    "## Typography",
+    "The typeface is Readex Pro, which is free on Google Fonts. Labels and buttons are 14 px with weight 500.",
+    table(
+      ["Style", "Size / line height", "Weight"],
+      textStyles.map(({ name, size, line, weight }) => [name, `${size} / ${line} px`, `${weight}`]),
+    ),
+    "## Shapes and sizes",
+    table(
+      ["Part", "Look"],
+      [
+        ["Button", "40 px high, 16 px padding at the sides, 8 px corners. Large is 48 px high, small is 32 px."],
+        ["Text field and select", "40 px high, 12 px padding at the sides, 8 px corners, 1 px `input` outline"],
+        ["Focus", "2 px `ring` outline, 2 px away from the control"],
+        ["Checkbox", "20 px, 5 px corners"],
+        ["Toggle", "40 × 24 px, fully round, with a white 20 px handle"],
+        ["Tag", "24 px high, 8 px padding at the sides, 6 px corners, 12 px text with weight 500"],
+        ["Tabs", "A `muted` bar with 8 px corners and 4 px padding. Tabs are 32 px high, and the open one is white."],
+        ["Card", "White, 12 px corners, 1 px `border` outline, raised shadow"],
+        ["Menu and popover", "White, 12 px corners, 1 px `border` outline, soft shadow. Rows are 36 px high."],
+        ["Modal", "Up to 480 px wide, 12 px corners, dialog shadow, on a page dimmed with 40% `foreground`"],
+        ["Table", "The header is 40 px high, on `muted`. Rows are 56 px high, with a `border` line between them."],
+      ],
+    ),
+    table(
+      ["Shadow", "CSS"],
+      ["raised", "soft", "dialog"].map((name) => [name, `\`${getShadow(name)}\``]),
+    ),
+    "## Components",
+    ...components.flatMap(({ title, description, guidelines }) => [
+      `### ${title}`,
+      description,
+      guidelines.map((text) => `- ${text}`).join("\n"),
+    ]),
+  ];
+  return `${replaceLinks(blocks.join("\n\n"), linkTo)}\n`;
+}
+
+/** For the website: an index, every page, and files with everything in one. */
 export function getSiteFiles(): Record<string, string> {
   const linkTo: LinkTo = (slug, hash) => `${siteUrl}/${slug}.md${hash}`;
   const pages = getPages(linkTo);
-  const full = `- [Everything in one file](${siteUrl}/llms-full.txt)`;
+  const full = [
+    `- [Everything in one file](${siteUrl}/llms-full.txt)`,
+    `- [Design guide](${siteUrl}/${downloads.design}): The look of brifl, for mockups without the React package.`,
+  ].join("\n");
+  const everything = [`${getIndex(linkTo)}\n`, ...pages.map(([, text]) => text)].join("\n---\n\n");
   return {
+    [downloads.everything]: everything,
+    [downloads.design]: getDesignGuide(linkTo),
+    [downloads.skill]: skill,
     "llms.txt": `${getIndex(linkTo)}\n\n## Optional\n\n${full}\n`,
-    "llms-full.txt": [`${getIndex(linkTo)}\n`, ...pages.map(([, text]) => text)].join("\n---\n\n"),
+    "llms-full.txt": everything,
     ...Object.fromEntries(pages),
   };
 }
