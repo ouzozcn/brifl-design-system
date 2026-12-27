@@ -62,7 +62,7 @@ export const guides: PlainPage[] = [
   {
     slug: "ai",
     title: "AI assistants",
-    description: "Set up Claude, Codex, Gemini and other assistants, so they write correct brifl code.",
+    description: "Help Claude, Codex, Gemini and other assistants design and build with brifl.",
   },
 ];
 

@@ -1,22 +1,46 @@
 import type { ReactNode } from "react";
+import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 
 import { CodeBlock, CopyButton } from "../layout/code-block";
 import { DocPage, Heading, ReleaseNote, Text } from "../layout/doc-page";
 import { InlineCode, linkStyle } from "../layout/rich-text";
+import { quietSiteButton } from "../layout/site-button";
 import type { TocItem } from "../layout/table-of-contents";
 import { getPage } from "../lib/pages";
-import { repository, siteUrl } from "../lib/site";
+import { downloads, repository, siteUrl } from "../lib/site";
 import agents from "../snippets/agents.md?example-code";
 
 const page = getPage("ai");
 
 const toc: TocItem[] = [
+  { title: "Download the files" },
   { title: "Install the skill" },
   { title: "Or add a note to your project" },
   { title: "In a chat app" },
   { title: "What assistants can read" },
 ];
+
+const downloadList = [
+  {
+    file: downloads.design,
+    title: "Design guide",
+    text: "Colors, type, sizes, and when to use each component. For mockups and prototypes, without React.",
+  },
+  {
+    file: downloads.everything,
+    title: "Full documentation",
+    text: "Every guide and component, with code examples and props. For working React code.",
+  },
+  {
+    file: downloads.skill,
+    title: "Skill",
+    text: "The rules of brifl. For assistants that take skills, when you do not use the command below.",
+  },
+];
+
+/** The shareable preview is one HTML file, so its links go to the website. */
+const filesUrl = import.meta.env.MODE === "preview" ? siteUrl : "";
 
 const files: [path: string, use: string][] = [
   ["/llms.txt", "The rules, and a list of every page"],
@@ -30,6 +54,35 @@ export function AiPage() {
       <ReleaseNote>
         Assistants can read these pages now. The code they write will run after the first release.
       </ReleaseNote>
+
+      <Heading>Download the files</Heading>
+      <Text>
+        You do not need a React app for this. Download a file, attach it to a chat in Claude, ChatGPT or Gemini, and ask
+        for what you want to make.
+      </Text>
+      <ul className="divide-y divide-line rounded-xl border border-line">
+        {downloadList.map(({ file, title, text }) => (
+          <li key={file} className="flex items-center justify-between gap-x-6 gap-y-3 p-4 max-sm:flex-col max-sm:items-start">
+            <div>
+              <h3 className="font-medium">{title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-pretty text-quiet">{text}</p>
+            </div>
+            <a
+              href={`${filesUrl}/${file}`}
+              download={file}
+              aria-label={`Download ${title}, ${file}`}
+              className={`${quietSiteButton} shrink-0 gap-2`}
+            >
+              <DownloadSimpleIcon size={16} /> {file}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 mb-4 max-w-2xl leading-relaxed text-pretty text-quiet">
+        For one component, open its page and choose <strong className="font-medium text-ink">Download</strong>. Then ask,
+        for example:
+      </p>
+      <Command>Design a settings page in the brifl style, using the attached guide</Command>
 
       <Heading>Install the skill</Heading>
       <Text>
@@ -63,8 +116,8 @@ export function AiPage() {
 
       <Heading>In a chat app</Heading>
       <Text>
-        Every component page has a <strong className="font-medium text-ink">Copy page</strong> button. Paste the page
-        into Claude, ChatGPT or Gemini, and ask your question below it. If the assistant can open links, start with this:
+        Without a file, use the <strong className="font-medium text-ink">Copy page</strong> button of a component. Paste
+        the page into Claude, ChatGPT or Gemini, and ask your question below it. If the assistant can open links, start with this:
       </Text>
       <Command>{`Read ${siteUrl}/llms.txt, then help me build a form with brifl.`}</Command>
 

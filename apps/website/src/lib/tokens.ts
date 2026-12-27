@@ -11,6 +11,13 @@ export function getColor(token: string) {
   return value;
 }
 
+/** A shadow from the library's theme, such as `raised`. */
+export function getShadow(name: string) {
+  const value = new RegExp(`--shadow-${name}:\\s*([^;]+);`).exec(themeCss)?.[1];
+  if (!value) throw new Error(`No shadow ${name} in the theme`);
+  return value;
+}
+
 /** The variables of the theme, for the Theming page. */
 export const themeGroups: { title: string; tokens: [name: string, use: string][] }[] = [
   {
