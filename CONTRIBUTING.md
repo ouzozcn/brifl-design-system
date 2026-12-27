@@ -4,10 +4,24 @@ The [README](README.md) covers setup and how to add a component.
 
 ## Pull requests
 
-1. Work on a branch and open a pull request to `main`.
+1. Work on a branch, [named by its type](#branch-names), and open a pull request to `main`.
 2. If you changed `@brifl/react` in a way its users will notice, run `pnpm changeset`. Pick the version bump, write one line for the changelog, and commit the file it creates.
 3. If you changed the package's source but nothing its users will notice, run `pnpm changeset --empty` and commit that file.
 4. Merge when the **Vercel** check passes.
+
+## Branch names
+
+Name a branch `<type>/<short-description>`, in lowercase words joined by hyphens.
+
+| Type | Use it for | Example |
+| --- | --- | --- |
+| `feat` | A new component, variant, prop or other feature | `feat/date-range-picker` |
+| `fix` | A bug or a visual flaw | `fix/modal-scroll` |
+| `docs` | Documentation only | `docs/theming-guide` |
+| `refactor` | Code changes that don't change behavior | `refactor/shared-popover` |
+| `test` | Tests only | `test/select-keyboard` |
+| `chore` | Dependencies, tooling and settings | `chore/update-storybook` |
+| `release` | A version release, named by its version number | `release/0.1.0` |
 
 ## Checks
 
@@ -38,13 +52,13 @@ Before 1.0, start the changeset of a breaking change with **Breaking:** and say 
 
 Nobody edits version numbers by hand.
 
-1. Make the release pull request. This sets the next version number and writes the changelog.
+1. Make the release pull request. This sets the next version number and writes the changelog. Run `pnpm changeset status --verbose` to see the next version, and use it in place of `0.1.0` below.
    ```sh
    git switch main && git pull
-   git switch -c release/next
+   git switch -c release/0.1.0
    pnpm changeset version
    git add -A && git commit -m "Release"
-   git push -u origin release/next
+   git push -u origin release/0.1.0
    ```
 2. Merge it.
 3. Publish. This runs every check, publishes to npm, and pushes a tag such as `@brifl/react@0.1.0`.
