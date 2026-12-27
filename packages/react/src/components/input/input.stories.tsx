@@ -259,7 +259,7 @@ export const Numbers: Story = {
 /** The colors come from the highlighter that you pass. This one only knows tags and texts in quotes. */
 function highlightHtml(code: string) {
   return code.split(/(<\/?[\w]+|"[^"]*")/g).map((part, index) => {
-    if (part.startsWith("<")) return <span key={index} className="text-brifl-secondary-5">{part}</span>;
+    if (part.startsWith("<")) return <span key={index} className="text-[#f8b4cc]">{part}</span>;
     if (part.startsWith('"')) return <span key={index} className="text-brifl-secondary-4">{part}</span>;
     return part;
   });

@@ -42,7 +42,7 @@ export function Range<Value extends number | readonly number[]>({
               className={cn(
                 "size-5 rounded-full border-2 border-primary bg-background shadow-soft",
                 "transition-colors hover:border-primary data-dragging:border-primary motion-reduce:transition-none",
-                "outline-2 outline-offset-2 outline-transparent has-[:focus-visible]:border-primary has-[:focus-visible]:outline-ring",
+                "outline-offset-2 has-[:focus-visible]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring",
                 "data-disabled:border-disabled-foreground",
               )}
             />

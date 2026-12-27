@@ -19,6 +19,8 @@ const statuses = {
   info: { box: "border-info/40 bg-info-subtle", color: "text-info-strong", icon: <InfoIcon weight="fill" aria-hidden /> },
 } satisfies Record<BannerStatus, { box: string; color: string; icon: ReactNode }>;
 
+const statusLabels: Record<BannerStatus, string> = { success: "Success", error: "Error", warning: "Warning", info: "Information" };
+
 export interface BannerProps extends Omit<ComponentProps<"div">, "title"> {
   status?: BannerStatus;
   /** A heading above the message. It takes more space, so keep the message under 240 characters. */
@@ -27,6 +29,8 @@ export interface BannerProps extends Omit<ComponentProps<"div">, "title"> {
   actions?: ReactNode;
   /** Adds a close button. Remove the banner when it is called. */
   onClose?: () => void;
+  /** What screen readers hear before the message, instead of the icon. */
+  statusLabel?: string;
   /** Names the close button. */
   closeLabel?: string;
 }
@@ -37,6 +41,7 @@ export function Banner({
   title,
   actions,
   onClose,
+  statusLabel = statusLabels[status],
   closeLabel = "Close",
   className,
   children,
@@ -56,7 +61,10 @@ export function Banner({
         className,
       )}
     >
-      <span className={cn("shrink-0 [&_svg]:size-5", color)}>{icon}</span>
+      <span className={cn("relative shrink-0 [&_svg]:size-5", color)}>
+        {icon}
+        <span className="sr-only">{statusLabel}</span>
+      </span>
       <div className="flex min-w-0 flex-1 basis-40 flex-col gap-0.5">
         {title && <p className="font-medium">{title}</p>}
         <div>{children}</div>

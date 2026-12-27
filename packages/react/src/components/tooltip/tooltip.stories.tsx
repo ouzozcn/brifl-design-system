@@ -27,6 +27,7 @@ export const Default: Story = {
     const tooltip = await screen.findByText("A tooltip provides simple explanations");
     await waitFor(() => expect(tooltip).toBeVisible());
     await expect(tooltip.offsetHeight).toBe(30);
+    await expect(document.activeElement).toHaveAccessibleDescription("A tooltip provides simple explanations");
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(tooltip).not.toBeInTheDocument());
   },
@@ -46,7 +47,7 @@ export const Sides: Story = {
   ),
 };
 
-/** An icon button still needs its own `aria-label`. Screen readers do not read the tooltip. */
+/** An icon button still needs its own `aria-label`. The tooltip is only read after it. */
 export const OnIconButton: Story = {
   args: {
     content: "Share results",

@@ -73,7 +73,8 @@ export const WithJumper: Story = {
     const field = canvas.getByRole("textbox", { name: "Go to page" });
     await userEvent.type(field, "4{Enter}");
     await expect(canvas.getByRole("button", { name: "Page 4" })).toHaveAttribute("aria-current", "page");
-    await userEvent.type(field, "9{Enter}");
+    await userEvent.type(field, "9");
+    await userEvent.click(canvas.getByRole("button", { name: "Go" }));
     await expect(canvas.getByRole("button", { name: "Page 5" })).toHaveAttribute("aria-current", "page");
   },
 };

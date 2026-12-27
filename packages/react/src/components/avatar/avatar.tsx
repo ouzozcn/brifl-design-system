@@ -24,8 +24,9 @@ export type AvatarColor =
   | "lemon";
 
 // The secondary palette from Figma, each with the text color that stays readable on it.
+// No text color is readable enough on its teal and coral, so those two are a lighter and a darker shade.
 const colors = {
-  teal: "bg-brifl-secondary-1 text-foreground",
+  teal: "bg-brifl-teal text-foreground",
   indigo: "bg-brifl-secondary-2 text-white",
   peach: "bg-brifl-secondary-3 text-foreground",
   lime: "bg-brifl-secondary-4 text-foreground",
@@ -33,7 +34,7 @@ const colors = {
   aqua: "bg-brifl-secondary-6 text-foreground",
   navy: "bg-brifl-secondary-7 text-white",
   violet: "bg-brifl-secondary-8 text-white",
-  coral: "bg-brifl-secondary-9 text-foreground",
+  coral: "bg-brifl-coral text-white",
   amber: "bg-brifl-secondary-10 text-foreground",
   ice: "bg-brifl-secondary-11 text-foreground",
   lemon: "bg-brifl-secondary-12 text-foreground",
@@ -57,7 +58,7 @@ const circleVariants = cva(
 const sizes = { sm: "size-6", md: "size-10", lg: "size-14" } satisfies Record<AvatarSize, string>;
 
 const statuses = {
-  online: { label: "online", className: "right-0 bottom-0 bg-success" },
+  online: { label: "online", className: "right-0 bottom-0 bg-success-strong" },
   notification: { label: "new notification", className: "top-0 right-0 bg-destructive" },
 } satisfies Record<AvatarStatus, { label: string; className: string }>;
 

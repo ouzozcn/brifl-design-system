@@ -18,7 +18,7 @@ export function Input({ className, ...props }: InputProps): ReactElement {
         fieldBox,
         "h-10 px-[11px] placeholder:text-placeholder",
         "not-data-disabled:not-focus:hover:border-foreground/70",
-        "outline-1 outline-transparent focus:border-ring focus:outline-ring",
+        "focus:border-ring focus:outline-1 focus:outline-ring",
         "data-invalid:border-destructive-strong data-invalid:focus:outline-destructive-strong",
         "data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-disabled data-disabled:text-muted-foreground",
         className,

@@ -1,6 +1,6 @@
 import { ChatDotsIcon, PlusIcon, ShareNetworkIcon } from "@phosphor-icons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent } from "storybook/test";
+import { expect, fn, userEvent, waitFor } from "storybook/test";
 
 import { Button, type ButtonSize, IconButton } from ".";
 
@@ -112,6 +112,7 @@ export const Loading: Story = {
     await expect(args.onClick).not.toHaveBeenCalled();
     await expect(submitted).not.toHaveBeenCalled();
     await expect(button).toHaveAttribute("aria-busy", "true");
+    await waitFor(() => expect(document.querySelector("[data-slot=announcer]")).toHaveTextContent("Loading"));
   },
 };
 

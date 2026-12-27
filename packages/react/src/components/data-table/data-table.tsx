@@ -30,8 +30,9 @@ import {
   useTable,
 } from "@tanstack/react-table";
 import { cn } from "cn";
-import type { ReactElement, ReactNode } from "react";
+import { type ReactElement, type ReactNode, useEffect } from "react";
 
+import { announce } from "../../lib/announce";
 import { focusRing } from "../../lib/styles";
 import { IconButton } from "../button";
 import { Checkbox } from "../checkbox";
@@ -279,6 +280,8 @@ function DataTableColumnSettings<Data extends RowData>({
 export interface DataTableSearchProps<Data extends RowData> {
   table: DataTableInstance<Data>;
   placeholder?: string;
+  /** What screen readers hear after a search. */
+  getResultLabel?: (count: number) => string;
   className?: string;
 }
 
@@ -286,8 +289,18 @@ export interface DataTableSearchProps<Data extends RowData> {
 export function DataTableSearch<Data extends RowData>({
   table,
   placeholder = "Search",
+  getResultLabel = (count) => (count === 1 ? "1 result" : `${count} results`),
   className,
 }: DataTableSearchProps<Data>): ReactElement {
+  const text = (table.state.globalFilter as string | undefined) ?? "";
+  const message = text ? getResultLabel(table.getFilteredRowModel().rows.length) : "";
+  useEffect(() => {
+    if (!message) return;
+    // Waits until people stop typing.
+    const timer = setTimeout(() => announce(message), 500);
+    return () => clearTimeout(timer);
+  }, [message]);
+
   return (
     <InputGroup className={cn("max-w-120", className)}>
       <InputGroupAddon>
@@ -297,8 +310,8 @@ export function DataTableSearch<Data extends RowData>({
         type="search"
         aria-label={placeholder}
         placeholder={placeholder}
-        value={(table.state.globalFilter as string | undefined) ?? ""}
-        onValueChange={(text) => table.setGlobalFilter(text)}
+        value={text}
+        onValueChange={(next) => table.setGlobalFilter(next)}
       />
     </InputGroup>
   );

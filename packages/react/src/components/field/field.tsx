@@ -3,8 +3,9 @@
 import { Field as BaseField } from "@base-ui/react/field";
 import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
 import { Form as BaseForm } from "@base-ui/react/form";
+import { CheckCircleIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 import type { WithClassName } from "../../lib/types";
 
@@ -16,19 +17,33 @@ export function Form({ className, ...props }: FormProps): ReactElement {
 }
 
 export interface FieldProps extends WithClassName<BaseField.Root.Props> {
-  /** Gives the control a green outline, for example once a username is confirmed as free. */
+  /** Gives the control a green outline and a note below it, for example once a username is confirmed as free. */
   success?: boolean;
+  /** The note below a successful control. */
+  successMessage?: ReactNode;
 }
 
 /** Connects a control with its label, help text and error. */
-export function Field({ success, className, ...props }: FieldProps): ReactElement {
+export function Field({ success, successMessage = "Looks good", className, children, ...props }: FieldProps): ReactElement {
   return (
     <BaseField.Root
       data-slot="field"
       data-success={success ? "" : undefined}
       {...props}
       className={cn("group/field flex w-full flex-col gap-1.5 font-brifl", className)}
-    />
+    >
+      {children}
+      {success && (
+        // A description, so that screen readers read it with the control.
+        <BaseField.Description
+          data-slot="field-success"
+          className="flex items-center gap-1 text-xs leading-normal text-success-strong"
+        >
+          <CheckCircleIcon aria-hidden size={16} weight="fill" className="shrink-0" />
+          {successMessage}
+        </BaseField.Description>
+      )}
+    </BaseField.Root>
   );
 }
 

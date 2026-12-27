@@ -21,7 +21,7 @@ export function InputGroup({ className, ...props }: InputGroupProps): ReactEleme
         fieldBox,
         "group/input-group flex h-10 items-stretch overflow-hidden",
         "not-focus-within:not-has-[input[data-disabled]]:hover:border-foreground/70",
-        "outline-1 outline-transparent has-[input:focus]:border-ring has-[input:focus]:outline-ring",
+        "has-[input:focus]:border-ring has-[input:focus]:outline-1 has-[input:focus]:outline-ring",
         "has-[input[data-invalid]]:border-destructive-strong has-[input[data-invalid]:focus]:outline-destructive-strong",
         "has-[input[data-disabled]]:border-border has-[input[data-disabled]]:bg-disabled",
         className,
@@ -38,7 +38,7 @@ export function InputGroupInput({ className, ...props }: InputGroupInputProps): 
       {...props}
       className={cn(
         // The group draws the box, so the input inside it has none.
-        "h-full min-w-0 flex-1 rounded-none border-0 bg-transparent outline-0 not-data-disabled:not-focus:hover:bg-transparent",
+        "h-full min-w-0 flex-1 rounded-none border-0 bg-transparent focus:outline-0 not-data-disabled:not-focus:hover:bg-transparent",
         "[[data-variant=plain]+&]:pl-1.5",
         className,
       )}

@@ -157,6 +157,7 @@ function Column({
           className={cn(
             "flex h-8 min-w-10 pointer-coarse:h-11 shrink-0 cursor-pointer items-center justify-center rounded-sm px-2 text-sm tabular-nums select-none",
             "not-data-checked:hover:bg-accent-strong data-checked:bg-primary data-checked:text-primary-foreground",
+            "forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:text-[HighlightText] forced-colors:data-checked:forced-color-adjust-none",
             focusRing,
             "-outline-offset-2 data-checked:focus-visible:outline-primary-foreground",
           )}

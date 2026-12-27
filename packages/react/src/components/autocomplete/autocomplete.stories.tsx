@@ -47,7 +47,10 @@ export const Default: Story = {
     await expect(input.closest("[data-slot]")!.getBoundingClientRect().height).toBe(40);
     await userEvent.type(input, "de");
     await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(5));
-    await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    // The focus stays in the field, so the row needs its own ring.
+    await expect(getComputedStyle(screen.getByRole("option", { name: "Developer" }), "::before").outlineStyle).toBe("solid");
+    await userEvent.keyboard("{Enter}");
     await expect(input).toHaveValue("Developer");
     await userEvent.clear(input);
     await userEvent.type(input, "Astronaut");

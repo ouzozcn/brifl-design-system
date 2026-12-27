@@ -103,11 +103,8 @@ export function CommentLikeButton({
       {...props}
       className={cn(actionStyle, "group/like", className)}
     >
-      <HeartIcon
-        aria-hidden
-        size={20}
-        className="group-data-pressed/like:text-destructive"
-      />
+      <HeartIcon aria-hidden size={20} className="group-data-pressed/like:hidden" />
+      <HeartIcon aria-hidden size={20} weight="fill" className="hidden text-destructive group-data-pressed/like:block" />
       {count}
     </Toggle>
   );
@@ -172,7 +169,7 @@ export function CommentReplyForm({
       }}
       className={cn(
         fieldBox,
-        "overflow-hidden outline-1 outline-transparent has-[textarea:focus]:border-ring has-[textarea:focus]:outline-ring",
+        "overflow-hidden has-[textarea:focus]:border-ring has-[textarea:focus]:outline-1 has-[textarea:focus]:outline-ring",
         className,
       )}
     >

@@ -37,7 +37,7 @@ export function NumberInput({
         className={cn(
           fieldBox,
           "group/number flex h-10 overflow-hidden not-data-disabled:hover:border-foreground/70",
-          "outline-1 outline-transparent focus-within:border-ring focus-within:outline-ring",
+          "focus-within:border-ring focus-within:outline-1 focus-within:outline-ring",
           "data-invalid:border-destructive-strong data-invalid:focus-within:outline-destructive-strong",
           "data-disabled:border-border data-disabled:bg-disabled data-disabled:text-muted-foreground",
         )}

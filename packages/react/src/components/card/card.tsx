@@ -19,7 +19,7 @@ export function Card({ render, className, ...props }: CardProps): ReactElement {
       className: cn(
         "flex flex-col overflow-hidden rounded-xl border border-border bg-card text-left font-brifl text-sm leading-normal text-card-foreground shadow-raised",
         "[a&,button&]:cursor-pointer [a&,button&]:transition-shadow [a&,button&]:hover:shadow-soft",
-        "outline-2 outline-offset-2 outline-transparent focus-visible:outline-ring",
+        "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring",
         className,
       ),
     } as Record<string, unknown>,

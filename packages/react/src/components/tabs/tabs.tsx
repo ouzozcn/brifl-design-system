@@ -44,16 +44,16 @@ export function Tab({ className, ...props }: TabProps): ReactElement {
       data-slot="tab"
       {...props}
       className={cn(
-        "flex h-8 shrink-0 cursor-pointer pointer-coarse:h-10 items-center gap-2 rounded-md px-3 text-sm font-medium leading-tight whitespace-nowrap text-muted-foreground select-none",
+        "flex h-8 shrink-0 cursor-pointer pointer-coarse:h-10 items-center gap-2 rounded-md border border-transparent px-[11px] text-sm font-medium leading-tight whitespace-nowrap text-muted-foreground select-none",
         "transition-colors motion-reduce:transition-none",
         "not-data-disabled:not-data-active:hover:text-foreground",
-        "data-active:bg-background data-active:text-accent-foreground data-active:shadow-raised",
+        "data-active:border-input data-active:bg-background data-active:text-accent-foreground data-active:shadow-raised",
         "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
         "[&_svg]:size-4 [&_svg]:shrink-0",
         focusRing,
         // The list scrolls, so a ring outside the tab would be cut off.
         "-outline-offset-2",
-        "forced-colors:data-active:border",
+        "forced-colors:data-active:bg-[Highlight] forced-colors:data-active:text-[HighlightText] forced-colors:data-active:forced-color-adjust-none",
         className,
       )}
     />

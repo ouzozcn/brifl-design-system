@@ -3,8 +3,9 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import { type ComponentProps, type ReactElement, type ReactNode, useEffect } from "react";
 
+import { announce } from "../../lib/announce";
 import { focusRing } from "../../lib/styles";
 import { SpinnerGraphic } from "../spinner/spinner-graphic";
 
@@ -78,6 +79,8 @@ interface SharedProps extends Omit<ComponentProps<"button">, "children" | "class
   size?: ButtonSize;
   /** Shows a spinner and blocks clicks, while keeping the width and keyboard focus. */
   loading?: boolean;
+  /** What screen readers hear when loading starts. */
+  loadingLabel?: string;
   className?: string;
   /**
    * Renders another element with the button's look and behavior, for example a router link.
@@ -106,12 +109,17 @@ function ButtonRoot({
   variant = "primary",
   size = "md",
   loading = false,
+  loadingLabel = "Loading",
   disabled = false,
   iconOnly,
   className,
   children,
   ...props
 }: SharedProps & { children: ReactNode; iconOnly: boolean }) {
+  useEffect(() => {
+    if (loading) announce(loadingLabel);
+  }, [loading, loadingLabel]);
+
   return (
     <BaseButton
       data-slot="button"

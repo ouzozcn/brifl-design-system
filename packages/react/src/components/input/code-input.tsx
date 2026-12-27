@@ -50,7 +50,7 @@ export function CodeInput({
       data-slot="code-input"
       className={cn(
         "w-full overflow-hidden rounded-lg bg-brifl-secondary-7 font-brifl text-sm leading-tight text-white",
-        "outline-2 outline-offset-2 outline-transparent has-[textarea:focus-visible]:outline-ring",
+        "outline-offset-2 has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-ring",
         disabled && "opacity-60",
         className,
       )}

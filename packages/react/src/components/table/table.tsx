@@ -1,12 +1,37 @@
+"use client";
+
 import { cn } from "cn";
-import type { ComponentProps, ReactElement } from "react";
+import { type ComponentProps, type ReactElement, useEffect, useRef, useState } from "react";
+
+import { focusRing } from "../../lib/styles";
 
 export type TableProps = ComponentProps<"table">;
 
 /** The look of a table. It scrolls sideways when it is too wide. For sorting and paging, use DataTable. */
 export function Table({ className, ...props }: TableProps): ReactElement {
+  const container = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+
+  useEffect(() => {
+    const box = container.current;
+    if (!box) return;
+    const observer = new ResizeObserver(() => setScrolls(box.scrollWidth > box.clientWidth));
+    observer.observe(box);
+    if (box.firstElementChild) observer.observe(box.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+
+  const label = props["aria-label"];
+  const labelledBy = props["aria-labelledby"];
   return (
-    <div data-slot="table-container" className="relative w-full overflow-x-auto">
+    <div
+      ref={container}
+      data-slot="table-container"
+      // Not every browser lets the keyboard reach an area that scrolls.
+      {...(scrolls && { tabIndex: 0 })}
+      {...(scrolls && (label || labelledBy) && { role: "group", "aria-label": label, "aria-labelledby": labelledBy })}
+      className={cn("relative w-full overflow-x-auto", focusRing, "-outline-offset-2")}
+    >
       <table
         data-slot="table"
         {...props}
