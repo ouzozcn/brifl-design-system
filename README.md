@@ -40,7 +40,7 @@ The tests need a browser. Run `pnpm --filter @brifl/react exec playwright instal
 3. Give every variant and state from Figma a story. Behavior goes in the story's `play` function.
 4. Add its page to the website:
    - List it in `apps/website/src/lib/pages.ts`, with its guidelines, keyboard keys, examples and exported parts.
-   - In `apps/website/src/examples/<slug>/`, add `demo.tsx` (the first example, also shown in the component gallery), `usage.tsx` (the import and the smallest use) and one file per listed example.
+   - In `apps/website/src/examples/<slug>/`, add `demo.tsx` (the first example, also shown in the component gallery, with one instance of the component), `usage.tsx` (the import and the smallest use) and one file per listed example.
    - Prop tables, search, the sidebar and the Markdown version follow by themselves.
 5. Use theme colors such as `bg-primary`, not hex values.
 6. Take icons from `@phosphor-icons/react`. Leave the weight at `regular`, and use `bold` for icons of 16 px or smaller that a component draws itself. Those also need `aria-hidden`.
