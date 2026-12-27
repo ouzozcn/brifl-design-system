@@ -82,7 +82,7 @@ const getExample = (page: Page, file: string) => ({
   preview: getPreview(page, file),
   code: getCode(page, file),
   path: getPreviewPath(page, file),
-  accessibility: page.yourPart && { keyboard: page.keyboard ?? [], yourPart: page.yourPart },
+  accessibility: { keyboard: page.keyboard ?? [], yourPart: page.yourPart },
 });
 
 function getToc({ examples, keyboard, parts }: Page): TocItem[] {

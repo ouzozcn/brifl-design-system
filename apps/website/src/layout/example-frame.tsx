@@ -44,8 +44,7 @@ export function ExampleFrame({
   path: string;
   /** Names the example for screen readers. */
   title: string;
-  /** Adds the Accessibility tab. */
-  accessibility?: Accessibility;
+  accessibility: Accessibility;
   tall?: boolean;
 }) {
   const [tab, setTab] = useState<"preview" | "code" | "accessibility">("preview");
@@ -69,7 +68,7 @@ export function ExampleFrame({
           <Tabs.Tab value="code" className={`${segment} px-3 text-sm font-medium`}>
             Code
           </Tabs.Tab>
-          {accessibility && (
+          {hasPreviewPages && (
             <Tabs.Tab value="accessibility" className={`${segment} px-3 text-sm font-medium`}>
               Accessibility
             </Tabs.Tab>
@@ -123,13 +122,13 @@ export function ExampleFrame({
       >
         <HighlightedCode html={code.html} />
       </Tabs.Panel>
-      {accessibility && (
+      {hasPreviewPages && (
         <Tabs.Panel
           value="accessibility"
           tabIndex={-1}
           className={`${panel} bg-page ${tall ? "min-h-96" : "min-h-64"}`}
         >
-          <AccessibilityPanel preview={Preview} {...accessibility} />
+          <AccessibilityPanel path={path} title={title} {...accessibility} />
         </Tabs.Panel>
       )}
     </Tabs.Root>

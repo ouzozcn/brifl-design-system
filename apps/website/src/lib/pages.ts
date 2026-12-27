@@ -28,11 +28,8 @@ export interface ComponentPage extends PlainPage {
   /** What to know to use it well, one short sentence each. Names go between backticks. */
   guidelines: string[];
   keyboard?: [key: string, action: string][];
-  /**
-   * What the developer has to do to keep it accessible, one or two short sentences each.
-   * Adds the Accessibility tab to the examples, which also measures their buttons and links.
-   */
-  yourPart?: string[];
+  /** What the developer has to do to keep it accessible, for the Accessibility tab. One or two short sentences each. */
+  yourPart: string[];
   examples: Example[];
   /** Exported components, in the order of the API reference. */
   parts: Part[];
@@ -102,6 +99,10 @@ export const components: ComponentPage[] = [
       ["Enter", "Fills in the suggestion."],
       ["Esc", "Closes the list."],
     ],
+    yourPart: [
+      "Name the field with a visible label in [Field](/form), or an `aria-label`. The placeholder is not a label.",
+      "Do not count on people choosing a suggestion. They can type anything, so check the value and say what is wrong.",
+    ],
     parts: [
       "Autocomplete",
       { name: "AutocompleteInput", description: "The text field." },
@@ -123,6 +124,11 @@ export const components: ComponentPage[] = [
       "Without a photo, the avatar shows initials from `name` and picks a color that stays the same for that name.",
       "When the name is written next to the avatar, add `aria-hidden` so screen readers do not read it twice.",
     ],
+    yourPart: [
+      "Always pass `name`. Screen readers read it instead of the photo or initials.",
+      "Add `aria-hidden` when the name is written next to it, so it is not read twice.",
+      "Do not let the color of an avatar mean something, because not everyone sees the difference.",
+    ],
     parts: [{ name: "Avatar", description: "One person." }, "AvatarGroup"],
     examples: [
       { file: "variants", title: "Sizes and content", description: "A placeholder, initials or a photo, in three sizes." },
@@ -139,6 +145,10 @@ export const components: ComponentPage[] = [
       "Put it next to text that says what is counted. A number alone means little to a screen reader.",
       "Counts above `max` are shortened, such as 999+.",
     ],
+    yourPart: [
+      "Write what is counted next to it. A screen reader reads only the number.",
+      "When the count is on an icon button, put it in the button’s `aria-label`, such as “Messages, 12 unread”.",
+    ],
     parts: ["Badge"],
     examples: [{ file: "variants", title: "Variants" }],
   },
@@ -150,6 +160,15 @@ export const components: ComponentPage[] = [
       "Keep it to one sentence. Add a `title` only when people need more detail.",
       "Screen readers announce errors at once, and other messages when they are done speaking.",
       "`onClose` adds the close button. Your code removes the banner.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the buttons."],
+      ["Enter", "Activates the button."],
+    ],
+    yourPart: [
+      "Do not close it on a timer. People need different amounts of time to read.",
+      "Name the action in the button, such as “Undo”, so it makes sense without the message.",
+      "After people close it, move the focus to a sensible place if it was inside.",
     ],
     parts: ["Banner"],
     examples: [
@@ -165,6 +184,14 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Leave it out when there are only one or two levels.",
       "For links from a router, pass its component through `render` on `BreadcrumbLink`.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the next link."],
+      ["Enter", "Opens the page."],
+    ],
+    yourPart: [
+      "Use `BreadcrumbPage` for the current page. Screen readers then say where people are.",
+      "Give a menu of hidden pages an `aria-label` that says what is in it.",
     ],
     parts: [
       "Breadcrumb",
@@ -229,6 +256,15 @@ export const components: ComponentPage[] = [
       "Set the heading level with `render` on `CardTitle`, so it fits the page around it.",
       "When the whole card is a link, do not put buttons or other links inside it.",
     ],
+    keyboard: [
+      ["Tab", "Moves to the link or button."],
+      ["Enter", "Opens the link or activates the button."],
+    ],
+    yourPart: [
+      "Set the heading level with `render` on `CardTitle`, so the headings of the page stay in order.",
+      'Give buttons that repeat on every card a name of their own, such as `aria-label="Open Mobile App Design"`.',
+      "When the whole card is a link, keep its text short. Screen readers read all of it as the name.",
+    ],
     parts: [
       { name: "Card", description: "The box. `render` turns it into another element, such as a link." },
       "CardMedia",
@@ -251,6 +287,10 @@ export const components: ComponentPage[] = [
       "For a setting that applies at once, use a [Toggle](/toggle).",
     ],
     keyboard: [["Space", "Checks or clears the checkbox."]],
+    yourPart: [
+      "Give every checkbox a visible label. Wrap both in `FieldLabel`, so a click on the text works too.",
+      "Name a group of checkboxes with a `FieldsetLegend`.",
+    ],
     parts: [{ name: "Checkbox", description: "One option." }, "CheckboxGroup"],
     baseUi: "checkbox",
     examples: [
@@ -265,6 +305,16 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Links in `CommentText` get the brifl look, so a mention is a normal link.",
       "The component does not store anything. Save likes and replies in your own code.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the next button."],
+      ["Enter", "Likes the comment, or shows the replies."],
+      ["Space", "Does the same."],
+    ],
+    yourPart: [
+      "Pass the author’s name to `Avatar`, or hide the avatar when the name is next to it.",
+      "Set `autoFocus` on `CommentReplyForm`, so the focus moves into the form when it opens.",
+      "Write the time in words, such as “30 mins ago”, or add the full date in a `<time>`.",
     ],
     parts: [
       "Comment",
@@ -295,6 +345,11 @@ export const components: ComponentPage[] = [
       ["Enter", "Chooses the day."],
       ["Esc", "Closes the calendar."],
     ],
+    yourPart: [
+      "Name the field with a visible label in [Field](/form), or an `aria-label`.",
+      "When days are blocked, say which ones in the help text. People should not have to find out one by one.",
+      "Set `locale` to the language of the page, so days and months are read in it.",
+    ],
     parts: [
       "DatePicker",
       "DateRangePicker",
@@ -317,6 +372,9 @@ export const components: ComponentPage[] = [
     title: "Divider",
     description: "Separates content with a thin line.",
     guidelines: ["A vertical divider takes the height of its container, so give that container a height."],
+    yourPart: [
+      "Do not use it as the only sign that a new part starts. Add a heading when the part has a topic.",
+    ],
     parts: [{ name: "Divider", description: "The line, with an optional label in the middle." }],
     baseUi: "separator",
     examples: [{ file: "orientation", title: "Orientation" }],
@@ -333,6 +391,11 @@ export const components: ComponentPage[] = [
     keyboard: [
       ["Esc", "Closes the drawer."],
       ["Tab", "Moves through the drawer. Focus stays inside it."],
+    ],
+    yourPart: [
+      "Always add a `DrawerTitle`. Screen readers say it when the drawer opens.",
+      "Put a visible button in it that closes it. Not everyone can swipe.",
+      "Open it only when people ask for it, not by itself.",
     ],
     parts: [
       "Drawer",
@@ -362,6 +425,11 @@ export const components: ComponentPage[] = [
       ["↓ ↑", "Moves through the menu."],
       ["→ ←", "Opens and closes a submenu."],
       ["Esc", "Closes the menu."],
+    ],
+    yourPart: [
+      "Give the button text, or an `aria-label` when it only has an icon.",
+      "Say what happens in each item, such as “Delete brief”. Red alone does not say that something is lost.",
+      "Do not put fields in the menu. The arrow keys and letters move through it.",
     ],
     parts: [
       "DropdownMenu",
@@ -394,6 +462,10 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Say what is missing and, when people can do something about it, add an `action`.",
     ],
+    yourPart: [
+      "Say what is missing in the text. Screen readers skip the picture.",
+      'When a search or filter leaves nothing, announce it with `role="status"`, because the page changes without a sound.',
+    ],
     parts: ["Empty"],
     examples: [
       { file: "variants", title: "Variants" },
@@ -409,6 +481,17 @@ export const components: ComponentPage[] = [
       "`Field` links the label, help text and error to the control, so screen readers read them together.",
       "Errors show when the form is submitted. `match` picks the message for each kind of error.",
       "Pass errors from a server to `Form` through `errors`, by field name.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the next control."],
+      ["Enter", "Submits the form from a text field."],
+      ["Space", "Changes a checkbox, radio button or toggle."],
+    ],
+    yourPart: [
+      "Put every control in a `Field` with a `FieldLabel`, so its name, help text and error are read together.",
+      "Say in the error how to fix it, such as “Enter an e-mail address with an @”.",
+      "Name groups of checkboxes and radio buttons with a `FieldsetLegend`.",
+      "Set `autoComplete` for names, addresses and e-mail, so browsers can fill them in.",
     ],
     parts: [
       "Form",
@@ -442,6 +525,10 @@ export const components: ComponentPage[] = [
       ["Enter", "Starts editing, then saves."],
       ["Esc", "Cancels."],
     ],
+    yourPart: [
+      "Always set `aria-label`. Screen readers read it before the text.",
+      "When saving fails, say so in a [Banner](/banner). The text looks saved already.",
+    ],
     parts: ["InlineEdit"],
     otherProps: "none",
     examples: [
@@ -456,6 +543,16 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Give each input a label with [Field](/form), or an `aria-label`. A placeholder is not a label.",
       "Set `maxLength` on the input as well when you show a `CharacterCount`.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the field, then to its buttons."],
+      ["↓ ↑", "Changes a number field by one step."],
+    ],
+    yourPart: [
+      "Name each input with a visible label in [Field](/form), or an `aria-label`. A placeholder goes away as people type.",
+      "Set `type` and `autoComplete`, so phones show the right keyboard and browsers can fill it in.",
+      "Give each `InputGroupIconButton` an `aria-label`.",
+      "Let people paste into every field, also passwords and codes.",
     ],
     parts: [
       { name: "Input", description: "A text field on its own." },
@@ -500,6 +597,12 @@ export const components: ComponentPage[] = [
       ["Esc", "Closes the modal."],
       ["Tab", "Moves through the modal. Focus stays inside it."],
     ],
+    yourPart: [
+      "Always add a `ModalTitle`. Screen readers say it when the modal opens.",
+      'Set `role="alertdialog"` on `ModalContent` for warnings.',
+      "Name the buttons after what they do, such as “Delete” instead of “Yes”.",
+      "Open it only when people ask for it, not by itself.",
+    ],
     parts: [
       "Modal",
       "ModalTrigger",
@@ -528,6 +631,14 @@ export const components: ComponentPage[] = [
       "Use it once per page. `PageHeaderTitle` is the `h1`.",
       "Keep one primary button, and put the rest in a menu.",
     ],
+    keyboard: [
+      ["Tab", "Moves to the next link or button."],
+      ["Enter", "Opens the link or activates the button."],
+    ],
+    yourPart: [
+      "Use one `PageHeaderTitle` per page, because it is the `h1`.",
+      "Start the `<title>` of the page with the same words. Screen readers read it first.",
+    ],
     parts: [
       "PageHeader",
       { name: "PageHeaderTitle", description: "The name of the page." },
@@ -542,6 +653,14 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Pass `getHref` when each page has its own address, so that people can open it in a new tab.",
       "A [Table](/table) has its own `DataTablePagination`.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the next page number."],
+      ["Enter", "Goes to the page."],
+    ],
+    yourPart: [
+      "After the page changes, move the focus to the top of the list, or announce the new page.",
+      "When a page has two of them, give each its own `aria-label`.",
     ],
     parts: [
       "Pagination",
@@ -567,6 +686,11 @@ export const components: ComponentPage[] = [
       ["Enter", "Opens the panel."],
       ["Esc", "Closes it and goes back to the button."],
     ],
+    yourPart: [
+      "Name it with a `PopoverTitle`, or an `aria-label` on `PopoverContent`.",
+      "Give the button that opens it text, or an `aria-label` when it only has an icon.",
+      "Do not hide information in it that people need to finish a task.",
+    ],
     parts: [
       "Popover",
       "PopoverTrigger",
@@ -587,6 +711,10 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Always set `aria-label`, or `aria-labelledby`.",
       "When you cannot tell how long it takes, pass `null` as the value. For a short wait, use a [Spinner](/spinner).",
+    ],
+    yourPart: [
+      "Always set `aria-label`, and say what is loading, such as “Upload”.",
+      "When it ends or fails, say so in text too. Screen readers do not announce a changed bar by themselves.",
     ],
     parts: [
       "Progress",
@@ -611,6 +739,10 @@ export const components: ComponentPage[] = [
       ["Tab", "Moves to the selected option."],
       ["Arrow keys", "Select the next or previous option."],
     ],
+    yourPart: [
+      "Name the group with a `FieldsetLegend`, or an `aria-label` on `RadioGroup`.",
+      "Give every option a visible label. Wrap both in `FieldLabel`, so a click on the text works too.",
+    ],
     parts: [
       { name: "RadioGroup", description: "Holds the selected value." },
       { name: "Radio", description: "One option." },
@@ -634,6 +766,11 @@ export const components: ComponentPage[] = [
       ["Page Up, Page Down", "Changes it by a larger step."],
       ["Home, End", "Goes to the lowest or highest value."],
     ],
+    yourPart: [
+      "Name it with `aria-label`. With two handles, name each with `thumbLabels`.",
+      "Show the value as text next to it.",
+      "When people need an exact number, offer a [NumberInput](/input) too. A handle is hard to place.",
+    ],
     parts: ["Range"],
     baseUi: "slider",
     examples: [
@@ -651,6 +788,10 @@ export const components: ComponentPage[] = [
     ],
     keyboard: [
       ["Arrow keys", "Choose a lower or higher rating."],
+    ],
+    yourPart: [
+      "Ask the question in `aria-label`, or in a [Field](/form) label.",
+      "Next to a rating that people cannot change, write the number too, such as “4 of 5”.",
     ],
     parts: [
       "Rating",
@@ -676,6 +817,10 @@ export const components: ComponentPage[] = [
       ["↓ ↑", "Moves through the options."],
       ["A–Z", "Jumps to the option that starts with what you type."],
       ["Esc", "Closes the list."],
+    ],
+    yourPart: [
+      "Name it with a visible label in [Field](/form), or an `aria-label` on `SelectTrigger`. The placeholder is not a label.",
+      "Do not open another page as soon as people choose. With the keyboard, they may still be looking.",
     ],
     parts: [
       "Select",
@@ -705,6 +850,10 @@ export const components: ComponentPage[] = [
       "Match the size and shape of the real content, so the page does not jump.",
       "Screen readers skip it. Put `aria-busy` on the area that is loading.",
     ],
+    yourPart: [
+      "Put `aria-busy` on the area while it loads, and remove it when the content is there.",
+      "Announce a long wait with a [Spinner](/spinner), because screen readers skip the skeleton.",
+    ],
     parts: ["Skeleton"],
     examples: [{ file: "card", title: "Card" }],
   },
@@ -715,6 +864,10 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Set `label` to say what is loading. Screen readers read it, and it is not visible.",
       "Inside a button, use the `loading` prop of [Button](/button).",
+    ],
+    yourPart: [
+      "Set `label` to what is loading, such as “Loading answers”.",
+      "Put text next to it when the wait is longer than a few seconds.",
     ],
     parts: ["Spinner"],
     examples: [
@@ -734,6 +887,12 @@ export const components: ComponentPage[] = [
     keyboard: [
       ["Enter", "Sorts by the column in focus."],
       ["↓ ↑", "On a handle in the column settings, moves the column."],
+    ],
+    yourPart: [
+      "Name the table with `aria-label`.",
+      "Set `getRowLabel` when rows can be selected, so each checkbox says which row it is for.",
+      "Give buttons in a row a name with the row in it, such as “Actions for Clara Schmidt”.",
+      "Do not let color alone show a state. The text of a [Tag](/tag) says it too.",
     ],
     parts: [
       "DataTable",
@@ -768,6 +927,11 @@ export const components: ComponentPage[] = [
       ["Enter", "Shows the tab."],
       ["Tab", "Moves into the content."],
     ],
+    yourPart: [
+      "Name the list with an `aria-label` on `TabsList`.",
+      "Keep the labels short and different from each other.",
+      "Do not hide an error in a closed tab. Say on the tab that something is wrong.",
+    ],
     parts: [
       "Tabs",
       "TabsList",
@@ -787,6 +951,15 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Use `StatusTag` for the state of something. Its icon means the color is not the only sign.",
       "When the label is not plain text, set `removeLabel` to name the remove button.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the link or remove button."],
+      ["Enter", "Opens the link or removes the tag."],
+    ],
+    yourPart: [
+      "Do not let the color alone say what a tag means. Use words, or a `StatusTag` with its icon.",
+      "Set `removeLabel` when the label is not plain text, so the button says what it removes.",
+      "After people remove a tag, move the focus to the next one or to the field.",
     ],
     parts: [{ name: "Tag", description: "A label, which can be a link or have a remove button." }, "StatusTag"],
     examples: [
@@ -809,6 +982,10 @@ export const components: ComponentPage[] = [
       ["Tab", "Goes to the next column."],
       ["Esc", "Closes the list."],
     ],
+    yourPart: [
+      "Name it with a visible label in [Field](/form), or an `aria-label`.",
+      "When only some times work, say which ones in the help text.",
+    ],
     parts: ["TimePicker"],
     otherProps: "none",
     examples: [
@@ -826,6 +1003,11 @@ export const components: ComponentPage[] = [
       "Give it a label that stays the same when it is on and off.",
     ],
     keyboard: [["Space", "Turns it on or off."], ["Enter", "Turns it on or off."]],
+    yourPart: [
+      "Give it a visible label. Wrap both in `FieldLabel`, so a click on the text works too.",
+      "Keep the label the same when it is on and off. Screen readers already say the state.",
+      "Say so when a change could not be saved, and turn it back.",
+    ],
     parts: [{ name: "Switch", description: "The toggle." }],
     baseUi: "switch",
     examples: [
@@ -843,6 +1025,11 @@ export const components: ComponentPage[] = [
       "Wrap the app in one `TooltipProvider`, so moving between tooltips has no delay.",
     ],
     keyboard: [["Tab", "Opens the tooltip when its button gets focus."], ["Esc", "Closes the tooltip."]],
+    yourPart: [
+      "Never put needed information in it. It does not open on touch screens.",
+      "Put it on something that can have the focus, such as a button, so it also opens with the keyboard.",
+      "Still give an `IconButton` its own `aria-label`.",
+    ],
     parts: [
       { name: "Tooltip", description: "Wraps the element that opens it." },
       { name: "TooltipProvider", description: "Shares the opening delay between tooltips." },
