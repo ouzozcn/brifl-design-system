@@ -21,7 +21,11 @@ export function getMarkdown(page: ComponentPage) {
       ["| Key | Action |", "| --- | --- |", ...page.keyboard.map((row) => `| ${row.join(" | ")} |`)].join("\n"),
     );
   }
-  blocks.push("## Examples");
+  blocks.push(
+    "## Accessibility: your part",
+    page.yourPart.map((text) => `- ${text}`).join("\n"),
+    "## Examples",
+  );
   for (const { file, title, description } of page.examples) {
     blocks.push(`### ${title}`);
     if (description) blocks.push(description);

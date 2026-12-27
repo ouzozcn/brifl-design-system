@@ -14,6 +14,8 @@ import {
 import { type ComponentProps, type ComponentType, Fragment, useEffect, useRef, useState } from "react";
 
 import type { Code } from "../lib/examples";
+import type { Accessibility } from "../lib/pages";
+import { AccessibilityPanel } from "./accessibility-panel";
 import { CopyButton, HighlightedCode } from "./code-block";
 
 const sizes = {
@@ -27,12 +29,13 @@ type Size = keyof typeof sizes;
 /** The preview that is one HTML file has no separate pages to show in a frame or a new tab. */
 const hasPreviewPages = import.meta.env.MODE !== "preview";
 
-/** A live example with its code, and tools to try it on other screen sizes. */
+/** A live example with its code and accessibility, and tools to try it on other screen sizes. */
 export function ExampleFrame({
   preview: Preview,
   code,
   path,
   title,
+  accessibility,
   tall = false,
 }: {
   preview: ComponentType;
@@ -41,9 +44,10 @@ export function ExampleFrame({
   path: string;
   /** Names the example for screen readers. */
   title: string;
+  accessibility: Accessibility;
   tall?: boolean;
 }) {
-  const [tab, setTab] = useState<"preview" | "code">("preview");
+  const [tab, setTab] = useState<"preview" | "code" | "accessibility">("preview");
   const [size, setSize] = useState<Size>("desktop");
   const [reloads, setReloads] = useState(0);
   const device = sizes[size];
@@ -64,6 +68,11 @@ export function ExampleFrame({
           <Tabs.Tab value="code" className={`${segment} px-3 text-sm font-medium`}>
             Code
           </Tabs.Tab>
+          {hasPreviewPages && (
+            <Tabs.Tab value="accessibility" className={`${segment} px-3 text-sm font-medium`}>
+              Accessibility
+            </Tabs.Tab>
+          )}
         </Tabs.List>
         <div className="flex items-center gap-2">
           {tab === "preview" && (
@@ -113,6 +122,15 @@ export function ExampleFrame({
       >
         <HighlightedCode html={code.html} />
       </Tabs.Panel>
+      {hasPreviewPages && (
+        <Tabs.Panel
+          value="accessibility"
+          tabIndex={-1}
+          className={`${panel} bg-page ${tall ? "min-h-96" : "min-h-64"}`}
+        >
+          <AccessibilityPanel path={path} title={title} {...accessibility} />
+        </Tabs.Panel>
+      )}
     </Tabs.Root>
   );
 }

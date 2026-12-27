@@ -17,6 +17,8 @@
   --ink: #16181d;
   --quiet: #5f636d;
   --brand: #1f4fde;
+  --pass: #0b6e4f;
+  --fail: #b3261e;
 
   --code-foreground: #2b2f38;
   --code-token-keyword: #a3268f;
@@ -37,6 +39,8 @@
   --ink: #eef0f4;
   --quiet: #caced7;
   --brand: #a9bfff;
+  --pass: #7fd8b4;
+  --fail: #ffb4ab;
 
   --code-foreground: #d9dde6;
   --code-token-keyword: #f09ae0;
@@ -57,6 +61,8 @@
   --color-ink: var(--ink);
   --color-quiet: var(--quiet);
   --color-brand: var(--brand);
+  --color-pass: var(--pass);
+  --color-fail: var(--fail);
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }

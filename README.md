@@ -39,8 +39,9 @@ The tests need a browser. Run `pnpm --filter @brifl/react exec playwright instal
 2. Export it from `packages/react/src/index.ts`.
 3. Give every variant and state from Figma a story. Behavior goes in the story's `play` function.
 4. Add its page to the website:
-   - List it in `apps/website/src/lib/pages.ts`, with its guidelines, keyboard keys, examples and exported parts.
+   - List it in `apps/website/src/lib/pages.ts`, with its guidelines, keyboard keys, examples, exported parts and `yourPart`: what a developer has to do to keep it accessible.
    - In `apps/website/src/examples/<slug>/`, add `demo.tsx` (the first example, also shown in the component gallery, with one instance of the component), `usage.tsx` (the import and the smallest use) and one file per listed example.
+   - The Accessibility tab shows the keys and `yourPart`. It measures the rest from each example, also in the menus and dialogs that open.
    - Prop tables, search, the sidebar and the Markdown version follow by themselves.
 5. Use theme colors such as `bg-primary`, not hex values.
 6. Take icons from `@phosphor-icons/react`. Leave the weight at `regular`, and use `bold` for icons of 16 px or smaller that a component draws itself. Those also need `aria-hidden`.
