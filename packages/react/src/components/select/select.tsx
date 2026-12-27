@@ -244,7 +244,7 @@ export function SelectTrigger({
             aria-label={clearLabel}
             onClick={(event: MouseEvent) => change([], event.nativeEvent)}
             className={cn(
-              "-m-1 shrink-0 cursor-pointer rounded-sm p-1 text-placeholder hover:text-foreground",
+              "relative -m-1 shrink-0 cursor-pointer pointer-coarse:after:absolute pointer-coarse:after:-inset-2 rounded-sm p-1 text-placeholder hover:text-foreground",
               focusRing,
               "outline-offset-0",
             )}
@@ -317,7 +317,7 @@ export function SelectContent({
                   data-slot="select-search"
                   aria-label={searchPlaceholder}
                   placeholder={searchPlaceholder}
-                  className="h-9 w-full rounded-md border border-input bg-background pr-2 pl-[33px] text-sm text-foreground outline-none placeholder:text-placeholder focus:border-ring"
+                  className="h-9 w-full rounded-md border border-input bg-background pr-2 pl-[33px] text-base text-foreground sm:text-sm outline-none placeholder:text-placeholder focus:border-ring"
                 />
               </div>
               <BaseSelect.Empty

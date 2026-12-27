@@ -76,8 +76,9 @@ export function CommentActions({ className, ...props }: CommentActionsProps): Re
 }
 
 const actionStyle = cn(
-  "flex cursor-pointer items-center gap-2 rounded-sm px-1 text-sm leading-tight text-muted-foreground tabular-nums",
+  "relative flex cursor-pointer items-center gap-2 rounded-sm px-1 text-sm leading-tight text-muted-foreground tabular-nums",
   "transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:text-disabled-foreground motion-reduce:transition-none",
+  "after:absolute after:-inset-0.5 pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3",
   focusRing,
   "outline-offset-0",
 );

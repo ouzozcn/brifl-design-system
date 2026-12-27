@@ -36,7 +36,7 @@ export const Light: Story = { args: { variant: "light", defaultOpen: true } };
 
 export const Sides: Story = {
   render: () => (
-    <div className="grid grid-cols-2 gap-x-100 gap-y-24 p-16">
+    <div className="grid gap-24 p-16 sm:grid-cols-2 sm:gap-x-100">
       {(["top", "bottom", "left", "right"] as const).map((side) => (
         <Tooltip key={side} side={side} content={`On the ${side}`} open>
           <Button variant="secondary">{side}</Button>

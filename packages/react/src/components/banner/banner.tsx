@@ -61,14 +61,25 @@ export function Banner({
         {title && <p className="font-medium">{title}</p>}
         <div>{children}</div>
       </div>
-      {actions && <div className="-my-1.5 ml-auto flex shrink-0 items-center gap-2 self-center">{actions}</div>}
+      {actions && (
+        <div
+          className={cn(
+            "-my-1.5 ml-auto flex shrink-0 items-center gap-2 self-center",
+            // On phones the close button keeps its corner, and the actions go below the message.
+            onClose && "max-sm:order-last max-sm:my-0 max-sm:w-full max-sm:justify-end",
+          )}
+        >
+          {actions}
+        </div>
+      )}
       {onClose && (
         <button
           type="button"
           aria-label={closeLabel}
           onClick={onClose}
           className={cn(
-            "size-5 shrink-0 cursor-pointer rounded-sm text-muted-foreground hover:bg-foreground/10",
+            "relative size-5 shrink-0 cursor-pointer rounded-sm text-muted-foreground hover:bg-foreground/10",
+            "after:absolute after:-inset-1 pointer-coarse:after:-inset-3",
             focusRing,
             "outline-offset-0",
           )}

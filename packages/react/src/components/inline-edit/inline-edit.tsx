@@ -125,7 +125,7 @@ export function InlineEdit({
   if (!showButtons) return field;
 
   const button = cn(
-    "flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-accent motion-reduce:transition-none",
+    "flex size-8 cursor-pointer pointer-coarse:size-10 items-center justify-center rounded-lg transition-colors hover:bg-accent motion-reduce:transition-none",
     focusRing,
   );
   return (

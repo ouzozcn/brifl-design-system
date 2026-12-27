@@ -16,7 +16,7 @@ export function Radio<Value = string>({ className, ...props }: RadioProps<Value>
       data-slot="radio"
       {...props}
       className={cn(
-        "relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input before:absolute before:-inset-0.5 bg-background text-primary-foreground",
+        "relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input before:absolute before:-inset-0.5 pointer-coarse:before:-inset-2 bg-background text-primary-foreground",
         "transition-colors motion-reduce:transition-none",
         focusRing,
         "not-data-disabled:hover:border-primary data-checked:border-primary data-checked:bg-primary",
@@ -40,6 +40,6 @@ export function RadioGroup<Value = string>({
   ...props
 }: RadioGroupProps<Value>): ReactElement {
   return (
-    <BaseRadioGroup data-slot="radio-group" {...props} className={cn("flex flex-col gap-3", className)} />
+    <BaseRadioGroup data-slot="radio-group" {...props} className={cn("flex flex-col gap-3 pointer-coarse:gap-4", className)} />
   );
 }

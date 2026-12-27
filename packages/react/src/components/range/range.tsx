@@ -31,7 +31,7 @@ export function Range<Value extends number | readonly number[]>({
       {...props}
       className={cn("group/range w-full", className)}
     >
-      <Slider.Control className="flex h-8 cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed">
+      <Slider.Control className="flex h-8 cursor-pointer pointer-coarse:h-11 touch-none items-center select-none data-disabled:cursor-not-allowed">
         <Slider.Track className="h-1.5 w-full rounded-full bg-border forced-colors:border">
           <Slider.Indicator className="rounded-full bg-primary data-disabled:bg-disabled-foreground forced-colors:bg-[Highlight]" />
           {Array.from({ length: count }, (_, index) => (

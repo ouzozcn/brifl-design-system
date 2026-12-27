@@ -115,7 +115,7 @@ export const WithTabs: Story = {
         <InputGroupInput aria-label="Portfolio site" placeholder="Your portfolio site" />
         <InputGroupAddon variant="filled">.com</InputGroupAddon>
       </InputGroup>
-      <InputGroup className="w-88" aria-label="Budget">
+      <InputGroup className="max-w-88" aria-label="Budget">
         <InputGroupAddon variant="filled">Between</InputGroupAddon>
         <InputGroupInput aria-label="Minimum" placeholder="Minimum" inputMode="numeric" />
         <InputGroupAddon className="border-x border-border px-1.5">~</InputGroupAddon>

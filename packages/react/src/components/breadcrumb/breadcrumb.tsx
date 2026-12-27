@@ -15,7 +15,7 @@ export type BreadcrumbProps = ComponentProps<"nav">;
 export function Breadcrumb({ className, children, ...props }: BreadcrumbProps): ReactElement {
   return (
     <nav aria-label="Breadcrumb" data-slot="breadcrumb" {...props} className={cn("font-brifl", className)}>
-      <ol className="flex flex-wrap items-center gap-y-1 text-sm leading-tight text-muted-foreground">{children}</ol>
+      <ol className="flex flex-wrap items-center gap-y-1 pointer-coarse:gap-y-3 text-sm leading-tight text-muted-foreground">{children}</ol>
     </nav>
   );
 }
@@ -36,7 +36,9 @@ export function BreadcrumbItem({ className, ...props }: BreadcrumbItemProps): Re
   );
 }
 
-const crumb = "inline-flex min-w-0 items-center gap-1 rounded-sm [&_svg]:size-4 [&_svg]:shrink-0";
+const crumb = "relative inline-flex min-w-0 items-center gap-1 rounded-sm [&_svg]:size-4 [&_svg]:shrink-0";
+/** The text is 17 px high, which is hard to hit. */
+const crumbTarget = "after:absolute after:-inset-y-1 pointer-coarse:after:-inset-x-1 pointer-coarse:after:-inset-y-3 after:inset-x-0";
 
 export interface BreadcrumbLinkProps extends ComponentProps<"a"> {
   /** Renders another element, for example a router link. */
@@ -50,7 +52,7 @@ export function BreadcrumbLink({ render, className, ...props }: BreadcrumbLinkPr
     props: {
       "data-slot": "breadcrumb-link",
       ...props,
-      className: cn(crumb, "transition-colors hover:text-foreground motion-reduce:transition-none", focusRing, className),
+      className: cn(crumb, crumbTarget, "transition-colors hover:text-foreground motion-reduce:transition-none", focusRing, className),
     } as Record<string, unknown>,
   });
   // The website finds components by the JSX that they return.
@@ -88,6 +90,7 @@ export function BreadcrumbMenuTrigger({
       {...props}
       className={cn(
         crumb,
+        crumbTarget,
         "cursor-pointer transition-colors hover:text-foreground data-popup-open:text-foreground motion-reduce:transition-none",
         focusRing,
         className,

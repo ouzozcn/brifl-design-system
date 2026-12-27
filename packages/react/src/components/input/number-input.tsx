@@ -26,12 +26,13 @@ export function NumberInput({
   className,
   ...props
 }: NumberInputProps): ReactElement {
+  // On touch screens the two buttons sit side by side, so that each is wide and high enough for a finger.
   const step = cn(
     "group/step flex flex-1 cursor-pointer items-center justify-center text-placeholder select-none hover:bg-accent hover:text-foreground active:bg-accent-active",
     "data-disabled:cursor-not-allowed data-disabled:bg-transparent data-disabled:text-disabled-foreground",
   );
   return (
-    <NumberField.Root data-slot="number-input" {...props} className={cn("w-32.5", className)}>
+    <NumberField.Root data-slot="number-input" {...props} className={cn("w-32.5 pointer-coarse:min-w-44", className)}>
       <NumberField.Group
         className={cn(
           fieldBox,
@@ -46,8 +47,8 @@ export function NumberInput({
           placeholder={placeholder}
           className="h-full min-w-0 flex-1 bg-transparent px-[11px] tabular-nums outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
         />
-        <div className="flex w-8 shrink-0 flex-col divide-y divide-border border-l border-border">
-          <NumberField.Increment aria-label={increaseLabel} className={step}>
+        <div className="flex w-8 shrink-0 flex-col divide-y divide-border border-l border-border pointer-coarse:w-20 pointer-coarse:flex-row-reverse pointer-coarse:divide-y-0">
+          <NumberField.Increment aria-label={increaseLabel} className={cn(step, "border-border pointer-coarse:border-l")}>
             <CaretUpIcon aria-hidden size={12} weight="bold" />
           </NumberField.Increment>
           <NumberField.Decrement aria-label={decreaseLabel} className={step}>

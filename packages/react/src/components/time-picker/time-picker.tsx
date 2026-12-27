@@ -155,7 +155,7 @@ function Column({
           key={option.value}
           value={option.value}
           className={cn(
-            "flex h-8 min-w-10 shrink-0 cursor-pointer items-center justify-center rounded-sm px-2 text-sm tabular-nums select-none",
+            "flex h-8 min-w-10 pointer-coarse:h-11 shrink-0 cursor-pointer items-center justify-center rounded-sm px-2 text-sm tabular-nums select-none",
             "not-data-checked:hover:bg-accent-strong data-checked:bg-primary data-checked:text-primary-foreground",
             focusRing,
             "-outline-offset-2 data-checked:focus-visible:outline-primary-foreground",
@@ -171,5 +171,5 @@ function Column({
 /** Runs once, when the popup opens. */
 function scrollToChosen(column: HTMLElement | null) {
   const chosen = column?.querySelector<HTMLElement>("[data-checked]");
-  if (column && chosen) column.scrollTop = chosen.offsetTop - column.offsetTop - column.clientHeight / 2 + 16;
+  if (column && chosen) column.scrollTop = chosen.offsetTop - column.offsetTop - (column.clientHeight - chosen.offsetHeight) / 2;
 }

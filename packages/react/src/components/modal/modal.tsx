@@ -55,6 +55,8 @@ export function ModalContent({ className, ...props }: ModalContentProps): ReactE
           className={cn(
             "flex max-h-full w-full max-w-120 flex-col overflow-hidden rounded-xl bg-popover font-brifl text-sm leading-normal text-popover-foreground shadow-dialog outline-none forced-colors:border",
             "transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+            // On a phone held sideways, everything scrolls together. The text would have no room between header and footer.
+            "[@media(max-height:30rem)]:overflow-y-auto",
             className,
           )}
         />
@@ -73,7 +75,7 @@ export function ModalHeader({ status, children, className, ...props }: ModalHead
     <div
       data-slot="modal-header"
       {...props}
-      className={cn("flex shrink-0 items-center gap-2.5 px-6 pt-6", className)}
+      className={cn("flex shrink-0 items-center gap-2.5 px-5 pt-5 sm:px-6 sm:pt-6", className)}
     >
       {status && (
         <WarningCircleIcon
@@ -116,7 +118,12 @@ export function ModalBody({ className, ...props }: ComponentProps<"div">): React
     <div
       data-slot="modal-body"
       {...props}
-      className={cn("flex min-h-0 flex-col gap-5 overflow-y-auto px-6 pt-4 pb-1 last:pb-6 -outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring", className)}
+      className={cn(
+        "flex min-h-0 flex-col gap-5 overflow-y-auto px-5 pt-4 pb-1 last:pb-5 sm:px-6 sm:last:pb-6",
+        "[@media(max-height:30rem)]:shrink-0 [@media(max-height:30rem)]:overflow-y-visible",
+        "-outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring",
+        className,
+      )}
     />
   );
 }
@@ -133,7 +140,7 @@ export function ModalFooter({ className, ...props }: ComponentProps<"div">): Rea
     <div
       data-slot="modal-footer"
       {...props}
-      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-3 px-6 pt-5 pb-6", className)}
+      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-3 px-5 pt-5 pb-5 sm:px-6 sm:pb-6", className)}
     />
   );
 }

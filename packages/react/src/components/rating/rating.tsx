@@ -48,7 +48,7 @@ function RatingGroup<Value>({
 }
 
 const option = cn(
-  "flex cursor-pointer rounded-sm px-1 transition-colors motion-reduce:transition-none [&_svg]:size-6",
+  "flex cursor-pointer rounded-sm px-1 pointer-coarse:px-1.5 pointer-coarse:py-2.5 transition-colors motion-reduce:transition-none [&_svg]:size-6",
   "data-disabled:cursor-not-allowed data-readonly:cursor-default",
   focusRing,
   "outline-offset-0",

@@ -121,7 +121,7 @@ export function ColumnList({
               onPointerDown={(event: PointerEvent) => event.button === 0 && setDragged(id)}
               onKeyDown={(event) => onKeyDown(event, id)}
               className={cn(
-                "flex h-6 shrink-0 cursor-grab touch-none items-center rounded-sm text-placeholder hover:text-foreground active:cursor-grabbing",
+                "flex h-6 shrink-0 cursor-grab pointer-coarse:-mx-2 pointer-coarse:h-10 pointer-coarse:px-2 touch-none items-center rounded-sm text-placeholder hover:text-foreground active:cursor-grabbing",
                 "disabled:cursor-not-allowed disabled:text-disabled-foreground",
                 focusRing,
                 "outline-offset-0",
@@ -145,7 +145,7 @@ export function ColumnList({
                 aria-pressed={locked}
                 onClick={() => update(id, { locked: !locked })}
                 className={cn(
-                  "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-sm text-placeholder hover:bg-accent aria-pressed:text-primary",
+                  "flex size-8 shrink-0 pointer-coarse:size-10 cursor-pointer items-center justify-center rounded-sm text-placeholder hover:bg-accent aria-pressed:text-primary",
                   focusRing,
                   "outline-offset-0",
                 )}

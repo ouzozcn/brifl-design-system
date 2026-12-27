@@ -69,7 +69,7 @@ const classNames = {
   months: "relative",
   month_grid: "w-full border-collapse",
   weekday: "h-9 text-xs font-normal text-muted-foreground",
-  day: "h-9 bg-clip-padding border-y-2 border-transparent p-0 text-center text-sm",
+  day: "h-9 pointer-coarse:h-11 bg-clip-padding border-y-2 border-transparent p-0 text-center text-sm",
   // The days in between form one bar per week.
   range_middle: "bg-accent-strong",
   range_start: "not-[.range-end]:bg-linear-to-r from-transparent from-50% to-accent-strong to-50%",
@@ -125,7 +125,7 @@ function CaptionButton({
       aria-disabled={!onClick || undefined}
       onClick={onClick}
       className={cn(
-        "flex size-8 cursor-pointer items-center justify-center rounded-sm text-placeholder hover:bg-accent hover:text-foreground",
+        "relative flex size-8 cursor-pointer after:absolute after:inset-0 pointer-coarse:after:-inset-y-1.5 items-center justify-center rounded-sm text-placeholder hover:bg-accent hover:text-foreground",
         "aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-disabled-foreground",
         focusRing,
         "outline-offset-0",
@@ -148,7 +148,7 @@ function DayButton({ day, modifiers, ...props }: DayButtonProps) {
       {...props}
       data-day={day.isoDate}
       className={cn(
-        "inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-md tabular-nums",
+        "relative inline-flex h-8 min-w-8 cursor-pointer after:absolute after:-inset-x-1 after:-inset-y-0.5 pointer-coarse:h-9 pointer-coarse:min-w-9 pointer-coarse:after:-inset-y-1 items-center justify-center rounded-md tabular-nums",
         "disabled:cursor-not-allowed",
         focusRing,
         "outline-offset-0",
@@ -222,7 +222,7 @@ export function Calendar(props: CalendarProps): ReactElement {
   };
 
   return (
-    <div data-slot="calendar" className={cn("w-72 font-brifl text-foreground", className)}>
+    <div data-slot="calendar" className={cn("w-72 max-w-full font-brifl text-foreground", className)}>
       <YearLabelsContext value={labels}>
         {props.mode === "range" ? (
           <DayPicker
