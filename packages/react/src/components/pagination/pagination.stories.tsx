@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, screen, userEvent } from "storybook/test";
+import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
 
 import { Pagination, PaginationJumper, PaginationPageSize } from ".";
 
@@ -58,6 +58,8 @@ export const WithPageSize: Story = {
     await userEvent.click(canvas.getByRole("combobox", { name: "Rows per page" }));
     await userEvent.click(await screen.findByRole("option", { name: "50 / page" }));
     await expect(onSizeChange).toHaveBeenLastCalledWith(50);
+    // The accessibility check runs next, so let the closing animation end first.
+    await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
   },
 };
 

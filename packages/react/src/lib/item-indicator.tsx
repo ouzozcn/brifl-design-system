@@ -11,17 +11,17 @@ export function ItemIndicator({ shape }: { shape: ItemIndicatorShape }): ReactEl
       data-slot="item-indicator"
       aria-hidden
       className={cn(
-        "flex size-6 shrink-0 items-center justify-center border border-input bg-background text-primary-foreground",
+        "flex size-5 shrink-0 items-center justify-center border border-input bg-background text-primary-foreground",
         "group-data-checked/item:border-primary group-data-checked/item:bg-primary group-data-selected/item:border-primary group-data-selected/item:bg-primary",
         "group-data-disabled/item:border-border group-data-disabled/item:bg-disabled",
-        shape === "checkbox" ? "rounded-md" : "rounded-full",
+        shape === "checkbox" ? "rounded-[5px]" : "rounded-full",
       )}
     >
       <span className="hidden group-data-checked/item:flex group-data-selected/item:flex">
         {shape === "checkbox" ? (
-          <CheckIcon weight="bold" className="size-4!" />
+          <CheckIcon weight="bold" className="size-3.5!" />
         ) : (
-          <span className="size-2.5 rounded-full bg-current forced-colors:bg-[CanvasText]" />
+          <span className="size-2 rounded-full bg-current forced-colors:bg-[CanvasText]" />
         )}
       </span>
     </span>

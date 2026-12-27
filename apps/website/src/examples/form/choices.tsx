@@ -27,7 +27,7 @@ export default function BriefSettings() {
             <FieldLabel>
               <Checkbox value="source" /> Source files
             </FieldLabel>
-            <FieldDescription className="pl-8">For example .ai, .psd or .fig</FieldDescription>
+            <FieldDescription className="pl-7">For example .ai, .psd or .fig</FieldDescription>
           </FieldItem>
         </Fieldset>
       </Field>

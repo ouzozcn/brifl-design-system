@@ -12,15 +12,15 @@ export type TooltipVariant = "light" | "dark";
 
 const tooltipVariants = cva(
   [
-    "max-w-sm rounded-xl px-4 py-2 font-brifl text-base leading-tight text-balance shadow-soft",
+    "max-w-sm rounded-md px-2.5 py-1.5 font-brifl text-sm leading-tight text-balance shadow-soft",
     "origin-(--transform-origin) transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
     "data-instant:transition-none motion-reduce:transition-none forced-colors:border",
   ],
   {
     variants: {
       variant: {
-        light: "bg-popover text-popover-foreground",
-        dark: "bg-muted-foreground text-background",
+        light: "border border-border bg-popover text-popover-foreground",
+        dark: "bg-foreground text-background",
       },
     },
   },
@@ -45,7 +45,7 @@ export function Tooltip({
   content,
   children,
   side = "bottom",
-  variant = "light",
+  variant = "dark",
   delay,
   open,
   defaultOpen,
@@ -70,7 +70,7 @@ export function Tooltip({
               data-slot="tooltip-arrow"
               className={cn(
                 "h-1.5 w-3 data-[side=bottom]:-top-1.5 data-[side=left]:-right-[9px] data-[side=left]:rotate-90 data-[side=right]:-left-[9px] data-[side=right]:-rotate-90 data-[side=top]:-bottom-1.5 data-[side=top]:rotate-180",
-                variant === "light" ? "text-popover" : "text-muted-foreground",
+                variant === "light" ? "text-popover" : "text-foreground",
               )}
             >
               <svg viewBox="0 0 12 6" fill="currentColor" aria-hidden>

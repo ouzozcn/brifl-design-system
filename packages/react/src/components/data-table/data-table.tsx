@@ -219,7 +219,7 @@ export function DataTable<Data extends RowData>({
         ))}
         {rows.length === 0 && (
           <tr>
-            <TableCell colSpan={width} className="py-10 text-center text-base text-muted-foreground">
+            <TableCell colSpan={width} className="py-10 text-center text-muted-foreground">
               {emptyMessage}
             </TableCell>
           </tr>

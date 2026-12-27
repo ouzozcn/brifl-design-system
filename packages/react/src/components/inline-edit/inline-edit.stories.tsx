@@ -25,7 +25,7 @@ export const WithButtons: Story = {
   play: async ({ canvas }) => {
     onSave.mockClear();
     const text = canvas.getByRole("button", { name: "Brief name: Click to enter a text" });
-    await expect(text.getBoundingClientRect().height).toBe(48);
+    await expect(text.getBoundingClientRect().height).toBe(40);
     await userEvent.click(text);
     await expect(canvas.getByRole("textbox", { name: "Brief name" })).toHaveFocus();
     await userEvent.keyboard("Summer campaign");

@@ -39,7 +39,7 @@ export function PopoverContent({
           data-slot="popover-content"
           {...props}
           className={cn(
-            "max-h-(--available-height) max-w-(--available-width) overflow-y-auto overscroll-contain rounded-md border border-border bg-popover p-[15px] font-brifl text-base leading-tight text-popover-foreground shadow-soft outline-none",
+            "max-h-(--available-height) max-w-(--available-width) overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-[15px] font-brifl text-sm leading-tight text-popover-foreground shadow-soft outline-none",
             "origin-(--transform-origin) transition-[opacity,scale] data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
             "data-instant:transition-none motion-reduce:transition-none",
             className,
@@ -57,7 +57,7 @@ export function PopoverTitle({ className, ...props }: PopoverTitleProps): ReactE
     <BasePopover.Title
       data-slot="popover-title"
       {...props}
-      className={cn("text-xl leading-tight", className)}
+      className={cn("text-base leading-tight font-medium", className)}
     />
   );
 }
@@ -69,7 +69,7 @@ export function PopoverDescription({ className, ...props }: PopoverDescriptionPr
     <BasePopover.Description
       data-slot="popover-description"
       {...props}
-      className={cn("mt-2 text-sm leading-normal text-muted-foreground", className)}
+      className={cn("mt-1 text-sm leading-normal text-muted-foreground", className)}
     />
   );
 }

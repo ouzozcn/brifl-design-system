@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { CaretDownIcon, MagnifyingGlassIcon, XCircleIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CheckIcon, MagnifyingGlassIcon, XCircleIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import {
   createContext,
@@ -174,11 +174,10 @@ export function SelectTrigger({
       {...props}
       className={cn(
         triggerBox,
-        "group/select-trigger w-full min-w-0 not-data-disabled:not-data-popup-open:hover:bg-accent",
-        startIcon && "gap-2 pl-[7px]",
-        variant === "primary" && "border-input bg-background group-data-success/field:border-success-strong",
+        "group/select-trigger w-full min-w-0 not-data-disabled:not-data-popup-open:hover:border-foreground/70",
+                variant === "primary" && "border-input bg-background group-data-success/field:border-success-strong",
         variant === "secondary" && "border-transparent bg-transparent",
-        "data-invalid:border-destructive data-invalid:focus-visible:outline-destructive",
+        "data-invalid:border-destructive-strong data-invalid:focus-visible:outline-destructive-strong",
         withTags ? "peer absolute inset-0 h-full" : className,
       )}
     >
@@ -214,13 +213,13 @@ export function SelectTrigger({
     box.current?.querySelector<HTMLElement>("[role=combobox]")?.focus();
   };
   return (
-    <div ref={box} data-slot="select-tags-box" className={cn("relative min-h-12 w-full min-w-0", className)}>
+    <div ref={box} data-slot="select-tags-box" className={cn("relative min-h-10 w-full min-w-0", className)}>
       {trigger}
       {hasTags && (
         // Clicks between the tags reach the trigger below.
         <div
           className={cn(
-            "pointer-events-none relative flex min-h-12 items-center gap-2 py-2.5 pr-12 pl-4 peer-data-disabled:[&_button]:hidden [&_button]:pointer-events-auto",
+            "pointer-events-none relative flex min-h-10 items-center gap-2 py-2 pr-10 pl-2 peer-data-disabled:[&_button]:hidden [&_button]:pointer-events-auto",
             startIcon && "pl-10",
           )}
         >
@@ -261,7 +260,7 @@ export function SelectTrigger({
 export interface SelectContentProps extends WithClassName<BaseSelect.Popup.Props> {
   side?: "top" | "bottom";
   align?: "start" | "center" | "end";
-  /** Marks the chosen options with a checkbox or radio instead of a blue bar. */
+  /** Marks the chosen options with a checkbox or radio instead of a check mark. */
   indicator?: ItemIndicatorShape;
   /** Takes chosen options out of the list, with `multiple`. They are removed through their tags. */
   hideChosen?: boolean;
@@ -364,7 +363,7 @@ export function SelectItem({ children, className, ...props }: SelectItemProps): 
         popupItem,
         indicator
           ? popupItemWithIndicator
-          : "data-selected:text-primary-foreground data-selected:before:bg-primary!",
+          : "data-selected:font-medium data-selected:text-primary",
         isHidden && "hidden",
         className,
       )}
@@ -373,6 +372,11 @@ export function SelectItem({ children, className, ...props }: SelectItemProps): 
       <BaseSelect.ItemText data-slot="select-item-text" className="flex min-w-0 items-center gap-2">
         {children}
       </BaseSelect.ItemText>
+      {!indicator && (
+        <BaseSelect.ItemIndicator className="ml-auto flex">
+          <CheckIcon aria-hidden weight="bold" className="size-4!" />
+        </BaseSelect.ItemIndicator>
+      )}
     </BaseSelect.Item>
   );
 }

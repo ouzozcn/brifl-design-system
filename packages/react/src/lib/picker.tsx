@@ -76,8 +76,8 @@ export function Picker({
         )}
         className={cn(
           triggerBox,
-          "gap-2 border-input bg-background px-[11px] not-data-disabled:not-data-popup-open:hover:bg-accent",
-          "data-invalid:border-destructive data-invalid:focus-visible:outline-destructive",
+          "gap-2 border-input bg-background px-[11px] not-data-disabled:not-data-popup-open:hover:border-foreground/70",
+          "data-invalid:border-destructive-strong data-invalid:focus-visible:outline-destructive-strong",
           "[&>svg]:text-placeholder data-filled:[&>svg]:text-foreground data-popup-open:[&>svg]:text-foreground",
           className,
         )}

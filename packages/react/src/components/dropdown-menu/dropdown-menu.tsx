@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { CaretDownIcon, CaretRightIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CaretRightIcon, CheckIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { createContext, type ReactElement, type ReactNode, use } from "react";
 
@@ -61,10 +61,9 @@ export function DropdownMenuTrigger({
       className={cn(
         triggerBox,
         "group/menu-trigger min-w-0",
-        startIcon && "gap-2 pl-[7px]",
-        isEmpty && "not-data-popup-open:text-placeholder",
+                isEmpty && "not-data-popup-open:text-placeholder",
         variant === "primary" &&
-          "border-input bg-background not-data-disabled:hover:border-ring",
+          "border-input bg-background not-data-disabled:not-data-popup-open:hover:border-foreground/70",
         variant === "secondary" &&
           "border-transparent bg-transparent not-data-disabled:not-data-popup-open:hover:bg-accent",
         className,
@@ -175,7 +174,7 @@ type RadioIndicator = "bar" | "radio";
 const RadioIndicatorContext = createContext<RadioIndicator>("bar");
 
 export interface DropdownMenuRadioGroupProps extends WithClassName<BaseMenu.RadioGroup.Props> {
-  /** Marks the chosen option with a blue bar or a radio button. */
+  /** Marks the chosen option with a check mark (`bar`) or a radio button. */
   indicator?: RadioIndicator;
 }
 
@@ -213,12 +212,17 @@ export function DropdownMenuRadioItem({
         popupItem,
         indicator === "radio"
           ? popupItemWithIndicator
-          : "data-checked:text-primary-foreground data-checked:before:bg-primary!",
+          : "data-checked:font-medium data-checked:text-primary",
         className,
       )}
     >
       {indicator === "radio" && <ItemIndicator shape="radio" />}
       {children}
+      {indicator === "bar" && (
+        <BaseMenu.RadioItemIndicator className="ml-auto flex">
+          <CheckIcon aria-hidden weight="bold" className="size-4!" />
+        </BaseMenu.RadioItemIndicator>
+      )}
     </BaseMenu.RadioItem>
   );
 }
@@ -278,7 +282,7 @@ export function DropdownMenuSubTrigger({
     <BaseMenu.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
       {...props}
-      className={cn(popupItem, "data-popup-open:before:bg-accent-strong", className)}
+      className={cn(popupItem, "data-popup-open:before:bg-muted", className)}
     >
       {children}
       <CaretRightIcon aria-hidden className="ml-auto" />

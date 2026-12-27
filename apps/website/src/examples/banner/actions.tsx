@@ -16,7 +16,7 @@ export default function BannerActions() {
       <Banner
         actions={
           <>
-            <Button size="sm" variant="secondary" className="border-destructive-strong text-destructive-strong">
+            <Button size="sm" variant="secondary">
               Decline
             </Button>
             <Button size="sm">Accept</Button>

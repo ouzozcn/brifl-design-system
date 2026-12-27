@@ -19,10 +19,10 @@ export function InputGroup({ className, ...props }: InputGroupProps): ReactEleme
       {...props}
       className={cn(
         fieldBox,
-        "group/input-group flex h-12 items-stretch overflow-hidden",
-        "not-focus-within:not-has-[input[data-disabled]]:hover:bg-accent",
+        "group/input-group flex h-10 items-stretch overflow-hidden",
+        "not-focus-within:not-has-[input[data-disabled]]:hover:border-foreground/70",
         "outline-1 outline-transparent has-[input:focus]:border-ring has-[input:focus]:outline-ring",
-        "has-[input[data-invalid]]:border-destructive has-[input[data-invalid]:focus]:outline-destructive",
+        "has-[input[data-invalid]]:border-destructive-strong has-[input[data-invalid]:focus]:outline-destructive-strong",
         "has-[input[data-disabled]]:border-border has-[input[data-disabled]]:bg-disabled",
         className,
       )}
@@ -65,10 +65,10 @@ export function InputGroupAddon({
       onClick={focusInput}
       {...props}
       className={cn(
-        "flex shrink-0 items-center gap-2 whitespace-nowrap select-none [&_svg]:size-6 [&_svg]:shrink-0",
-        variant === "plain" && "text-placeholder first:pl-[15px] last:pr-[15px]",
+        "flex shrink-0 items-center gap-2 whitespace-nowrap select-none [&_svg]:size-5 [&_svg]:shrink-0",
+        variant === "plain" && "text-placeholder first:pl-[11px] last:pr-[11px]",
         variant === "filled" &&
-          "border-border bg-muted px-[15px] text-foreground not-first:border-l not-last:border-r",
+          "border-border bg-muted px-[11px] text-muted-foreground not-first:border-l not-last:border-r",
         className,
       )}
     />
@@ -81,7 +81,7 @@ function focusInput(event: MouseEvent<HTMLElement>) {
 }
 
 const groupButton =
-  "h-full rounded-none border-y-0 border-r-0 border-l border-border bg-muted text-base text-foreground first:border-r first:border-l-0 focus-visible:-outline-offset-2";
+  "h-full rounded-none border-y-0 border-r-0 border-l border-border bg-muted text-sm text-foreground first:border-r first:border-l-0 focus-visible:-outline-offset-2";
 
 export type InputGroupButtonProps = Omit<ButtonProps, "variant" | "size">;
 
@@ -94,7 +94,7 @@ export type InputGroupIconButtonProps = Omit<IconButtonProps, "variant" | "size"
 
 export function InputGroupIconButton({ className, ...props }: InputGroupIconButtonProps): ReactElement {
   return (
-    <IconButton type="button" {...props} variant="text" className={cn(groupButton, "w-12", className)} />
+    <IconButton type="button" {...props} variant="text" className={cn(groupButton, "w-10", className)} />
   );
 }
 

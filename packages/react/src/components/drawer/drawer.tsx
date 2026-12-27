@@ -53,12 +53,12 @@ export function DrawerContent({ children, className, ...props }: DrawerContentPr
           data-slot="drawer-content"
           {...props}
           className={cn(
-            "absolute flex flex-col bg-popover font-brifl text-base leading-tight text-popover-foreground shadow-soft outline-none forced-colors:border",
+            "absolute flex flex-col bg-popover font-brifl text-sm leading-normal text-popover-foreground shadow-dialog outline-none forced-colors:border",
             "translate-x-(--drawer-swipe-movement-x,0px) translate-y-(--drawer-swipe-movement-y,0px)",
             "transition-transform duration-300 ease-out data-swiping:transition-none data-swiping:select-none motion-reduce:transition-none",
             // Side panels.
             "data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0",
-            "w-225 max-w-[calc(100%-3rem)]",
+            "w-120 max-w-[calc(100%-3rem)]",
             // Panels at the top and bottom span the page.
             "data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0",
             "data-[swipe-direction=down]:max-h-[calc(100%-3rem)] data-[swipe-direction=down]:w-auto data-[swipe-direction=down]:max-w-none data-[swipe-direction=up]:max-h-[calc(100%-3rem)] data-[swipe-direction=up]:w-auto data-[swipe-direction=up]:max-w-none",
@@ -84,7 +84,7 @@ export function DrawerHeader({ className, ...props }: ComponentProps<"div">): Re
     <div
       data-slot="drawer-header"
       {...props}
-      className={cn("flex shrink-0 items-center gap-2 bg-muted/30 px-4 py-3.5", className)}
+      className={cn("flex shrink-0 items-center gap-2 border-b border-border px-6 py-4", className)}
     />
   );
 }
@@ -93,7 +93,7 @@ export type DrawerTitleProps = WithClassName<BaseDrawer.Title.Props>;
 
 /** Names the drawer for screen readers, so every drawer needs one. */
 export function DrawerTitle({ className, ...props }: DrawerTitleProps): ReactElement {
-  return <BaseDrawer.Title data-slot="drawer-title" {...props} className={cn("text-heading-4", className)} />;
+  return <BaseDrawer.Title data-slot="drawer-title" {...props} className={cn("text-lg leading-tight font-medium", className)} />;
 }
 
 /** The part that scrolls when the content is long. */
@@ -102,7 +102,7 @@ export function DrawerBody({ className, ...props }: ComponentProps<"div">): Reac
     <div
       data-slot="drawer-body"
       {...props}
-      className={cn("flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-4", className)}
+      className={cn("flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-6", className)}
     />
   );
 }
@@ -119,7 +119,7 @@ export function DrawerFooter({ className, ...props }: ComponentProps<"div">): Re
     <div
       data-slot="drawer-footer"
       {...props}
-      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-4 p-4", className)}
+      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border px-6 py-4", className)}
     />
   );
 }

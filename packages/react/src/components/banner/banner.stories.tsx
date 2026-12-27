@@ -44,7 +44,7 @@ export const Basic: Story = {
   },
   play: async ({ canvas }) => {
     const banner = canvas.getAllByRole("status")[0]!;
-    await expect(banner.getBoundingClientRect().height).toBe(56);
+    await expect(banner.getBoundingClientRect().height).toBe(49);
     await expect(canvas.getByRole("alert")).toHaveTextContent("This is the error message");
     await userEvent.click(canvas.getByRole("button", { name: "Close the success message" }));
     await expect(canvas.queryByText("This is the success message")).not.toBeInTheDocument();
@@ -80,7 +80,7 @@ export const WithActions: Story = {
       <Banner
         actions={
           <>
-            <Button size="sm" variant="secondary" className="border-destructive-strong text-destructive-strong">
+            <Button size="sm" variant="secondary">
               Decline
             </Button>
             <Button size="sm">Accept</Button>
@@ -92,7 +92,7 @@ export const WithActions: Story = {
       <Banner
         status="warning"
         actions={
-          <Button size="sm" variant="text" className="text-muted-foreground">
+          <Button size="sm" variant="text">
             Learn more
           </Button>
         }
@@ -103,7 +103,7 @@ export const WithActions: Story = {
   ),
   play: async ({ canvas }) => {
     for (const banner of canvas.getAllByRole("status")) {
-      await expect(banner.getBoundingClientRect().height).toBe(56);
+      await expect(banner.getBoundingClientRect().height).toBe(49);
     }
   },
 };

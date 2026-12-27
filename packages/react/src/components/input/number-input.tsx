@@ -35,18 +35,18 @@ export function NumberInput({
       <NumberField.Group
         className={cn(
           fieldBox,
-          "group/number flex h-12 overflow-hidden not-data-disabled:hover:border-ring",
+          "group/number flex h-10 overflow-hidden not-data-disabled:hover:border-foreground/70",
           "outline-1 outline-transparent focus-within:border-ring focus-within:outline-ring",
-          "data-invalid:border-destructive data-invalid:focus-within:outline-destructive",
+          "data-invalid:border-destructive-strong data-invalid:focus-within:outline-destructive-strong",
           "data-disabled:border-border data-disabled:bg-disabled data-disabled:text-muted-foreground",
         )}
       >
         <NumberField.Input
           aria-label={label}
           placeholder={placeholder}
-          className="h-full min-w-0 flex-1 bg-transparent px-[15px] tabular-nums outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
+          className="h-full min-w-0 flex-1 bg-transparent px-[11px] tabular-nums outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
         />
-        <div className="flex w-9 shrink-0 flex-col divide-y divide-border border-l border-border">
+        <div className="flex w-8 shrink-0 flex-col divide-y divide-border border-l border-border">
           <NumberField.Increment aria-label={increaseLabel} className={step}>
             <CaretUpIcon aria-hidden size={12} weight="bold" />
           </NumberField.Increment>

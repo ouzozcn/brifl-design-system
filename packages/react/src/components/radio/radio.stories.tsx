@@ -31,7 +31,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ args, canvas }) => {
     const free = canvas.getByRole("radio", { name: "free" });
-    await expect(free.getBoundingClientRect().width).toBe(24);
+    await expect(free.getBoundingClientRect().width).toBe(20);
     await userEvent.tab();
     await expect(free).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");

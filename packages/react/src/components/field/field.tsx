@@ -27,7 +27,7 @@ export function Field({ success, className, ...props }: FieldProps): ReactElemen
       data-slot="field"
       data-success={success ? "" : undefined}
       {...props}
-      className={cn("group/field flex w-full flex-col gap-2 font-brifl", className)}
+      className={cn("group/field flex w-full flex-col gap-1.5 font-brifl", className)}
     />
   );
 }
@@ -41,7 +41,7 @@ export function FieldLabel({ className, ...props }: FieldLabelProps): ReactEleme
       data-slot="field-label"
       {...props}
       className={cn(
-        "flex w-fit items-center gap-2 font-brifl text-base leading-tight text-foreground",
+        "flex w-fit items-center gap-2 font-brifl text-sm leading-tight font-medium text-foreground has-[[role=checkbox],[role=radio],[role=switch]]:font-normal",
         "data-disabled:text-muted-foreground",
         className,
       )}
@@ -56,7 +56,7 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
     <BaseField.Description
       data-slot="field-description"
       {...props}
-      className={cn("text-sm leading-tight text-muted-foreground", className)}
+      className={cn("text-xs leading-normal text-muted-foreground", className)}
     />
   );
 }
@@ -70,7 +70,7 @@ export function FieldError({ className, ...props }: FieldErrorProps): ReactEleme
       data-slot="field-error"
       {...props}
       className={cn(
-        "text-sm leading-tight text-destructive-strong before:mr-1 before:content-['!'_/_'']",
+        "text-xs leading-normal text-destructive-strong",
         className,
       )}
     />
@@ -106,7 +106,7 @@ export function FieldsetLegend({ className, ...props }: FieldsetLegendProps): Re
     <BaseFieldset.Legend
       data-slot="fieldset-legend"
       {...props}
-      className={cn("text-base leading-tight font-medium text-foreground", className)}
+      className={cn("text-sm leading-tight font-medium text-foreground", className)}
     />
   );
 }

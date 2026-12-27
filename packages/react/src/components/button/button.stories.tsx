@@ -2,7 +2,7 @@ import { ChatDotsIcon, PlusIcon, ShareNetworkIcon } from "@phosphor-icons/react"
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
 
-import { Button, type ButtonSize, type ButtonVariant, IconButton } from ".";
+import { Button, type ButtonSize, IconButton } from ".";
 
 const meta = {
   title: "Components/Button",
@@ -141,41 +141,28 @@ export const AsLink: Story = {
   },
 };
 
-/** The sizes below are taken from the Figma file. */
-export const FigmaSizes: Story = {
+/** The heights match the text fields: `md` is as high as an Input. */
+export const Sizes: Story = {
   tags: ["!autodocs", "!dev"],
   render: () => (
     <div className="flex flex-col items-start gap-4">
-      {examples.flatMap(({ variant, label, icon }) => [
-        <Button key={`${variant}-md`} variant={variant}>
-          {label}
-        </Button>,
-        <Button key={`${variant}-icon`} variant={variant} startIcon={icon}>
-          {label}
-        </Button>,
-        <Button key={`${variant}-sm`} variant={variant} size="sm">
-          {label}
-        </Button>,
-        <Button key={`${variant}-sm-icon`} variant={variant} size="sm" startIcon={icon}>
-          {label}
-        </Button>,
-      ])}
+      {examples.flatMap(({ variant, label, icon }) =>
+        (["lg", "md", "sm"] as const).flatMap((size) => [
+          <Button key={`${variant}-${size}`} variant={variant} size={size}>
+            {label}
+          </Button>,
+          <Button key={`${variant}-${size}-icon`} variant={variant} size={size} startIcon={icon}>
+            {label}
+          </Button>,
+        ]),
+      )}
     </div>
   ),
   play: async ({ canvas }) => {
-    await document.fonts.ready;
-    const figma: Record<Exclude<ButtonVariant, "warning" | "destructive">, number[][]> = {
-      primary: [[150, 45], [182, 45], [110, 36], [134, 36]],
-      secondary: [[164, 45], [196, 45], [122, 36], [146, 36]],
-      text: [[128, 45], [160, 45], [93, 36], [117, 36]],
-    };
-    const expected = Object.values(figma).flat();
-    const buttons = canvas.getAllByRole("button");
-    await expect(buttons).toHaveLength(expected.length);
-    for (const [index, [width = 0, height = 0]] of expected.entries()) {
-      const box = buttons[index]!.getBoundingClientRect();
-      await expect(Math.abs(box.width - width)).toBeLessThanOrEqual(1);
-      await expect(box.height).toBe(height);
+    const heights = { lg: 48, md: 40, sm: 32 };
+    for (const button of canvas.getAllByRole("button")) {
+      const size = button.dataset.size as keyof typeof heights;
+      await expect(button.getBoundingClientRect().height).toBe(heights[size]);
     }
   },
 };

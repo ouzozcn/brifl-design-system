@@ -4,7 +4,9 @@
 :root {
   --primary: #0f766e;
   --primary-hover: #115e59;
-  --primary-active-border: #14b8a6;
-  --secondary-foreground: #0f766e;
+  --primary-active-border: #042f2e;
+  --accent: #f0fdfa;
+  --accent-strong: #d5f5f0;
+  --accent-foreground: #0f766e;
   --ring: #0f766e;
 }

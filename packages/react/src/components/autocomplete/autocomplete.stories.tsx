@@ -44,7 +44,7 @@ export const Default: Story = {
   ),
   play: async ({ canvas }) => {
     const input = canvas.getByRole("combobox", { name: "Job" });
-    await expect(input.closest("[data-slot]")!.getBoundingClientRect().height).toBe(48);
+    await expect(input.closest("[data-slot]")!.getBoundingClientRect().height).toBe(40);
     await userEvent.type(input, "de");
     await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(5));
     await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
@@ -54,6 +54,8 @@ export const Default: Story = {
     await waitFor(() => expect(screen.queryByRole("option")).not.toBeInTheDocument());
     await expect(input).toHaveValue("Astronaut");
     await userEvent.keyboard("{Escape}");
+    // The accessibility check runs next, so let the closing animation end first.
+    await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
   },
 };
 

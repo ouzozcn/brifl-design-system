@@ -26,21 +26,21 @@ export type TagColor =
   | "red";
 
 const tagBase =
-  "inline-flex h-6.5 w-fit max-w-full items-center gap-2 rounded-md px-2 font-brifl text-sm leading-tight whitespace-nowrap";
+  "inline-flex h-6 w-fit max-w-full items-center gap-1.5 rounded-md px-2 font-brifl text-xs font-medium leading-tight whitespace-nowrap";
 
-// Blue and red use the darker shades and pink and green use dark text, so the label stays readable.
+// A pale tint with dark text of the same hue, so a tag never outweighs a button.
 const tagVariants = cva(tagBase, {
   variants: {
     color: {
       gray: "bg-muted text-muted-foreground",
-      orange: "bg-brifl-orange text-foreground",
-      purple: "bg-brifl-purple text-white",
-      pink: "bg-brifl-pink text-foreground",
-      yellow: "bg-brifl-yellow text-foreground",
-      brand: "bg-primary text-primary-foreground",
-      blue: "bg-info-strong text-white",
-      green: "bg-brifl-green text-foreground",
-      red: "bg-destructive-strong text-white",
+      orange: "bg-brifl-orange-subtle text-brifl-orange-strong",
+      purple: "bg-brifl-purple-subtle text-brifl-purple-strong",
+      pink: "bg-brifl-pink-subtle text-brifl-pink-strong",
+      yellow: "bg-brifl-yellow-subtle text-brifl-yellow-strong",
+      brand: "bg-accent-strong text-primary-hover",
+      blue: "bg-brifl-sky-subtle text-brifl-sky-strong",
+      green: "bg-brifl-green-subtle text-brifl-green-strong",
+      red: "bg-brifl-red-subtle text-brifl-red-strong",
     } satisfies Record<TagColor, string>,
   },
 });
@@ -75,7 +75,7 @@ export function Tag({
           className={cn(
             "truncate rounded-sm hover:underline",
             focusRing,
-            color === "gray" && "text-info-strong",
+            color === "gray" && "text-primary",
           )}
         >
           {children}
@@ -87,9 +87,9 @@ export function Tag({
           data-slot="tag-remove"
           aria-label={removeLabel ?? (typeof children === "string" ? `Remove ${children}` : "Remove")}
           onClick={onRemove}
-          // The hit area is the full height of the tag. The button is 16 px, as in Figma.
+          // The hit area is the full height of the tag. The button is 16 px.
           className={cn(
-            "relative shrink-0 cursor-pointer rounded-sm p-0.5 before:absolute before:-inset-x-2 before:-inset-y-1.25 hover:bg-foreground/10",
+            "relative shrink-0 cursor-pointer rounded-sm p-0.5 before:absolute before:-inset-x-2 before:-inset-y-1 hover:bg-foreground/10",
             focusRing,
             "outline-offset-0",
           )}
@@ -103,14 +103,14 @@ export function Tag({
 
 export type StatusTagStatus = "success" | "processing" | "error" | "warning" | "waiting";
 
-const statusTagVariants = cva([tagBase, "border px-[7px] [&_svg]:size-4 [&_svg]:shrink-0"], {
+const statusTagVariants = cva([tagBase, "[&_svg]:size-3.5 [&_svg]:shrink-0"], {
   variants: {
     status: {
-      success: "border-success bg-success-subtle text-success-strong",
-      processing: "border-info bg-info-subtle text-info-strong",
-      error: "border-destructive bg-destructive-subtle text-destructive-strong",
-      warning: "border-brifl-yellow bg-brifl-yellow/10 text-warning-strong",
-      waiting: "border-brifl-purple bg-brifl-purple/10 text-brifl-purple",
+      success: "bg-success-subtle text-success-strong",
+      processing: "bg-info-subtle text-info-strong",
+      error: "bg-destructive-subtle text-destructive-strong",
+      warning: "bg-warning-subtle text-warning-strong",
+      waiting: "bg-brifl-purple-subtle text-brifl-purple-strong",
     } satisfies Record<StatusTagStatus, string>,
   },
 });

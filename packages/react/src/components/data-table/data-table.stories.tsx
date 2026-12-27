@@ -58,7 +58,7 @@ const columns = helper.columns([
     header: "Full Name",
     enableHiding: false,
     cell: ({ getValue }) => (
-      <span className="flex items-center gap-2 text-base whitespace-nowrap">
+      <span className="flex items-center gap-2 whitespace-nowrap">
         <Avatar aria-hidden name={getValue()} />
         {getValue()}
       </span>
@@ -140,6 +140,8 @@ export const Default: Story = {
     ]);
     await expect(screen.getByRole("button", { name: "Move Permission" })).toHaveFocus();
     await userEvent.keyboard("{Escape}");
+    // The accessibility check runs next, so let the closing animation end first.
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Move Permission" })).not.toBeInTheDocument());
   },
 };
 

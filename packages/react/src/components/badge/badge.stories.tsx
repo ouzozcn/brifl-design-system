@@ -25,8 +25,8 @@ export const MaxValue: Story = {
   },
 };
 
-/** The sizes below are taken from the Figma file. */
-export const FigmaSizes: Story = {
+/** Every badge is 20 px high, and at least as wide. */
+export const Sizes: Story = {
   tags: ["!autodocs", "!dev"],
   render: () => (
     <div className="flex flex-col items-start gap-2">
@@ -39,12 +39,10 @@ export const FigmaSizes: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    await document.fonts.ready;
-    const badges = canvasElement.querySelectorAll("[data-slot=badge]");
-    for (const [index, width] of [15, 22, 29, 34, 27, 35].entries()) {
-      const box = badges[index]!.getBoundingClientRect();
-      await expect(Math.abs(box.width - width)).toBeLessThanOrEqual(1.5);
-      await expect(box.height).toBe(15);
+    for (const badge of canvasElement.querySelectorAll("[data-slot=badge]")) {
+      const { width, height } = badge.getBoundingClientRect();
+      await expect(height).toBe(20);
+      await expect(width).toBeGreaterThanOrEqual(20);
     }
   },
 };

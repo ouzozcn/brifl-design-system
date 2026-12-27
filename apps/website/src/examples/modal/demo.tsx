@@ -25,7 +25,7 @@ export default function ModalDemo() {
         <ModalFooter>
           <ModalClose
             render={
-              <Button variant="text" className="text-muted-foreground">
+              <Button variant="text">
                 Skip
               </Button>
             }

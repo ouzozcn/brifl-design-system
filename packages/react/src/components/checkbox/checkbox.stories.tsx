@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ args, canvas }) => {
     const checkbox = canvas.getByRole("checkbox");
-    await expect(checkbox.getBoundingClientRect().width).toBe(24);
+    await expect(checkbox.getBoundingClientRect().width).toBe(20);
     await userEvent.tab();
     await expect(checkbox).toHaveFocus();
     await userEvent.keyboard(" ");

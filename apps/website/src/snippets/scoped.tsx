@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 const teal = {
   "--primary": "#0f766e",
   "--primary-hover": "#115e59",
-  "--primary-active-border": "#14b8a6",
+  "--primary-active-border": "#042f2e",
 } as CSSProperties;
 
 export default function TealArea() {

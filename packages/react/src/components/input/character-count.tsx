@@ -13,7 +13,7 @@ export function CharacterCount({ value, max, className, ...props }: CharacterCou
     <span
       data-slot="character-count"
       {...props}
-      className={cn("font-brifl text-sm leading-tight text-placeholder tabular-nums", className)}
+      className={cn("font-brifl text-xs leading-tight text-placeholder tabular-nums", className)}
     >
       {value.length} / {max}
     </span>

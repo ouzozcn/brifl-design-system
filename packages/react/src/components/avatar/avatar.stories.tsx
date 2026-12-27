@@ -78,7 +78,7 @@ export const NextToName: Story = {
       {sizes.map(([size, color, name]) => (
         <div key={size} className="flex items-center gap-2">
           <Avatar size={size} color={color} name={name} aria-hidden />
-          <span className={{ sm: "text-xs", md: "text-base", lg: "text-heading-4" }[size]}>{name}</span>
+          <span className={{ sm: "text-xs", md: "text-sm", lg: "text-xl" }[size]}>{name}</span>
         </div>
       ))}
     </div>
@@ -110,10 +110,10 @@ export const Group: Story = {
     </AvatarGroup>
   ),
   play: async ({ canvas }) => {
-    // Five 40 px circles that overlap by 12 px, as in Figma.
+    // Five 40 px circles that overlap by 8 px.
     await expect(canvas.getByText("+3")).toBeVisible();
     const group = canvas.getByRole("group", { name: "Editors" });
-    await expect(group.getBoundingClientRect().width).toBe(152);
+    await expect(group.getBoundingClientRect().width).toBe(168);
   },
 };
 

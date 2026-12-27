@@ -16,18 +16,18 @@ export function Radio<Value = string>({ className, ...props }: RadioProps<Value>
       data-slot="radio"
       {...props}
       className={cn(
-        "flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-background text-primary-foreground",
+        "relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input before:absolute before:-inset-0.5 bg-background text-primary-foreground",
         "transition-colors motion-reduce:transition-none",
         focusRing,
         "not-data-disabled:hover:border-primary data-checked:border-primary data-checked:bg-primary",
-        "data-invalid:border-destructive",
+        "data-invalid:border-destructive-strong",
         "data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-disabled data-disabled:text-disabled-foreground",
         className,
       )}
     >
       <BaseRadio.Indicator
         data-slot="radio-indicator"
-        className="size-2.5 rounded-full bg-current forced-colors:bg-[CanvasText]"
+        className="size-2 rounded-full bg-current forced-colors:bg-[CanvasText]"
       />
     </BaseRadio.Root>
   );

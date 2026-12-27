@@ -26,7 +26,7 @@ export default function AddTags() {
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-      <div className="flex min-h-6.5 flex-wrap gap-2">
+      <div className="flex min-h-6 flex-wrap gap-2">
         {chosen.map((tag) => (
           <Tag key={tag} onRemove={() => toggle(tag)}>
             {tag}

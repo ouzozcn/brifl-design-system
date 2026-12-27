@@ -21,7 +21,7 @@ export const Single: Story = {
   render: () => <DatePicker aria-label="Deadline" defaultMonth={december} onValueChange={onValueChange} />,
   play: async ({ canvas }) => {
     const field = canvas.getByRole("button", { name: "Deadline Select Date" });
-    await expect(field.getBoundingClientRect().height).toBe(48);
+    await expect(field.getBoundingClientRect().height).toBe(40);
     await userEvent.click(field);
     await userEvent.click(await screen.findByRole("button", { name: "Monday, December 6, 2021" }));
     await expect(onValueChange).toHaveBeenLastCalledWith(new Date(2021, 11, 6));

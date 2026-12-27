@@ -26,20 +26,19 @@ export const Default: Story = {
     await userEvent.tab();
     const tooltip = await screen.findByText("A tooltip provides simple explanations");
     await waitFor(() => expect(tooltip).toBeVisible());
-    await expect(tooltip.offsetHeight).toBe(36);
+    await expect(tooltip.offsetHeight).toBe(30);
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(tooltip).not.toBeInTheDocument());
   },
 };
 
-/** The background is darker than in Figma, so that white text is readable on it. */
-export const Dark: Story = { args: { variant: "dark", defaultOpen: true } };
+export const Light: Story = { args: { variant: "light", defaultOpen: true } };
 
 export const Sides: Story = {
   render: () => (
     <div className="grid grid-cols-2 gap-x-100 gap-y-24 p-16">
       {(["top", "bottom", "left", "right"] as const).map((side) => (
-        <Tooltip key={side} side={side} content={`On the ${side}`} variant="dark" open>
+        <Tooltip key={side} side={side} content={`On the ${side}`} open>
           <Button variant="secondary">{side}</Button>
         </Tooltip>
       ))}
