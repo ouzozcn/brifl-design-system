@@ -3,7 +3,7 @@ import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 
 import { useCopy } from "../lib/copy";
-import type { Code } from "../lib/examples";
+import type { Code } from "../lib/code";
 import { SiteIconButton } from "./icon-button";
 
 export function CopyButton({ text, className }: { text: string; className?: string }) {

@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-server
+dist-docs
 dist-preview
 storybook-static
 *.tgz

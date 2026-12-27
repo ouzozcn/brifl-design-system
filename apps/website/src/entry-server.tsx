@@ -4,9 +4,9 @@ import { StaticRouter } from "react-router";
 
 import { App } from "./app";
 import { getTitle } from "./layout/layout";
+import { getSiteFiles } from "./lib/docs";
 import { allExamples, getPreviewPath } from "./lib/examples";
-import { getLlmsIndex, getMarkdown } from "./lib/markdown";
-import { allPages, components, home } from "./lib/pages";
+import { allPages } from "./lib/pages";
 
 export const pages = [
   ...allPages.map(({ slug, title, description }) => ({
@@ -23,10 +23,7 @@ export const pages = [
   { file: "404.html", path: "/404", title: getTitle("Page not found"), description: "" },
 ];
 
-export const files = {
-  "llms.txt": getLlmsIndex(home.description),
-  ...Object.fromEntries(components.map((page) => [`${page.slug}.md`, getMarkdown(page)])),
-};
+export const files = getSiteFiles();
 
 export function render(path: string) {
   return renderToString(

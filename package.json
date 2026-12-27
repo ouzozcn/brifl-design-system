@@ -5,7 +5,7 @@
   "packageManager": "pnpm@10.28.0",
   "engines": { "node": ">=22.13" },
   "scripts": {
-    "build": "pnpm --filter @brifl/react build",
+    "build": "pnpm --filter @brifl/react build && pnpm --filter website build:docs",
     "website": "pnpm build && pnpm --filter website dev",
     "build:website": "pnpm build && pnpm --filter website build",
     "storybook": "pnpm --filter @brifl/react storybook",

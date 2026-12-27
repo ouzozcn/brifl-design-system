@@ -25,8 +25,13 @@ export function exampleCode(): Plugin {
       const file = id.slice(prefix.length, -".js".length);
       this.addWatchFile(file);
       const source = (await readFile(file, "utf8")).trim();
-      const html = await codeToHtml(source, { lang: file.endsWith(".css") ? "css" : "tsx", theme });
+      const html = await codeToHtml(source, { lang: getLanguage(file), theme });
       return `export default ${JSON.stringify({ source, html })}`;
     },
   };
+}
+
+function getLanguage(file: string) {
+  if (file.endsWith(".css")) return "css";
+  return file.endsWith(".md") ? "md" : "tsx";
 }

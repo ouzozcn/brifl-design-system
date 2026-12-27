@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { getId, type PlainPage, sections } from "../lib/pages";
+import { isReleased } from "../lib/site";
 import { RichText } from "./rich-text";
 import { TableOfContents, type TocItem } from "./table-of-contents";
 
@@ -87,4 +88,14 @@ export function Heading({ level = 2, children }: { level?: 2 | 3; children: stri
 
 export function Text({ children }: { children: ReactNode }) {
   return <p className="mb-4 max-w-2xl leading-relaxed text-pretty text-quiet">{children}</p>;
+}
+
+/** Shows until the first version is on npm. */
+export function ReleaseNote({ children }: { children: ReactNode }) {
+  if (isReleased) return null;
+  return (
+    <p className="rounded-xl border border-line bg-panel px-4 py-3 text-sm leading-relaxed">
+      <strong className="font-medium">brifl is not on npm yet.</strong> <span className="text-quiet">{children}</span>
+    </p>
+  );
 }

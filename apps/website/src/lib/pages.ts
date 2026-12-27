@@ -59,6 +59,11 @@ export const guides: PlainPage[] = [
     title: "Theming",
     description: "Change colors for a whole app, or for one part of it, with CSS variables.",
   },
+  {
+    slug: "ai",
+    title: "AI assistants",
+    description: "Set up Claude, Codex, Gemini and other assistants, so they write correct brifl code.",
+  },
 ];
 
 export const foundations: PlainPage[] = [
