@@ -39,7 +39,7 @@ export const Text: Story = { args: { variant: "text", children: "Comment" } };
 /** For confirming a risky step. Warning is in Figma's Modal page, destructive is new in code. */
 export const Risky: Story = {
   render: () => (
-    <div className="flex gap-6">
+    <div className="flex flex-wrap gap-6">
       <Button variant="warning">Proceed</Button>
       <Button variant="destructive">Delete</Button>
     </div>
@@ -52,7 +52,7 @@ export const WithIcons: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-6">
       {examples.map(({ variant, label, icon }) => (
-        <div key={variant} className="flex gap-6">
+        <div key={variant} className="flex flex-wrap gap-6">
           <Button variant={variant} startIcon={icon}>
             {label}
           </Button>
@@ -71,7 +71,7 @@ export const WithIcons: Story = {
 /** Use `IconButton` when there is no visible label. It requires an `aria-label`. */
 export const IconOnly: Story = {
   render: () => (
-    <div className="flex items-center gap-6">
+    <div className="flex flex-wrap items-center gap-6">
       {(["md", "sm"] satisfies ButtonSize[]).flatMap((size) =>
         examples.map(({ variant, label, icon }) => (
           <IconButton key={`${size}-${variant}`} variant={variant} size={size} aria-label={label}>

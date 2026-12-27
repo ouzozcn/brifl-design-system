@@ -129,7 +129,7 @@ function PageButton({
     "aria-label": label,
     "aria-current": current ? ("page" as const) : undefined,
     className: cn(
-      "flex h-8 min-w-8 items-center justify-center rounded-md border border-transparent px-1 text-foreground tabular-nums select-none",
+      "relative flex h-8 min-w-8 items-center pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 justify-center rounded-md border border-transparent px-1 text-foreground tabular-nums select-none",
       "transition-colors motion-reduce:transition-none",
       focusRing,
       disabled ? "cursor-not-allowed text-disabled-foreground" : "cursor-pointer hover:bg-muted",
@@ -197,7 +197,7 @@ export function PaginationPageSize({
     >
       <SelectTrigger
         aria-label={label}
-        className={cn("h-8 w-auto gap-2 border-border px-2 [&_svg]:size-4", className)}
+        className={cn("h-8 w-auto gap-2 pointer-coarse:h-10 border-border px-2 [&_svg]:size-4", className)}
       />
       <SelectContent align="end">
         {items.map((item) => (
@@ -249,7 +249,7 @@ export function PaginationJumper({
         value={text}
         onValueChange={(next) => setText(next.replaceAll(/\D/g, ""))}
         onKeyDown={jump}
-        className="h-8 w-12 px-1 text-center"
+        className="h-8 w-12 px-1 text-center pointer-coarse:h-10"
       />
       <span id={`${id}-after`}>{after}</span>
     </div>

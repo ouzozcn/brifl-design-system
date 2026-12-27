@@ -43,7 +43,7 @@ export function PasswordInput({
           disabled={disabled}
           onClick={() => setShown(!shown)}
           className={cn(
-            "-m-1 cursor-pointer rounded-sm p-1 text-placeholder not-disabled:hover:text-foreground disabled:cursor-not-allowed",
+            "relative -m-1 cursor-pointer rounded-sm p-1 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 text-placeholder not-disabled:hover:text-foreground disabled:cursor-not-allowed",
             focusRing,
             "outline-offset-0",
           )}

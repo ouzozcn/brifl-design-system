@@ -28,11 +28,11 @@ export const popupBox = [
 ];
 
 /**
- * One row of such a list. Rows are 40 px apart and touch each other, so the pointer never falls between two.
- * The visible bar is the 28 px high `before` element. It is stronger for the keyboard than for the pointer.
+ * One row of such a list. Rows are 36 px high, or 44 px on touch screens, and touch each other, so the pointer
+ * never falls between two.
  */
 export const popupItem = [
-  "group/item relative isolate flex min-h-9 shrink-0 cursor-pointer items-center gap-2 px-2 py-2 outline-none select-none",
+  "group/item relative isolate flex min-h-9 shrink-0 cursor-pointer pointer-coarse:min-h-11 items-center gap-2 px-2 py-2 outline-none select-none",
   "before:absolute before:inset-0 before:-z-1 before:rounded-md",
   "data-highlighted:before:bg-muted",
   "before:outline-2 before:-outline-offset-2 before:outline-transparent focus-visible:before:outline-ring",

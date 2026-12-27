@@ -78,7 +78,7 @@ export function CardFooter({ className, ...props }: ComponentProps<"div">): Reac
     <div
       data-slot="card-footer"
       {...props}
-      className={cn("flex items-center gap-2 px-4 pb-4", className)}
+      className={cn("flex flex-wrap items-center gap-2 px-4 pb-4", className)}
     />
   );
 }

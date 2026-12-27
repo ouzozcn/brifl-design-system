@@ -171,7 +171,7 @@ export function DataTable<Data extends RowData>({
                       type="button"
                       onClick={column.getToggleSortingHandler()}
                       className={cn(
-                        "inline-flex cursor-pointer items-center gap-2 rounded-sm hover:text-foreground",
+                        "relative inline-flex cursor-pointer items-center gap-2 rounded-sm after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-foreground",
                         focusRing,
                       )}
                     >

@@ -73,7 +73,7 @@ export function Tag({
           data-slot="tag-link"
           href={href}
           className={cn(
-            "truncate rounded-sm hover:underline",
+            "truncate rounded-sm py-1 hover:underline",
             focusRing,
             color === "gray" && "text-primary",
           )}
@@ -89,7 +89,7 @@ export function Tag({
           onClick={onRemove}
           // The hit area is the full height of the tag. The button is 16 px.
           className={cn(
-            "relative shrink-0 cursor-pointer rounded-sm p-0.5 before:absolute before:-inset-x-2 before:-inset-y-1 hover:bg-foreground/10",
+            "relative shrink-0 cursor-pointer rounded-sm p-0.5 before:absolute before:-inset-x-2 before:-inset-y-1 pointer-coarse:before:-inset-y-2.5 hover:bg-foreground/10",
             focusRing,
             "outline-offset-0",
           )}

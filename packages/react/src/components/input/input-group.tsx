@@ -81,7 +81,7 @@ function focusInput(event: MouseEvent<HTMLElement>) {
 }
 
 const groupButton =
-  "h-full rounded-none border-y-0 border-r-0 border-l border-border bg-muted text-sm text-foreground first:border-r first:border-l-0 focus-visible:-outline-offset-2";
+  "h-full rounded-none pointer-coarse:after:inset-0 border-y-0 border-r-0 border-l border-border bg-muted text-sm text-foreground first:border-r first:border-l-0 focus-visible:-outline-offset-2";
 
 export type InputGroupButtonProps = Omit<ButtonProps, "variant" | "size">;
 

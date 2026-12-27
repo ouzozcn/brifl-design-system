@@ -120,7 +120,7 @@ export const Default: Story = {
 /** New in code: Figma shows no edge. The right is the default. */
 export const Sides: Story = {
   render: () => (
-    <div className="flex gap-4">
+    <div className="flex flex-wrap gap-4">
       {(["left", "right", "top", "bottom"] satisfies DrawerSide[]).map((side) => (
         <Drawer key={side} side={side}>
           <DrawerTrigger render={<Button variant="secondary">{side}</Button>} />

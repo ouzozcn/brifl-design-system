@@ -17,6 +17,7 @@ export function Switch({ className, ...props }: SwitchProps): ReactElement {
       {...props}
       className={cn(
         "relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full bg-input p-0.5",
+        "pointer-coarse:after:absolute pointer-coarse:after:-inset-2",
         "transition-colors motion-reduce:transition-none forced-colors:border",
         focusRing,
         "data-checked:bg-primary",

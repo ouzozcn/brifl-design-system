@@ -12,7 +12,7 @@ export type TooltipVariant = "light" | "dark";
 
 const tooltipVariants = cva(
   [
-    "max-w-sm rounded-md px-2.5 py-1.5 font-brifl text-sm leading-tight text-balance shadow-soft",
+    "max-w-[min(24rem,var(--available-width))] rounded-md px-2.5 py-1.5 font-brifl text-sm leading-tight text-balance shadow-soft",
     "origin-(--transform-origin) transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
     "data-instant:transition-none motion-reduce:transition-none forced-colors:border",
   ],

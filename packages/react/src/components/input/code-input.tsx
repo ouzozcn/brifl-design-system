@@ -42,8 +42,9 @@ export function CodeInput({
   const [ownValue, setOwnValue] = useState(defaultValue);
   const value = valueProp ?? ownValue;
   const lines = Math.max(value.split("\n").length, minLines);
+  // Phones zoom into a field with text under 16 px.
   // The visible code and the see-through textarea on top of it must break and space text the same way.
-  const text = "p-0 font-mono text-sm leading-6 whitespace-pre [tab-size:2]";
+  const text = "p-0 font-mono text-base leading-6 sm:text-sm whitespace-pre [tab-size:2]";
   return (
     <div
       data-slot="code-input"
@@ -60,7 +61,7 @@ export function CodeInput({
       <div className="flex max-h-120 overflow-auto py-3">
         <div aria-hidden className="sticky left-0 z-1 w-12 shrink-0 bg-inherit pl-4 text-white/70 select-none">
           {Array.from({ length: lines }, (_, index) => (
-            <div key={index} className="font-mono text-sm leading-6">
+            <div key={index} className="font-mono text-base leading-6 sm:text-sm">
               {index + 1}
             </div>
           ))}

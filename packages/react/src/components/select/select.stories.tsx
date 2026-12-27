@@ -43,7 +43,7 @@ const meta = {
   parameters: { docs: { story: { inline: false, height: "380px" } } },
   decorators: [
     (Story) => (
-      <div className="m-4 w-125">
+      <div className="m-4 w-125 max-w-[calc(100%-2rem)]">
         <Story />
       </div>
     ),

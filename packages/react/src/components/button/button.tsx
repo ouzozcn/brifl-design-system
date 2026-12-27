@@ -20,6 +20,8 @@ const buttonVariants = cva(
     "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
     "aria-busy:cursor-progress",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+    // Small buttons take taps from a little outside their box.
+    "pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1",
   ],
   {
     variants: {
@@ -53,8 +55,8 @@ const buttonVariants = cva(
       // The border is inside the button, so the padding is one pixel short.
       size: {
         lg: "h-12 px-[19px] text-base leading-tight [&_svg]:size-5",
-        md: "h-10 px-[15px] text-sm leading-tight [&_svg]:size-5",
-        sm: "h-8 px-[11px] text-sm leading-tight [&_svg]:size-4",
+        md: "pointer-coarse:after:-inset-y-1 h-10 px-[15px] text-sm leading-tight [&_svg]:size-5",
+        sm: "pointer-coarse:after:-inset-y-2 h-8 px-[11px] text-sm leading-tight [&_svg]:size-4",
       },
       iconOnly: { true: "px-0", false: "" },
     },

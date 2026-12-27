@@ -200,7 +200,7 @@ export const Validation: Story = {
 
 export const BoxedChoices: Story = {
   render: () => (
-    <div className="flex w-125 flex-col gap-4">
+    <div className="flex w-125 max-w-full flex-col gap-4">
       <ChoiceField>
         <Checkbox />
         You can select me and my friends

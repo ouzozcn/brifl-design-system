@@ -27,7 +27,7 @@ export const Removable: Story = {
   render: function Removable() {
     const [tags, setTags] = useState(["Figma", "Tailwind", "React"]);
     return (
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {tags.map((tag) => (
           <Tag key={tag} onRemove={() => setTags(tags.filter((other) => other !== tag))}>
             {tag}
@@ -82,7 +82,7 @@ const statuses: [StatusTagStatus, string][] = [
 
 export const Status: Story = {
   render: () => (
-    <div className="flex gap-4">
+    <div className="flex flex-wrap gap-4">
       {statuses.map(([status, label]) => (
         <StatusTag key={status} status={status}>
           {label}
