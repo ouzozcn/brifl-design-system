@@ -20,6 +20,7 @@ const badgeVariants = cva(
 );
 
 export interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
+  /** `default` is gray and `primary` is blue. `important` is red, for what needs attention. `added` is green and `removed` is pale red, for changes. */
   variant?: BadgeVariant;
   /** `added` and `removed` put a plus or minus sign in front. */
   count: number;

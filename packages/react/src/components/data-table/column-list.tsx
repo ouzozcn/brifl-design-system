@@ -33,7 +33,9 @@ export interface ColumnListProps {
   onColumnsChange: (columns: ColumnOption[]) => void;
   /** Lets people lock columns too. */
   lockable?: boolean;
+  /** The text of the button that shows every column. */
   selectAllLabel?: ReactNode;
+  /** Writes how many columns show. */
   getCountLabel?: (count: number) => ReactNode;
   /** Names the handle that moves a column. */
   getMoveLabel?: (label: string) => string;

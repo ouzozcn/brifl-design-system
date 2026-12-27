@@ -93,6 +93,7 @@ export function useDataTable<Data extends RowData>(options: DataTableOptions<Dat
 }
 
 export interface DataTableProps<Data extends RowData> extends Omit<TableProps, "children"> {
+  /** The table from `useDataTable`. */
   table: DataTableInstance<Data>;
   /** Adds a checkbox to each row. */
   selectable?: boolean;
@@ -104,6 +105,7 @@ export interface DataTableProps<Data extends RowData> extends Omit<TableProps, "
   columnSettings?: boolean;
   /** Shown when there are no rows. */
   emptyMessage?: ReactNode;
+  /** Names the checkboxes, the column settings and the actions for screen readers, for other languages. */
   labels?: Partial<DataTableLabels>;
 }
 
@@ -278,6 +280,7 @@ function DataTableColumnSettings<Data extends RowData>({
 }
 
 export interface DataTableSearchProps<Data extends RowData> {
+  /** The table from `useDataTable`. */
   table: DataTableInstance<Data>;
   placeholder?: string;
   /** What screen readers hear after a search. */
@@ -319,6 +322,7 @@ export function DataTableSearch<Data extends RowData>({
 
 export interface DataTablePaginationProps<Data extends RowData>
   extends Omit<PaginationProps, "count" | "page" | "defaultPage" | "onPageChange" | "getHref" | "children"> {
+  /** The table from `useDataTable`. */
   table: DataTableInstance<Data>;
   /** The choices for rows per page. Without them, that choice does not show. */
   pageSizes?: readonly number[];

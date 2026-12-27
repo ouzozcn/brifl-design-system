@@ -33,12 +33,16 @@ export interface PaginationProps extends Omit<ComponentProps<"nav">, "onChange">
   count: number;
   /** The current page, starting at 1. */
   page?: number;
+  /** The page to start on, when the component keeps the page itself. */
   defaultPage?: number;
+  /** Called with the new page number. */
   onPageChange?: (page: number) => void;
   /** Makes each page a link, for pages that have their own address. */
   getHref?: (page: number) => string;
   disabled?: boolean;
+  /** Names the button to the previous page. */
   previousLabel?: string;
+  /** Names the button to the next page. */
   nextLabel?: string;
   /** Names the button of each page for screen readers. */
   getPageLabel?: (page: number) => string;
@@ -169,6 +173,7 @@ export interface PaginationPageSizeProps {
   value?: number;
   defaultValue?: number;
   onValueChange?: (size: number) => void;
+  /** The numbers of rows to choose from. */
   options?: readonly number[];
   /** Writes each option. */
   getLabel?: (size: number) => string;

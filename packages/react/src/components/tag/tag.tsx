@@ -46,6 +46,7 @@ const tagVariants = cva(tagBase, {
 });
 
 export interface TagProps extends Omit<ComponentProps<"span">, "color"> {
+  /** The colors have no fixed meaning. `brand` follows the theme. For a state, use StatusTag. */
   color?: TagColor;
   /** Makes the label a link. */
   href?: string;
@@ -130,6 +131,7 @@ const statusIcons = {
 } satisfies Record<StatusTagStatus, ReactNode>;
 
 export interface StatusTagProps extends ComponentProps<"span"> {
+  /** Sets the color and the icon. `processing` has an icon that turns. */
   status: StatusTagStatus;
   /** Replaces the icon of the status. */
   icon?: ReactNode;

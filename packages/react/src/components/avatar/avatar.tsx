@@ -71,6 +71,7 @@ export interface AvatarProps extends Omit<ComponentProps<"span">, "color" | "chi
   initials?: string;
   /** `sm` is 24 px, `md` is 40 px, `lg` is 56 px. */
   size?: AvatarSize;
+  /** The background of the initials. Without it, the color comes from `name`. */
   color?: AvatarColor;
   /** A dot on the edge. */
   status?: AvatarStatus;

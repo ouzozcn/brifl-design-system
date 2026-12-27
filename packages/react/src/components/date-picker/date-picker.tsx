@@ -92,7 +92,9 @@ export interface DateRangePickerProps extends DateFieldProps {
   defaultValue?: DateRange;
   /** Called after each of the two choices. `to` is missing after the first. */
   onValueChange?: (value: DateRange) => void;
+  /** Shown until a start is chosen. */
   startPlaceholder?: string;
+  /** Shown until an end is chosen. */
   endPlaceholder?: string;
 }
 

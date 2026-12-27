@@ -8,7 +8,7 @@ import scoped from "../snippets/scoped.tsx?example-code";
 import setup from "../snippets/setup.css?example-code";
 import theme from "../snippets/theme.css?example-code";
 import usage from "../snippets/usage.tsx?example-code";
-import { getMarkdown, type LinkTo, replaceLinks } from "./markdown";
+import { getIntroduction, getMarkdown, type LinkTo, replaceLinks, siteIndex } from "./markdown";
 import { type ComponentPage, components, foundations, getPage, guides, home, type PlainPage } from "./pages";
 import { downloads, isReleased, siteUrl } from "./site";
 import { getColor, getShadow, palette, textStyles, themeGroups } from "./tokens";
@@ -86,11 +86,12 @@ const guidePages = [...guides, ...foundations].filter(({ slug }) => slug !== "ai
 /** Without what only works on the website, such as "Select a color to copy it." */
 const getSummary = ({ description }: PlainPage) => description.replace(/ Select an? [^.]*\.$/, "");
 
-function getGuide(page: PlainPage) {
+function getGuide(page: PlainPage, index: string | null) {
   const { slug, title } = page;
   const blocks = guideBlocks[slug];
   if (!blocks) throw new Error(`The page ${slug} needs a Markdown version in src/lib/docs.ts`);
-  return `${[`# ${title}`, getSummary(page), ...blocks].join("\n\n")}\n`;
+  const introduction = index ? [getIntroduction("This guide is part", index)] : [];
+  return `${[`# ${title}`, getSummary(page), ...introduction, ...blocks].join("\n\n")}\n`;
 }
 
 /** The rules of the skill, which are the same for assistants that only read the documentation. */
@@ -117,16 +118,17 @@ function getIndex(linkTo: LinkTo) {
   ].join("\n\n");
 }
 
-const getPages = (linkTo: LinkTo) => [
-  ...guidePages.map((page) => [`${page.slug}.md`, replaceLinks(getGuide(page), linkTo)] as const),
-  ...components.map((page) => [`${page.slug}.md`, getMarkdown(page, linkTo)] as const),
+/** With an `index`, each page starts with an introduction to brifl, because people share pages on their own. */
+const getPages = (linkTo: LinkTo, index: string | null) => [
+  ...guidePages.map((page) => [`${page.slug}.md`, replaceLinks(getGuide(page, index), linkTo)] as const),
+  ...components.map((page) => [`${page.slug}.md`, getMarkdown(page, linkTo, index)] as const),
 ];
 
 /** The look of brifl without the React package, for designers who want a mockup from an assistant. */
 function getDesignGuide(linkTo: LinkTo) {
   const blocks = [
     "# brifl design guide",
-    "How brifl looks, and when to use each component. Use it to make mockups and prototypes in the brifl style, in HTML and CSS or in a design tool.",
+    `brifl is an open-source design system with ${components.length} accessible components. This guide says how it looks, and when to use each component. Use it to make mockups and prototypes in the brifl style, in HTML and CSS or in a design tool.`,
     "Do not import `@brifl/react` in a mockup, unless the project already has it. Draw the components with the values below. For production code, read the React documentation at " +
       `${siteUrl}/llms.txt.`,
     "## Principles",
@@ -198,24 +200,23 @@ function getDesignGuide(linkTo: LinkTo) {
 /** For the website: an index, every page, and files with everything in one. */
 export function getSiteFiles(): Record<string, string> {
   const linkTo: LinkTo = (slug, hash) => `${siteUrl}/${slug}.md${hash}`;
-  const pages = getPages(linkTo);
   const full = [
     `- [Everything in one file](${siteUrl}/llms-full.txt)`,
     `- [Design guide](${siteUrl}/${downloads.design}): The look of brifl, for mockups without the React package.`,
   ].join("\n");
-  const everything = [`${getIndex(linkTo)}\n`, ...pages.map(([, text]) => text)].join("\n---\n\n");
+  const everything = [`${getIndex(linkTo)}\n`, ...getPages(linkTo, null).map(([, text]) => text)].join("\n---\n\n");
   return {
     [downloads.everything]: everything,
     [downloads.design]: getDesignGuide(linkTo),
     [downloads.skill]: skill,
     "llms.txt": `${getIndex(linkTo)}\n\n## Optional\n\n${full}\n`,
     "llms-full.txt": everything,
-    ...Object.fromEntries(pages),
+    ...Object.fromEntries(getPages(linkTo, siteIndex)),
   };
 }
 
 /** For the npm package, so that assistants read the documentation of the installed version. */
 export function getPackageFiles(): Record<string, string> {
   const linkTo: LinkTo = (slug, hash) => `./${slug}.md${hash}`;
-  return { "README.md": `${getIndex(linkTo)}\n`, ...Object.fromEntries(getPages(linkTo)) };
+  return { "README.md": `${getIndex(linkTo)}\n`, ...Object.fromEntries(getPages(linkTo, "./README.md")) };
 }

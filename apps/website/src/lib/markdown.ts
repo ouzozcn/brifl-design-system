@@ -1,7 +1,7 @@
 import { getApi } from "./api";
 import { getCode } from "./code";
 import type { ComponentPage } from "./pages";
-import { siteUrl } from "./site";
+import { downloads, isReleased, siteUrl } from "./site";
 
 const code = (page: ComponentPage, file: string) => `\`\`\`tsx\n${getCode(page, file).source}\n\`\`\``;
 const cell = (text: string) => text.replaceAll("|", "\\|").replaceAll("\n", " ");
@@ -16,11 +16,35 @@ export function replaceLinks(text: string, linkTo: LinkTo) {
   return text.replaceAll(/\]\(\/([\w-]+)(#[\w-]+)?\)/g, (_, slug: string, hash = "") => `](${linkTo(slug, hash)})`);
 }
 
-/** A component's page as Markdown, for AI assistants. */
-export function getMarkdown(page: ComponentPage, linkTo = linkToSite) {
+/**
+ * Says what brifl is, for an assistant that gets only this page. `index` is the address of the list of all pages.
+ */
+export function getIntroduction(subject: string, index: string) {
+  const setup = isReleased
+    ? "Install it with `npm install @brifl/react @phosphor-icons/react`."
+    : "The package is not on npm yet. After the first release, install it with `npm install @brifl/react @phosphor-icons/react`.";
+  return [
+    "## About brifl",
+    `${subject} of the brifl design system, an open-source library of accessible React components, built on Base UI and Tailwind CSS. brifl looks calm and friendly: white surfaces, one blue for main actions, rounded corners, the Readex Pro typeface and Phosphor icons.`,
+    [
+      `- **Setup:** brifl needs React 19. ${setup} With Tailwind CSS 4, import \`@brifl/react/theme.css\` after \`tailwindcss\`. Without Tailwind, import \`@brifl/react/styles.css\` instead. See [Installation](/installation).`,
+      "- **Code:** import every component from `@brifl/react`. brifl is not shadcn/ui, so names and props can differ. Use only the props on these pages and those of Base UI. To render another element, use `render`, not `asChild`.",
+      "- **Look:** use the theme's colors, such as `bg-primary`, instead of hex values. See [Theming](/theming).",
+      `- **Mockups without React:** use the [design guide](${siteUrl}/${downloads.design}), which has the colors, type and sizes.`,
+      `- **Everything else:** the [list of all components and rules](${index}).`,
+    ].join("\n"),
+  ].join("\n\n");
+}
+
+export const siteIndex = `${siteUrl}/llms.txt`;
+
+/** A component's page as Markdown, for AI assistants. Without an `index` it has no introduction. */
+export function getMarkdown(page: ComponentPage, linkTo = linkToSite, index: string | null = siteIndex) {
   const blocks = [
     `# ${page.title}`,
     page.description,
+    ...(index ? [getIntroduction(`${page.title} is part`, index)] : []),
+    "## Example",
     code(page, "demo"),
     "## Usage",
     code(page, "usage"),
@@ -35,7 +59,7 @@ export function getMarkdown(page: ComponentPage, linkTo = linkToSite) {
   blocks.push(
     "## Accessibility: your part",
     page.yourPart.map((text) => `- ${text}`).join("\n"),
-    "## Examples",
+    "## More examples",
   );
   for (const { file, title, description } of page.examples) {
     blocks.push(`### ${title}`);

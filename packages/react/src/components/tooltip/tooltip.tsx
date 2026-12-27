@@ -32,6 +32,7 @@ export interface TooltipProps {
   /** The element that opens the tooltip on hover and keyboard focus, such as a Button. */
   children: ReactElement;
   side?: "top" | "bottom" | "left" | "right";
+  /** `dark` has light text on a dark background, and `light` has dark text on white. */
   variant?: TooltipVariant;
   /** Wait before opening, in milliseconds. */
   delay?: number;

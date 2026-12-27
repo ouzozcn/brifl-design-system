@@ -4,6 +4,7 @@ import type { ComponentProps, ReactElement } from "react";
 export interface CharacterCountProps extends Omit<ComponentProps<"span">, "children"> {
   /** The text being counted. */
   value: string;
+  /** The most characters the field takes. */
   max: number;
 }
 
