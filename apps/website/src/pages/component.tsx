@@ -4,6 +4,7 @@ import type { ComponentProp } from "virtual:component-props";
 import { CodeBlock } from "../layout/code-block";
 import { DocPage, Heading, Text } from "../layout/doc-page";
 import { ExampleFrame } from "../layout/example-frame";
+import { KeyList } from "../layout/key-list";
 import { InlineCode, linkStyle, RichText } from "../layout/rich-text";
 import type { TocItem } from "../layout/table-of-contents";
 import { getApi } from "../lib/api";
@@ -44,16 +45,7 @@ export function ComponentPage({ page }: { page: Page }) {
       {page.keyboard && (
         <>
           <Heading>Keyboard</Heading>
-          <dl className="divide-y divide-line border-y border-line text-sm">
-            {page.keyboard.map(([key, action]) => (
-              <div key={key} className="flex items-center gap-4 py-3">
-                <dt className="w-28 shrink-0">
-                  <kbd className="rounded-md border border-line bg-panel px-2 py-1 font-mono text-xs">{key}</kbd>
-                </dt>
-                <dd className="text-quiet">{action}</dd>
-              </div>
-            ))}
-          </dl>
+          <KeyList keys={page.keyboard} />
         </>
       )}
 
@@ -90,6 +82,7 @@ const getExample = (page: Page, file: string) => ({
   preview: getPreview(page, file),
   code: getCode(page, file),
   path: getPreviewPath(page, file),
+  accessibility: page.yourPart && { keyboard: page.keyboard ?? [], yourPart: page.yourPart },
 });
 
 function getToc({ examples, keyboard, parts }: Page): TocItem[] {

@@ -11,6 +11,12 @@ export interface Example {
   description?: string;
 }
 
+/** What the Accessibility tab of an example shows next to its measurements. */
+export interface Accessibility {
+  keyboard: [key: string, action: string][];
+  yourPart: string[];
+}
+
 /** An exported component. Give a description only when its source has no comment. */
 export type Part = string | { name: string; description: string };
 
@@ -22,6 +28,11 @@ export interface ComponentPage extends PlainPage {
   /** What to know to use it well, one short sentence each. Names go between backticks. */
   guidelines: string[];
   keyboard?: [key: string, action: string][];
+  /**
+   * What the developer has to do to keep it accessible, one or two short sentences each.
+   * Adds the Accessibility tab to the examples, which also measures their buttons and links.
+   */
+  yourPart?: string[];
   examples: Example[];
   /** Exported components, in the order of the API reference. */
   parts: Part[];
@@ -176,7 +187,18 @@ export const components: ComponentPage[] = [
       "`IconButton` has no visible text, so it always needs an `aria-label`.",
       "A `loading` button ignores clicks but keeps its width and the keyboard focus.",
     ],
-    keyboard: [["Enter", "Activates the button."], ["Space", "Activates the button."]],
+    keyboard: [
+      ["Tab", "Moves to the button. A disabled button is skipped."],
+      ["Enter", "Activates the button."],
+      ["Space", "Activates the button."],
+    ],
+    yourPart: [
+      "Name the action in the label, such as “Save brief” instead of “OK”.",
+      "Give every `IconButton` an `aria-label`.",
+      "When `render` makes it a link, add `role=\"link\"`. Screen readers call it a button otherwise.",
+      "Say near a disabled button why it is disabled, because the `Tab` key skips it.",
+      "Check the contrast again when you change the theme colors.",
+    ],
     parts: [
       { name: "Button", description: "A button with a text label." },
       { name: "IconButton", description: "A square button with only an icon." },
