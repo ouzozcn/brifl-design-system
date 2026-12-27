@@ -14,7 +14,7 @@ description: Build or change React interfaces with the brifl design system (@bri
 
 Before you use a component, read its page. It has working examples, every prop that brifl adds, and what you have to do for accessibility. Do not guess props.
 
-If `npm install @brifl/react` says the package does not exist, brifl has not been released to npm yet. Say so, and do not install a package with a similar name.
+If `npm install @brifl/react` fails, say so, and do not install a package with a similar name.
 
 ## Rules
 
