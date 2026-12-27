@@ -40,6 +40,7 @@ export interface CalendarSharedProps {
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   /** Writes the names of months and days, such as "tr-TR". */
   locale?: string;
+  /** Names the buttons that change the month and year, for other languages. */
   labels?: CalendarLabels;
 }
 

@@ -87,10 +87,12 @@ interface SharedProps extends Omit<ComponentProps<"button">, "children" | "class
    * Set `nativeButton={false}` when that element is not a `<button>`.
    */
   render?: ReactElement;
+  /** Set it to `false` when `render` is not a `<button>`, such as a link. */
   nativeButton?: boolean;
 }
 
 export interface ButtonProps extends SharedProps {
+  /** The label. Say what happens, such as "Create brief". */
   children: ReactNode;
   /** Icon before the label. */
   startIcon?: ReactNode;

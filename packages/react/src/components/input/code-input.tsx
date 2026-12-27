@@ -17,6 +17,7 @@ export interface CodeInputProps {
   placeholder?: string;
   name?: string;
   disabled?: boolean;
+  /** Shows code that people can select but not change. */
   readOnly?: boolean;
   required?: boolean;
   "aria-label"?: string;

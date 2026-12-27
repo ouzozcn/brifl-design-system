@@ -22,6 +22,7 @@ const statuses = {
 const statusLabels: Record<BannerStatus, string> = { success: "Success", error: "Error", warning: "Warning", info: "Information" };
 
 export interface BannerProps extends Omit<ComponentProps<"div">, "title"> {
+  /** Sets the color, the icon and what screen readers hear first. `error` interrupts a screen reader, the others wait. */
   status?: BannerStatus;
   /** A heading above the message. It takes more space, so keep the message under 240 characters. */
   title?: ReactNode;

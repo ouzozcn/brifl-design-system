@@ -24,8 +24,11 @@ export interface InlineEditProps {
   /** `md` is 40 px high. `sm` fits in a line of text or a ChoiceField. */
   size?: "md" | "sm";
   disabled?: boolean;
+  /** The most characters people can type. */
   maxLength?: number;
+  /** Names the save button. */
   saveLabel?: string;
+  /** Names the cancel button. */
   cancelLabel?: string;
   className?: string;
 }

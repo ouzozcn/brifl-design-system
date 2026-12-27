@@ -13,6 +13,7 @@ import { Button } from "../button";
 export interface CommentProps extends ComponentProps<"article"> {
   /** An Avatar of the writer. */
   avatar?: ReactNode;
+  /** The name of the person who wrote it. */
   author: ReactNode;
   /** A few words about the writer, such as a job title. */
   detail?: ReactNode;
@@ -113,6 +114,7 @@ export function CommentLikeButton({
 export interface CommentReplyButtonProps extends Omit<ComponentProps<"button">, "children"> {
   /** How many replies there are. */
   count: number;
+  /** Names the button for screen readers. */
   label?: string;
 }
 
@@ -141,9 +143,11 @@ export interface CommentReplyFormProps {
   placeholder?: string;
   /** Called with the reply. The field is empty again afterwards. */
   onReply: (text: string) => void;
+  /** The text of the button that sends the reply. */
   submitLabel?: ReactNode;
   /** Extra buttons at the start of the bar, for example to attach a file. */
   tools?: ReactNode;
+  /** Puts the cursor in the field when the form appears. */
   autoFocus?: boolean;
   className?: string;
 }
@@ -193,8 +197,11 @@ export function CommentReplyForm({
 }
 
 export interface CommentRepliesProps extends Omit<WithClassName<Collapsible.Root.Props>, "children"> {
+  /** The replies, each a Comment. */
   children: ReactNode;
+  /** The text of the button while the replies are hidden. */
   showLabel?: ReactNode;
+  /** The text of the button while the replies show. */
   hideLabel?: ReactNode;
 }
 
