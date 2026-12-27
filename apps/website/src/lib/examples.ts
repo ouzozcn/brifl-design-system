@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-import type { ComponentPage } from "./pages";
+import { components, type ComponentPage } from "./pages";
 
 export interface Code {
   source: string;
@@ -22,6 +22,17 @@ export function getCode({ slug }: ComponentPage, file: string) {
   if (!code) throw new Error(`No file src/examples/${slug}/${file}.tsx`);
   return code;
 }
+
+/** The page that shows only this example. */
+export function getPreviewPath({ slug }: ComponentPage, file: string) {
+  return `/preview/${slug}/${file}`;
+}
+
+/** Every live example, with the demo of each component first. */
+export const allExamples = components.flatMap((page) => [
+  { page, file: "demo", title: page.title },
+  ...page.examples.map(({ file, title }) => ({ page, file, title: `${page.title}: ${title}` })),
+]);
 
 export function getPreview({ slug }: ComponentPage, file: string) {
   const preview = previews[`../examples/${slug}/${file}.tsx`];
