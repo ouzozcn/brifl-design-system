@@ -10,10 +10,11 @@ const { files, pages, render } = await import(new URL("entry-server.js", server)
 const template = await readFile(new URL("index.html", dist), "utf8");
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
-for (const { file, path, title, description } of pages) {
+for (const { file, path, title, description, hidden } of pages) {
   const html = template
     .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + escape(description))
+    .replace("</title>", hidden ? '</title><meta name="robots" content="noindex" />' : "</title>")
     .replace("<!--app-->", () => render(path));
   const target = new URL(file, dist);
   await mkdir(dirname(target.pathname), { recursive: true });

@@ -1,3 +1,4 @@
+import { Tooltip } from "@brifl/react";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 
@@ -7,10 +8,13 @@ import { SiteIconButton } from "./icon-button";
 
 export function CopyButton({ text, className }: { text: string; className?: string }) {
   const [copied, copy] = useCopy();
+  const label = copied ? "Copied" : "Copy code";
   return (
-    <SiteIconButton aria-label={copied ? "Copied" : "Copy code"} onClick={() => copy(text)} className={className}>
-      {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-    </SiteIconButton>
+    <Tooltip content={label}>
+      <SiteIconButton aria-label={label} onClick={() => copy(text)} className={className}>
+        {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+      </SiteIconButton>
+    </Tooltip>
   );
 }
 

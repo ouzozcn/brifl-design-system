@@ -8,15 +8,15 @@ import { InlineCode, linkStyle, RichText } from "../layout/rich-text";
 import type { TocItem } from "../layout/table-of-contents";
 import { getApi } from "../lib/api";
 import { useCopy } from "../lib/copy";
-import { getCode, getPreview } from "../lib/examples";
+import { getCode, getPreview, getPreviewPath } from "../lib/examples";
 import { getMarkdown } from "../lib/markdown";
 import type { ComponentPage as Page } from "../lib/pages";
 
 export function ComponentPage({ page }: { page: Page }) {
   const api = getApi(page);
   return (
-    <DocPage page={page} toc={getToc(page)} actions={<Actions page={page} />}>
-      <ExampleFrame preview={getPreview(page, "demo")} code={getCode(page, "demo")} tall />
+    <DocPage wide page={page} toc={getToc(page)} actions={<Actions page={page} />}>
+      <ExampleFrame {...getExample(page, "demo")} title={page.title} tall />
 
       <Heading>Usage</Heading>
       <CodeBlock title="tsx" {...getCode(page, "usage")} />
@@ -37,7 +37,7 @@ export function ComponentPage({ page }: { page: Page }) {
               <RichText text={description} />
             </Text>
           )}
-          <ExampleFrame preview={getPreview(page, file)} code={getCode(page, file)} />
+          <ExampleFrame {...getExample(page, file)} title={title} />
         </section>
       ))}
 
@@ -85,6 +85,12 @@ export function ComponentPage({ page }: { page: Page }) {
     </DocPage>
   );
 }
+
+const getExample = (page: Page, file: string) => ({
+  preview: getPreview(page, file),
+  code: getCode(page, file),
+  path: getPreviewPath(page, file),
+});
 
 function getToc({ examples, keyboard, parts }: Page): TocItem[] {
   return [

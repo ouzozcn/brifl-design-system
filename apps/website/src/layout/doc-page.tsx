@@ -12,12 +12,15 @@ const order = sections.flatMap(({ pages }) => pages);
 export function DocPage({
   page,
   toc,
+  wide = false,
   actions,
   children,
 }: {
   page: PlainPage;
   /** The page's headings. Pages without them use the full width. */
   toc?: TocItem[];
+  /** Leaves more room for examples than a page of text needs. */
+  wide?: boolean;
   actions?: ReactNode;
   children: ReactNode;
 }) {
@@ -26,7 +29,7 @@ export function DocPage({
   const next = index < 0 ? undefined : order[index + 1];
   return (
     <>
-      <article className={`mx-auto w-full min-w-0 py-8 lg:py-10 ${toc ? "max-w-3xl" : ""}`}>
+      <article className={`mx-auto w-full min-w-0 py-8 lg:py-10 ${toc ? (wide ? "max-w-5xl" : "max-w-3xl") : ""}`}>
         <header className="mb-8 flex flex-col gap-3">
           <h1 className="font-brifl text-3xl font-semibold tracking-tight md:text-4xl">{page.title}</h1>
           <p className="max-w-2xl text-lg text-pretty text-quiet">

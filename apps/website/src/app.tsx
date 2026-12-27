@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router";
 
 import { DocsLayout } from "./layout/docs-layout";
 import { Layout } from "./layout/layout";
+import { allExamples, getPreview, getPreviewPath } from "./lib/examples";
 import { components } from "./lib/pages";
 import { ColorPage } from "./pages/color";
 import { ComponentPage } from "./pages/component";
@@ -11,6 +12,7 @@ import { HomePage } from "./pages/home";
 import { IconsPage } from "./pages/icons";
 import { InstallationPage } from "./pages/installation";
 import { NotFoundPage } from "./pages/not-found";
+import { PreviewPage } from "./pages/preview";
 import { ThemingPage } from "./pages/theming";
 import { TypographyPage } from "./pages/typography";
 
@@ -18,6 +20,10 @@ export function App() {
   return (
     <TooltipProvider>
       <Routes>
+        {allExamples.map(({ page, file }) => {
+          const path = getPreviewPath(page, file);
+          return <Route key={path} path={path} element={<PreviewPage preview={getPreview(page, file)} />} />;
+        })}
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route element={<DocsLayout />}>
