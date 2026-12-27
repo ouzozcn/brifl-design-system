@@ -53,6 +53,10 @@ export const WithoutButtons: Story = {
 
 export const Small: Story = {
   render: () => <InlineEdit aria-label="Answer" size="sm" placeholder="Type answer" />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button"));
+    await expect(getComputedStyle(canvas.getByRole("textbox", { name: "Answer" })).outlineStyle).toBe("solid");
+  },
 };
 
 export const Disabled: Story = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { DotsSixVerticalIcon, LockSimpleIcon, LockSimpleOpenIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CaretUpIcon, DotsSixVerticalIcon, LockSimpleIcon, LockSimpleOpenIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import {
   type KeyboardEvent,
@@ -37,6 +37,10 @@ export interface ColumnListProps {
   getCountLabel?: (count: number) => ReactNode;
   /** Names the handle that moves a column. */
   getMoveLabel?: (label: string) => string;
+  /** Names the button that moves a column up by one. */
+  getMoveUpLabel?: (label: string) => string;
+  /** Names the button that moves a column down by one. */
+  getMoveDownLabel?: (label: string) => string;
   /** Names the button that locks a column. */
   getLockLabel?: (label: string) => string;
   /** What screen readers hear after a column has moved. */
@@ -44,7 +48,7 @@ export interface ColumnListProps {
   className?: string;
 }
 
-/** Shows, hides and reorders columns. Drag a handle, or focus it and press the up and down arrow keys. */
+/** Shows, hides and reorders columns. Drag a handle, press its up and down arrow keys, or use the two buttons. */
 export function ColumnList({
   columns,
   onColumnsChange,
@@ -52,6 +56,8 @@ export function ColumnList({
   selectAllLabel = "Select all",
   getCountLabel = (count) => `${count} selected`,
   getMoveLabel = (label) => `Move ${label}`,
+  getMoveUpLabel = (label) => `Move ${label} up`,
+  getMoveDownLabel = (label) => `Move ${label} down`,
   getLockLabel = (label) => `Lock ${label}`,
   getMovedLabel = (label, position, count) => `${label}, ${position} of ${count}`,
   className,
@@ -97,13 +103,40 @@ export function ColumnList({
     return () => controller.abort();
   }, [dragged]);
 
+  /** The place one step up or down, past locked columns. There is no column there at either end. */
+  const findStep = (id: string, step: number) => {
+    let target = columns.findIndex((column) => column.id === id) + step;
+    while (columns[target]?.locked) target += step;
+    return target;
+  };
+
   const onKeyDown = (event: KeyboardEvent, id: string) => {
     const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
     if (!step) return;
     event.preventDefault();
-    let target = columns.findIndex((column) => column.id === id) + step;
-    while (columns[target]?.locked) target += step;
-    move(id, target);
+    move(id, findStep(id, step));
+  };
+
+  const stepButton = (id: string, step: number, name: string, icon: ReactNode) => {
+    const target = findStep(id, step);
+    const atEnd = columns[target] === undefined;
+    return (
+      <button
+        type="button"
+        aria-label={name}
+        // Stays focusable, so that reaching an end does not drop the keyboard focus.
+        aria-disabled={atEnd || undefined}
+        onClick={atEnd ? undefined : () => move(id, target)}
+        className={cn(
+          "flex h-8 w-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-placeholder hover:bg-accent hover:text-foreground pointer-coarse:h-10 pointer-coarse:w-8",
+          "aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-disabled-foreground",
+          focusRing,
+          "outline-offset-0",
+        )}
+      >
+        {icon}
+      </button>
+    );
   };
 
   return (
@@ -138,6 +171,12 @@ export function ColumnList({
               />
               <span className="truncate">{label}</span>
             </label>
+            {!locked && (
+              <span className="flex shrink-0">
+                {stepButton(id, -1, getMoveUpLabel(label), <CaretUpIcon aria-hidden size={14} weight="bold" />)}
+                {stepButton(id, 1, getMoveDownLabel(label), <CaretDownIcon aria-hidden size={14} weight="bold" />)}
+              </span>
+            )}
             {lockable && (
               <button
                 type="button"

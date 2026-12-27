@@ -1,6 +1,12 @@
-/** The keyboard focus ring shared by every control except text fields. */
-export const focusRing =
-  "outline-2 outline-offset-2 outline-transparent focus-visible:outline-ring";
+/**
+ * The keyboard focus ring shared by every control except text fields. There is no transparent outline before focus,
+ * because high contrast mode would draw it all the time.
+ */
+export const focusRing = "outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring";
+
+/** High contrast mode drops backgrounds. This keeps the chosen day, page, tab or time marked. */
+export const forcedSelected =
+  "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none";
 
 /** The box around a text field. `field` prefixed groups read their state from `Field`. */
 export const fieldBox = [
@@ -13,7 +19,7 @@ export const fieldBox = [
 export const triggerBox = [
   "flex h-10 cursor-pointer items-center gap-2 rounded-lg border px-[11px] text-left font-brifl text-sm leading-tight text-foreground select-none",
   "transition-colors motion-reduce:transition-none",
-  "outline-1 outline-transparent focus-visible:border-ring focus-visible:outline-ring",
+  "focus-visible:border-ring focus-visible:outline-1 focus-visible:outline-ring",
   "data-popup-open:border-ring data-popup-open:bg-background",
   "data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-disabled data-disabled:text-muted-foreground",
   "[&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
@@ -35,10 +41,14 @@ export const popupItem = [
   "group/item relative isolate flex min-h-9 shrink-0 cursor-pointer pointer-coarse:min-h-11 items-center gap-2 px-2 py-2 outline-none select-none",
   "before:absolute before:inset-0 before:-z-1 before:rounded-md",
   "data-highlighted:before:bg-muted",
-  "before:outline-2 before:-outline-offset-2 before:outline-transparent focus-visible:before:outline-ring",
+  "outline-none before:-outline-offset-2 focus-visible:before:outline-2 focus-visible:before:outline-ring",
   "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
   "[&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
 ];
+
+/** For lists where the focus stays in a text field, so the row itself never gets it. */
+export const popupItemHighlight =
+  "data-highlighted:before:outline-2 data-highlighted:before:outline-ring";
 
 /** With a checkbox or radio in front, the bar starts after it and the focus ring stays inside the bar. */
 export const popupItemWithIndicator = "gap-2.5";

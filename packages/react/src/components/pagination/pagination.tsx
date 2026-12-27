@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import {
   type ComponentProps,
@@ -15,7 +15,8 @@ import {
   useState,
 } from "react";
 
-import { focusRing } from "../../lib/styles";
+import { focusRing, forcedSelected } from "../../lib/styles";
+import { IconButton } from "../button";
 import { Input } from "../input";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "../select";
 
@@ -133,7 +134,7 @@ function PageButton({
       "transition-colors motion-reduce:transition-none",
       focusRing,
       disabled ? "cursor-not-allowed text-disabled-foreground" : "cursor-pointer hover:bg-muted",
-      current && !disabled && "bg-accent-strong font-medium text-primary",
+      current && !disabled && ["border-primary bg-accent-strong font-medium text-primary", forcedSelected],
     ),
   };
   if (href !== undefined && !disabled) {
@@ -215,21 +216,22 @@ export interface PaginationJumperProps {
   before?: ReactNode;
   /** The text after the field. */
   after?: ReactNode;
+  /** Names the button that goes to the page. */
+  goLabel?: string;
   className?: string;
 }
 
-/** Goes to the page that people type, once they press Enter. */
+/** Goes to the page that people type, with Enter or the button. Number pads on phones have no Enter key. */
 export function PaginationJumper({
   before = "Go to",
   after = "page",
+  goLabel = "Go",
   className,
 }: PaginationJumperProps): ReactElement {
   const { count, disabled, goTo } = use(PaginationContext);
   const [text, setText] = useState("");
   const id = useId();
-  const jump = (event: KeyboardEvent) => {
-    if (event.key !== "Enter") return;
-    event.preventDefault();
+  const jump = () => {
     const page = Number.parseInt(text, 10);
     if (!Number.isNaN(page)) goTo(page);
     setText("");
@@ -248,10 +250,17 @@ export function PaginationJumper({
         disabled={disabled}
         value={text}
         onValueChange={(next) => setText(next.replaceAll(/\D/g, ""))}
-        onKeyDown={jump}
+        onKeyDown={(event: KeyboardEvent) => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          jump();
+        }}
         className="h-8 w-12 px-1 text-center pointer-coarse:h-10"
       />
       <span id={`${id}-after`}>{after}</span>
+      <IconButton type="button" variant="secondary" size="sm" aria-label={goLabel} disabled={disabled} onClick={jump}>
+        <ArrowRightIcon aria-hidden />
+      </IconButton>
     </div>
   );
 }

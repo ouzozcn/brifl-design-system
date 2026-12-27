@@ -3,7 +3,7 @@
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import { cva } from "class-variance-authority";
 import { cn } from "cn";
-import type { ReactElement, ReactNode } from "react";
+import { cloneElement, type ReactElement, type ReactNode, useId, useState } from "react";
 
 /** Wrap the app in it so that moving between tooltips shows the next one without a delay. */
 export const TooltipProvider: typeof BaseTooltip.Provider = BaseTooltip.Provider;
@@ -52,16 +52,29 @@ export function Tooltip({
   onOpenChange,
   className,
 }: TooltipProps): ReactElement {
+  const id = useId();
+  const [ownOpen, setOwnOpen] = useState(defaultOpen ?? false);
+  const child = children as ReactElement<{ "aria-label"?: string; "aria-describedby"?: string }>;
+  // A tooltip that repeats the name of an icon button would be read twice.
+  const describes = (open ?? ownOpen) && child.props["aria-label"] !== content;
+  const trigger = describes
+    ? cloneElement(child, { "aria-describedby": [child.props["aria-describedby"], id].filter(Boolean).join(" ") })
+    : child;
   return (
     <BaseTooltip.Root
       open={open}
       defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange && ((next) => onOpenChange(next))}
+      onOpenChange={(next) => {
+        setOwnOpen(next);
+        onOpenChange?.(next);
+      }}
     >
-      <BaseTooltip.Trigger render={children} delay={delay} />
+      <BaseTooltip.Trigger render={trigger} delay={delay} />
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner side={side} sideOffset={10} className="z-50">
           <BaseTooltip.Popup
+            id={id}
+            role="tooltip"
             data-slot="tooltip"
             data-variant={variant}
             className={cn(tooltipVariants({ variant }), className)}

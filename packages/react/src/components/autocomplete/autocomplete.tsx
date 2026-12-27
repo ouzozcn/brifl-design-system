@@ -5,7 +5,7 @@ import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import type { ReactElement, ReactNode } from "react";
 
-import { fieldBox, popupBox, popupGroupLabel, popupItem } from "../../lib/styles";
+import { fieldBox, popupBox, popupGroupLabel, popupItem, popupItemHighlight } from "../../lib/styles";
 import type { WithClassName } from "../../lib/types";
 
 export type AutocompleteProps<Item> = Omit<BaseAutocomplete.Root.Props<Item>, "items"> & {
@@ -35,7 +35,7 @@ export function AutocompleteInput({
         fieldBox,
         "flex h-10 cursor-text items-center gap-2 pl-[11px]",
         "not-focus-within:not-data-disabled:hover:bg-accent",
-        "outline-1 outline-transparent focus-within:border-ring focus-within:outline-ring",
+        "focus-within:border-ring focus-within:outline-1 focus-within:outline-ring",
         "data-invalid:border-destructive-strong data-invalid:focus-within:outline-destructive-strong",
         "data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-disabled",
         className,
@@ -88,7 +88,7 @@ export type AutocompleteItemProps = WithClassName<BaseAutocomplete.Item.Props>;
 
 export function AutocompleteItem({ className, ...props }: AutocompleteItemProps): ReactElement {
   return (
-    <BaseAutocomplete.Item data-slot="autocomplete-item" {...props} className={cn(popupItem, className)} />
+    <BaseAutocomplete.Item data-slot="autocomplete-item" {...props} className={cn(popupItem, popupItemHighlight, className)} />
   );
 }
 

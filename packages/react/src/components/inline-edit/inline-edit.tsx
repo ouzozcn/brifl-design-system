@@ -117,7 +117,7 @@ export function InlineEdit({
       onBlur={showButtons ? undefined : () => close(true, false)}
       onKeyDown={onKeyDown}
       className={cn(
-        size === "sm" && "h-7 rounded-sm border-transparent bg-accent px-[3px] focus:border-transparent focus:outline-transparent",
+        size === "sm" && "h-7 rounded-sm bg-accent px-[3px]",
         !showButtons && className,
       )}
     />

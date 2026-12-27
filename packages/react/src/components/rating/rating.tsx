@@ -116,9 +116,9 @@ export function Rating({
 export type EmojiRatingValue = "dislike" | "neutral" | "like";
 
 const emojis = [
-  { value: "dislike", icon: <SmileySadIcon aria-hidden />, on: "text-destructive-strong", hover: "hover:text-destructive-strong" },
-  { value: "neutral", icon: <SmileyMehIcon aria-hidden />, on: "text-warning-strong", hover: "hover:text-warning-strong" },
-  { value: "like", icon: <SmileyIcon aria-hidden />, on: "text-success-strong", hover: "hover:text-success-strong" },
+  { value: "dislike", Icon: SmileySadIcon, on: "text-destructive-strong", hover: "hover:text-destructive-strong" },
+  { value: "neutral", Icon: SmileyMehIcon, on: "text-warning-strong", hover: "hover:text-warning-strong" },
+  { value: "like", Icon: SmileyIcon, on: "text-success-strong", hover: "hover:text-success-strong" },
 ] as const;
 
 const emojiLabels: Record<EmojiRatingValue, string> = { dislike: "Dislike", neutral: "Neutral", like: "Like" };
@@ -164,10 +164,10 @@ export function EmojiRating({
             option,
             value === emoji.value
               ? [emoji.on, "data-disabled:opacity-60"]
-              : [value || props.disabled ? "text-disabled-foreground" : "text-input", !locked && emoji.hover],
+              : [props.disabled ? "text-disabled-foreground" : "text-input", !locked && emoji.hover],
           )}
         >
-          {emoji.icon}
+          <emoji.Icon aria-hidden weight={value === emoji.value ? "fill" : "regular"} />
         </Radio.Root>
       ))}
     </RatingGroup>

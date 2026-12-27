@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { createContext, type ReactElement, type ReactNode, use, useEffect, useMemo, useRef, useState } from "react";
 import { DayPicker, type DayButtonProps, type Matcher, type MonthCaptionProps, useDayPicker } from "react-day-picker";
 
-import { focusRing } from "../../lib/styles";
+import { focusRing, forcedSelected } from "../../lib/styles";
 
 export interface DateRange {
   from: Date;
@@ -153,6 +153,7 @@ function DayButton({ day, modifiers, ...props }: DayButtonProps) {
         focusRing,
         "outline-offset-0",
         modifiers.today && "font-semibold underline underline-offset-3",
+        modifiers.selected && forcedSelected,
         modifiers.selected && !middle ? "bg-primary text-primary-foreground" : "not-disabled:hover:bg-accent-strong",
       )}
     />

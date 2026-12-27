@@ -91,6 +91,9 @@ export const Success: Story = {
       <Input type="email" defaultValue="smartsquirel@thatsagooddomain.com" />
     </Field>
   ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("textbox")).toHaveAccessibleDescription("Looks good");
+  },
 };
 
 export const Disabled: Story = {

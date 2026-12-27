@@ -20,6 +20,7 @@ import {
   popupBox,
   popupGroupLabel,
   popupItem,
+  popupItemHighlight,
   popupItemWithIndicator,
   popupSeparator,
   triggerBox,
@@ -137,6 +138,11 @@ function findLabel(items: BaseSelect.Root.Props<unknown, true>["items"], value: 
   return String(value);
 }
 
+/** A label can be any element. Its value stands in for one that is not plain text. */
+function toText(label: ReactNode, value: unknown) {
+  return typeof label === "string" || typeof label === "number" ? String(label) : String(value);
+}
+
 export type SelectVariant = "primary" | "secondary";
 
 export interface SelectTriggerProps extends Omit<WithClassName<BaseSelect.Trigger.Props>, "children"> {
@@ -150,6 +156,8 @@ export interface SelectTriggerProps extends Omit<WithClassName<BaseSelect.Trigge
   children?: ReactNode | ((value: any) => ReactNode);
   /** Names the button that removes all choices, with `multiple`. */
   clearLabel?: string;
+  /** Names the button that removes one choice, with `multiple`. */
+  getRemoveLabel?: (label: string) => string;
 }
 
 /** Shows the chosen value and opens the list. With `multiple` it shows a removable tag for each choice. */
@@ -158,6 +166,7 @@ export function SelectTrigger({
   placeholder,
   startIcon,
   clearLabel = "Remove all",
+  getRemoveLabel = (label) => `Remove ${label}`,
   children,
   className,
   ...props
@@ -227,6 +236,7 @@ export function SelectTrigger({
             {chosen.values.map((value, index) => (
               <Tag
                 key={index}
+                removeLabel={getRemoveLabel(toText(chosen.label(value), value))}
                 onRemove={(event) =>
                   change(
                     chosen.values.filter((other) => other !== value),
@@ -350,7 +360,7 @@ export type SelectItemProps = WithClassName<BaseSelect.Item.Props>;
 
 export function SelectItem({ children, className, ...props }: SelectItemProps): ReactElement {
   const { indicator, hideChosen } = use(ContentContext);
-  const { chosen } = use(SelectContext);
+  const { chosen, searchable } = use(SelectContext);
   // The row stays mounted, because Base UI drops a chosen value when its row unmounts.
   const isHidden = hideChosen && chosen !== undefined && chosen.values.includes(props.value);
   return (
@@ -361,6 +371,7 @@ export function SelectItem({ children, className, ...props }: SelectItemProps): 
       hidden={isHidden || props.hidden}
       className={cn(
         popupItem,
+        searchable && popupItemHighlight,
         indicator
           ? popupItemWithIndicator
           : "data-selected:font-medium data-selected:text-primary",

@@ -35,8 +35,8 @@
   --panel: #15181e;
   --line: #262a33;
   --ink: #eef0f4;
-  --quiet: #9ba1ae;
-  --brand: #8fabff;
+  --quiet: #caced7;
+  --brand: #a9bfff;
 
   --code-foreground: #d9dde6;
   --code-token-keyword: #f09ae0;
@@ -45,8 +45,8 @@
   --code-token-constant: #a3baff;
   --code-token-function: #a3baff;
   --code-token-parameter: #d9dde6;
-  --code-token-punctuation: #9ba1ae;
-  --code-token-comment: #8b919e;
+  --code-token-punctuation: #caced7;
+  --code-token-comment: #b0b6c2;
   --code-token-link: #7fd8b4;
 }
 

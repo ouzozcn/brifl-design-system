@@ -124,6 +124,7 @@ export const Default: Story = {
     await expect(names()).toHaveLength(2);
     await userEvent.type(canvas.getByRole("searchbox", { name: "Search User" }), "designer");
     await waitFor(() => expect(names()).toHaveLength(3));
+    await waitFor(() => expect(document.querySelector("[data-slot=announcer]")).toHaveTextContent("3 results"));
 
     await userEvent.click(canvas.getByRole("button", { name: "Columns" }));
     await userEvent.click(await screen.findByRole("switch", { name: "Title" }));
@@ -180,7 +181,7 @@ export const Columns: Story = {
   render: function Columns() {
     const [list, setList] = useState(options);
     return (
-      <div className="w-62.5">
+      <div className="w-70">
         <ColumnList columns={list} onColumnsChange={setList} lockable />
       </div>
     );
@@ -195,6 +196,12 @@ export const Columns: Story = {
       { keys: "[/MouseLeft]" },
     ]);
     await expect(labels()).toEqual(["Title", "Email Address", "Department", "Full Name"]);
+    // Without dragging.
+    await userEvent.click(canvas.getByRole("button", { name: "Move Title down" }));
+    await expect(labels()).toEqual(["Department", "Email Address", "Title", "Full Name"]);
+    await userEvent.click(canvas.getByRole("button", { name: "Move Title up" }));
+    await expect(labels()).toEqual(["Title", "Email Address", "Department", "Full Name"]);
+    await expect(canvas.getByRole("button", { name: "Move Title up" })).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(canvas.getByRole("button", { name: "Select all" }));
     await expect(canvas.getByText("4 selected")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Lock Email Address" }));

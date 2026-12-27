@@ -17,7 +17,7 @@ export function Checkbox({ className, ...props }: CheckboxProps): ReactElement {
       data-slot="checkbox"
       {...props}
       className={cn(
-        "group/checkbox relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-input before:absolute before:-inset-0.5 pointer-coarse:before:-inset-2 bg-background text-primary-foreground",
+        "group/checkbox relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-input before:absolute before:-inset-[3px] pointer-coarse:before:-inset-2 bg-background text-primary-foreground",
         "transition-colors motion-reduce:transition-none",
         focusRing,
         "not-data-disabled:hover:border-primary",

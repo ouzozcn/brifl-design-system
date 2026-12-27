@@ -132,7 +132,10 @@
   --color-brifl-red-subtle: #ffe1e4;
   --color-brifl-red-strong: #b00d2c;
   /* Filled stars. */
-  --color-brifl-amber: #e59500;
+  --color-brifl-amber: #c57f00;
+  /* Behind the initials of an Avatar. */
+  --color-brifl-teal: #8ac3d8;
+  --color-brifl-coral: #d03a5c;
 
   --color-brifl-secondary-1: #60a3bc;
   --color-brifl-secondary-2: #4a69bd;

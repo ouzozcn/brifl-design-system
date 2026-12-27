@@ -817,7 +817,7 @@ export const components: ComponentPage[] = [
     description: "Explains something in a few words on hover or keyboard focus.",
     guidelines: [
       "Tooltips do not open on touch screens, so never put needed information in one.",
-      "Screen readers do not read the tooltip. An `IconButton` still needs its own `aria-label`.",
+      "Screen readers read the tooltip after the name of the button. An `IconButton` still needs its own `aria-label`.",
       "Wrap the app in one `TooltipProvider`, so moving between tooltips has no delay.",
     ],
     keyboard: [["Tab", "Opens the tooltip when its button gets focus."], ["Esc", "Closes the tooltip."]],
