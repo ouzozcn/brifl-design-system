@@ -10,7 +10,7 @@ import { componentProps } from "./plugins/component-props";
 import { phosphorIcons } from "./plugins/phosphor-icons";
 
 const summary =
-  "Documentation website of the brifl design system, a React component library. It has the foundations, live component examples with their code, and an icon search.";
+  "Documentation website of brifl UI, a React component library. It has the foundations, live component examples with their code, and an icon search.";
 
 // `--mode preview` makes one HTML file that can be shared without a server.
 export default defineConfig(async ({ mode }) => ({

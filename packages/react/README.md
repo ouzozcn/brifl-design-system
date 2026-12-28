@@ -1,6 +1,6 @@
 # @brifl/react
 
-React components for the brifl design system, built with Tailwind CSS and [Base UI](https://base-ui.com).
+The React components of brifl UI, built with Tailwind CSS and [Base UI](https://base-ui.com).
 
 ```sh
 npm install @brifl/react @phosphor-icons/react

@@ -8,7 +8,7 @@
 
 /*
  * The website has its own colors and font, so its look can change without touching the components.
- * Components only use the brifl theme, and show on `.canvas`.
+ * Components only use the brifl UI theme, and show on `.canvas`.
  */
 :root {
   --page: #ffffff;

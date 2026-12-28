@@ -17,18 +17,18 @@ export function replaceLinks(text: string, linkTo: LinkTo) {
 }
 
 /**
- * Says what brifl is, for an assistant that gets only this page. `index` is the address of the list of all pages.
+ * Says what brifl UI is, for an assistant that gets only this page. `index` is the address of the list of all pages.
  */
 export function getIntroduction(subject: string, index: string) {
   const setup = isReleased
     ? "Install it with `npm install @brifl/react @phosphor-icons/react`."
     : "The package is not on npm yet. After the first release, install it with `npm install @brifl/react @phosphor-icons/react`.";
   return [
-    "## About brifl",
-    `${subject} of the brifl design system, an open-source library of accessible React components, built on Base UI and Tailwind CSS. brifl looks calm and friendly: white surfaces, one blue for main actions, rounded corners, the Readex Pro typeface and Phosphor icons.`,
+    "## About brifl UI",
+    `${subject} of brifl UI, an open-source library of accessible React components, built on Base UI and Tailwind CSS. brifl UI looks calm and friendly: white surfaces, one blue for main actions, rounded corners, the Readex Pro typeface and Phosphor icons.`,
     [
-      `- **Setup:** brifl needs React 19. ${setup} With Tailwind CSS 4, import \`@brifl/react/theme.css\` after \`tailwindcss\`. Without Tailwind, import \`@brifl/react/styles.css\` instead. See [Installation](/installation).`,
-      "- **Code:** import every component from `@brifl/react`. brifl is not shadcn/ui, so names and props can differ. Use only the props on these pages and those of Base UI. To render another element, use `render`, not `asChild`.",
+      `- **Setup:** brifl UI needs React 19. ${setup} With Tailwind CSS 4, import \`@brifl/react/theme.css\` after \`tailwindcss\`. Without Tailwind, import \`@brifl/react/styles.css\` instead. See [Installation](/installation).`,
+      "- **Code:** import every component from `@brifl/react`. brifl UI is not shadcn/ui, so names and props can differ. Use only the props on these pages and those of Base UI. To render another element, use `render`, not `asChild`.",
       "- **Look:** use the theme's colors, such as `bg-primary`, instead of hex values. See [Theming](/theming).",
       `- **Mockups without React:** use the [design guide](${siteUrl}/${downloads.design}), which has the colors, type and sizes.`,
       `- **Everything else:** the [list of all components and rules](${index}).`,
@@ -90,6 +90,6 @@ export function getMarkdown(page: ComponentPage, linkTo = linkToSite, index: str
 
 function getOtherProps({ baseUi, otherProps }: ComponentPage) {
   if (otherProps === "none") return "The tables list every prop.";
-  if (baseUi && !otherProps) return "The tables list the props that brifl adds. Props of the Base UI component work too.";
-  return "The tables list the props that brifl adds. Other props go to the HTML element.";
+  if (baseUi && !otherProps) return "The tables list the props that brifl UI adds. Props of the Base UI component work too.";
+  return "The tables list the props that brifl UI adds. Other props go to the HTML element.";
 }

@@ -4,7 +4,7 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "./theme.css";
 
-/* Tailwind's page-wide reset would change the host app, so only brifl elements are reset. */
+/* Tailwind's page-wide reset would change the host app, so only brifl UI elements are reset. */
 @layer base {
   :where([data-slot]),
   :where([data-slot])::before,

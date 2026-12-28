@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- The first release of brifl: React components built on Base UI and Tailwind CSS.
+- The first release of brifl UI: React components built on Base UI and Tailwind CSS.
   
   - **Forms:** Autocomplete, Checkbox, Date Picker, Field, Inline Edit, Input, Radio, Range, Rating, Select, Time Picker and Toggle.
   - **Actions and menus:** Button, Dropdown Menu, Drawer, Modal, Popover and Tooltip.

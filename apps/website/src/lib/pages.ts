@@ -43,16 +43,16 @@ export interface ComponentPage extends PlainPage {
 
 export const home: PlainPage = {
   slug: "",
-  title: "brifl design system",
+  title: "brifl UI",
   description:
-    "Accessible React components and icons from the brifl design system, built on Base UI and styled with Tailwind CSS.",
+    "brifl UI is an open-source library of accessible React components and icons, built on Base UI and styled with Tailwind CSS.",
 };
 
 export const guides: PlainPage[] = [
   {
     slug: "installation",
     title: "Installation",
-    description: "Add brifl to a React app, with or without Tailwind CSS.",
+    description: "Add brifl UI to a React app, with or without Tailwind CSS.",
   },
   {
     slug: "theming",
@@ -62,7 +62,7 @@ export const guides: PlainPage[] = [
   {
     slug: "ai",
     title: "AI assistants",
-    description: "Help Claude, Codex, Gemini and other assistants design and build with brifl.",
+    description: "Help Claude, Codex, Gemini and other assistants design and build with brifl UI.",
   },
 ];
 
@@ -70,7 +70,7 @@ export const foundations: PlainPage[] = [
   {
     slug: "color",
     title: "Color",
-    description: "The brifl palette, and how readable text is on each color. Select a color to copy it.",
+    description: "The brifl UI palette, and how readable text is on each color. Select a color to copy it.",
   },
   {
     slug: "typography",
@@ -308,7 +308,7 @@ export const components: ComponentPage[] = [
     title: "Comment",
     description: "Feedback from one person, with likes and replies.",
     guidelines: [
-      "Links in `CommentText` get the brifl look, so a mention is a normal link.",
+      "Links in `CommentText` get the brifl UI look, so a mention is a normal link.",
       "The component does not store anything. Save likes and replies in your own code.",
     ],
     keyboard: [

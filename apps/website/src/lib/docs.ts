@@ -18,19 +18,19 @@ const tsx = ({ source }: { source: string }) => `\`\`\`tsx\n${source}\n\`\`\``;
 const table = (head: string[], rows: string[][]) =>
   [head, head.map(() => "---"), ...rows].map((row) => `| ${row.join(" | ")} |`).join("\n");
 
-const releaseNote = isReleased ? [] : ["> brifl is not on npm yet. Installing it will work after the first release."];
+const releaseNote = isReleased ? [] : ["> brifl UI is not on npm yet. Installing it will work after the first release."];
 
 /** The pages that are not about one component. Their text is close to the website's, which has more to look at. */
 const guideBlocks: Record<string, string[]> = {
   installation: [
     ...releaseNote,
-    "brifl needs React 19. Tailwind CSS 4 is optional.",
+    "brifl UI needs React 19. Tailwind CSS 4 is optional.",
     "```sh\nnpm install @brifl/react @phosphor-icons/react\n```",
     "## With Tailwind CSS",
     "Import the theme after Tailwind, in the main stylesheet.",
     css(setup),
     "## Without Tailwind CSS",
-    "Import the ready-made stylesheet once, where the app starts. It only has the classes that brifl uses itself, so Tailwind classes in your own code do nothing.",
+    "Import the ready-made stylesheet once, where the app starts. It only has the classes that brifl UI uses itself, so Tailwind classes in your own code do nothing.",
     tsx(noTailwind),
     "## Use a component",
     tsx(usage),
@@ -74,7 +74,7 @@ const guideBlocks: Record<string, string[]> = {
     ),
   ],
   icons: [
-    "Icons come from `@phosphor-icons/react`, and their names end in `Icon`. They are as large as the text around them, and brifl components set the size of the icons inside them. In React Server Components, import from `@phosphor-icons/react/ssr`.",
+    "Icons come from `@phosphor-icons/react`, and their names end in `Icon`. They are as large as the text around them, and brifl UI components set the size of the icons inside them. In React Server Components, import from `@phosphor-icons/react/ssr`.",
     tsx(icons),
     "The weights are `thin`, `light`, `regular`, `bold`, `fill` and `duotone`. Search all icons at https://phosphoricons.com.",
   ],
@@ -106,7 +106,7 @@ function getIndex(linkTo: LinkTo) {
   const getExports = ({ parts }: ComponentPage) =>
     parts.map((part) => `\`${typeof part === "string" ? part : part.name}\``).join(", ");
   return [
-    "# brifl design system",
+    "# brifl UI",
     `> ${getPage(home.slug).description}`,
     ...releaseNote,
     "Read a component's page before you use it. It has examples, props and what to do for accessibility.",
@@ -118,17 +118,17 @@ function getIndex(linkTo: LinkTo) {
   ].join("\n\n");
 }
 
-/** With an `index`, each page starts with an introduction to brifl, because people share pages on their own. */
+/** With an `index`, each page starts with an introduction to brifl UI, because people share pages on their own. */
 const getPages = (linkTo: LinkTo, index: string | null) => [
   ...guidePages.map((page) => [`${page.slug}.md`, replaceLinks(getGuide(page, index), linkTo)] as const),
   ...components.map((page) => [`${page.slug}.md`, getMarkdown(page, linkTo, index)] as const),
 ];
 
-/** The look of brifl without the React package, for designers who want a mockup from an assistant. */
+/** The look of brifl UI without the React package, for designers who want a mockup from an assistant. */
 function getDesignGuide(linkTo: LinkTo) {
   const blocks = [
-    "# brifl design guide",
-    `brifl is an open-source design system with ${components.length} accessible components. This guide says how it looks, and when to use each component. Use it to make mockups and prototypes in the brifl style, in HTML and CSS or in a design tool.`,
+    "# brifl UI design guide",
+    `brifl UI is an open-source design system with ${components.length} accessible components. This guide says how it looks, and when to use each component. Use it to make mockups and prototypes in the brifl UI style, in HTML and CSS or in a design tool.`,
     "Do not import `@brifl/react` in a mockup, unless the project already has it. Draw the components with the values below. For production code, read the React documentation at " +
       `${siteUrl}/llms.txt.`,
     "## Principles",
@@ -202,7 +202,7 @@ export function getSiteFiles(): Record<string, string> {
   const linkTo: LinkTo = (slug, hash) => `${siteUrl}/${slug}.md${hash}`;
   const full = [
     `- [Everything in one file](${siteUrl}/llms-full.txt)`,
-    `- [Design guide](${siteUrl}/${downloads.design}): The look of brifl, for mockups without the React package.`,
+    `- [Design guide](${siteUrl}/${downloads.design}): The look of brifl UI, for mockups without the React package.`,
   ].join("\n");
   const everything = [`${getIndex(linkTo)}\n`, ...getPages(linkTo, null).map(([, text]) => text)].join("\n---\n\n");
   return {

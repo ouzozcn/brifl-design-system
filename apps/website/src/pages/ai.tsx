@@ -35,7 +35,7 @@ const downloadList = [
   {
     file: downloads.skill,
     title: "Skill",
-    text: "The rules of brifl. For assistants that take skills, when you do not use the command below.",
+    text: "The rules of brifl UI. For assistants that take skills, when you do not use the command below.",
   },
 ];
 
@@ -82,18 +82,18 @@ export function AiPage() {
         For one component, open its page and choose <strong className="font-medium text-ink">Download</strong>. Then ask,
         for example:
       </p>
-      <Command>Design a settings page in the brifl style, using the attached guide</Command>
+      <Command>Design a settings page in the brifl UI style, using the attached guide</Command>
 
       <Heading>Install the skill</Heading>
       <Text>
-        A skill is a short guide that an assistant opens when a task needs it. This one teaches it how brifl works, and
+        A skill is a short guide that an assistant opens when a task needs it. This one teaches it how brifl UI works, and
         where to look up each component. Run this in your project, and choose the assistants you use.
       </Text>
       <Command>{`npx skills add ${repository}`}</Command>
       <p className="mt-4 mb-4 max-w-2xl leading-relaxed text-pretty text-quiet">
         It works with Claude Code, Codex, Gemini CLI and most other coding assistants. Then ask for what you need:
       </p>
-      <Command>Build a settings page with brifl</Command>
+      <Command>Build a settings page with brifl UI</Command>
 
       <Heading>Or add a note to your project</Heading>
       <Text>
@@ -119,7 +119,7 @@ export function AiPage() {
         Without a file, use the <strong className="font-medium text-ink">Copy page</strong> button of a component. Paste
         the page into Claude, ChatGPT or Gemini, and ask your question below it. If the assistant can open links, start with this:
       </Text>
-      <Command>{`Read ${siteUrl}/llms.txt, then help me build a form with brifl.`}</Command>
+      <Command>{`Read ${siteUrl}/llms.txt, then help me build a form with brifl UI.`}</Command>
 
       <Heading>What assistants can read</Heading>
       <Text>Plain text versions of this website, which are made from the same source.</Text>
