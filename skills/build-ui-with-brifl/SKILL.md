@@ -10,7 +10,7 @@ description: Build or change React interfaces with brifl UI (@brifl/react). Use 
 ## Find the documentation
 
 1. If the package is installed, read `node_modules/@brifl/react/dist/docs/README.md`. It lists every page, and matches the installed version. In a monorepo, look in the `node_modules` of the app that uses it.
-2. Otherwise fetch https://brifl-design-system.vercel.app/llms.txt.
+2. Otherwise fetch https://briflui.dev/llms.txt.
 
 Before you use a component, read its page. It has working examples, every prop that brifl UI adds, and what you have to do for accessibility. Do not guess props.
 

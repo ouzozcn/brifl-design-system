@@ -25,7 +25,7 @@ export default function CreateBrief() {
 }
 ```
 
-It needs React 19. See [the documentation](https://brifl-design-system.vercel.app) for every component.
+It needs React 19. See [the documentation](https://briflui.dev) for every component.
 
 ## AI assistants
 
