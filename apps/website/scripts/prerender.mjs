@@ -1,5 +1,5 @@
 // Writes one HTML file per page, so pages show before JavaScript loads and search engines can read them.
-// Also writes the pages as Markdown, for AI assistants.
+// Also writes the pages as Markdown, for AI assistants, and the sitemap and robots.txt.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
@@ -22,17 +22,24 @@ const isPullRequest = process.env.VERCEL_ENV === "preview";
 
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
-for (const { file, path, title, description, hidden } of pages) {
+for (const { file, path, title, description, hidden, canonical, structuredData } of pages) {
   // Tells AI assistants that open the page where its Markdown version is.
   const markdown = `${path.slice(1)}.md`;
   const alternate = files[markdown] ? `<link rel="alternate" type="text/markdown" href="/${markdown}" />` : "";
+  // Without "<", no text can end the script early.
+  const search = canonical
+    ? `<link rel="canonical" href="${canonical}" />
+    <script type="application/ld+json">${JSON.stringify(structuredData).replaceAll("<", "\\u003c")}</script>`
+    : "";
   // Hidden pages are the examples inside frames. Counting them would add visits that nobody made.
   const isCounted = !hidden && !isPullRequest;
   const html = template
     .replace('<meta charset="utf-8" />', (charset) => (isCounted ? `${charset}\n    ${analytics}` : charset))
     .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + escape(description))
-    .replace("</title>", hidden ? '</title><meta name="robots" content="noindex" />' : `</title>${alternate}`)
+    .replace("</title>", () =>
+      hidden ? '</title><meta name="robots" content="noindex" />' : `</title>${alternate}${search}`,
+    )
     .replace("<!--app-->", () => render(path));
   const target = new URL(file, dist);
   await mkdir(dirname(target.pathname), { recursive: true });
