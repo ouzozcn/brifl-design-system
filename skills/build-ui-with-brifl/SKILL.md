@@ -14,7 +14,7 @@ description: Build or change React interfaces with brifl UI (@brifl/react). Use 
 
 Before you use a component, read its page. It has working examples, every prop that brifl UI adds, and what you have to do for accessibility. Do not guess props.
 
-The package is not on npm yet. If `npm install @brifl/react` fails, say so, and do not install a package with a similar name.
+If `npm install @brifl/react` fails, say so, and do not install a package with a similar name.
 
 ## Rules
 

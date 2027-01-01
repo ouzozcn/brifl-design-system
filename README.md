@@ -2,8 +2,6 @@
 
 An open-source React component library, built with Tailwind CSS and [Base UI](https://base-ui.com), starting from [shadcn/ui](https://ui.shadcn.com).
 
-> brifl UI is not on npm yet. The command below will work after the first release.
-
 ```sh
 npm install @brifl/react @phosphor-icons/react
 ```
