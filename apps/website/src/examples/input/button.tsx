@@ -2,7 +2,7 @@ import { InputGroup, InputGroupAddon, InputGroupIconButton, InputGroupInput } fr
 import { CheckIcon, CopyIcon, GithubLogoIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
-const repository = "git@github.com:brifl-ds/brifl-design-system.git";
+const repository = "git@github.com:ouzozcn/brifl-ui.git";
 
 export default function CopyInput() {
   const [copied, setCopied] = useState(false);

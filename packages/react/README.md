@@ -29,7 +29,7 @@ It needs React 19. See [the documentation](https://briflui.dev) for every compon
 
 ## AI assistants
 
-The documentation is in this package as Markdown, in `dist/docs/README.md`. To teach your assistant how to use it, run `npx skills add ouzozcn/brifl-design-system`.
+The documentation is in this package as Markdown, in `dist/docs/README.md`. To teach your assistant how to use it, run `npx skills add ouzozcn/brifl-ui`.
 
 ## License
 
