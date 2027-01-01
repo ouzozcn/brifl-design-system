@@ -97,7 +97,7 @@ export function Source({ title, href, origin, className, ...props }: SourceProps
         className,
       )}
     >
-      <span className="flex min-w-0 flex-col gap-1 pt-0.5">
+      <span data-slot="source-text" className="flex min-w-0 flex-col gap-1 pt-0.5">
         {href === undefined ? (
           <span className="truncate">{title}</span>
         ) : (

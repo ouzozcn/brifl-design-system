@@ -47,7 +47,7 @@ export function Message({
         className,
       )}
     >
-      <h3 className="sr-only">{author}</h3>
+      <h3 data-slot="message-author" className="sr-only">{author}</h3>
       {children}
     </article>
   );

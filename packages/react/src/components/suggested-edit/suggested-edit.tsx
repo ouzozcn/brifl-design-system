@@ -130,10 +130,10 @@ export function SuggestedEdit({
         className,
       )}
     >
-      <div className="flex min-h-[49px] flex-wrap items-center justify-between gap-2 border-b border-border py-2 pr-2 pl-[15px]">
+      <div data-slot="suggested-edit-header" className="flex min-h-[49px] flex-wrap items-center justify-between gap-2 border-b border-border py-2 pr-2 pl-[15px]">
         <h4 id={id} data-slot="suggested-edit-title" className="leading-tight font-medium">{title}</h4>
         {status === "pending" ? (
-          <div className="ml-auto flex gap-1">
+          <div data-slot="suggested-edit-actions" className="ml-auto flex gap-1">
             <Button size="sm" variant="text" startIcon={<XIcon aria-hidden weight="bold" />} onClick={() => answer(onDiscard)}>
               {discardLabel}
             </Button>
@@ -142,7 +142,7 @@ export function SuggestedEdit({
             </Button>
           </div>
         ) : (
-          <span className="pr-2 text-muted-foreground">{status === "accepted" ? acceptedLabel : discardedLabel}</span>
+          <span data-slot="suggested-edit-outcome" className="pr-2 text-muted-foreground">{status === "accepted" ? acceptedLabel : discardedLabel}</span>
         )}
       </div>
       <p data-slot="suggested-edit-text" className="p-[15px] leading-relaxed whitespace-pre-wrap wrap-anywhere">
@@ -154,7 +154,7 @@ export function SuggestedEdit({
             if (kind === "removed")
               return <del key={index} className="rounded-sm bg-destructive-subtle text-destructive-strong decoration-1"><span className="sr-only"> {removedLabel}: </span>{text}</del>;
             if (kind === "added")
-              return <ins key={index} className="rounded-sm bg-success-subtle [del+&]:ml-1 text-success-strong decoration-1 underline-offset-3"><span className="sr-only"> {addedLabel}: </span>{text}</ins>;
+              return <ins data-slot="suggested-edit-added" key={index} className="rounded-sm bg-success-subtle [del+&]:ml-1 text-success-strong decoration-1 underline-offset-3"><span className="sr-only"> {addedLabel}: </span>{text}</ins>;
             return <span key={index}>{text}</span>;
             // oxlint-enable react/no-array-index-key
           })}

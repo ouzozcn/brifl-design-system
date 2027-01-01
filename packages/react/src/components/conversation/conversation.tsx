@@ -63,7 +63,7 @@ export function Conversation({
         onScroll={checkPosition}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain -outline-offset-2 [scrollbar-color:var(--disabled-foreground)_transparent] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <div ref={content} className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-6">
+        <div data-slot="conversation-content" ref={content} className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-6">
           {children}
         </div>
       </div>
