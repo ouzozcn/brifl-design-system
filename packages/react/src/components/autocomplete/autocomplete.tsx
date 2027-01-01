@@ -43,6 +43,7 @@ export function AutocompleteInput({
     >
       {startIcon && <span className="flex shrink-0 text-placeholder [&_svg]:size-6">{startIcon}</span>}
       <BaseAutocomplete.Input
+        data-slot="autocomplete-control"
         {...props}
         className="h-full min-w-0 flex-1 bg-transparent pr-[11px] outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-muted-foreground"
       />
@@ -64,7 +65,7 @@ export function AutocompleteContent({
 }: AutocompleteContentProps): ReactElement {
   return (
     <BaseAutocomplete.Portal>
-      <BaseAutocomplete.Positioner align="start" sideOffset={8} className="z-50">
+      <BaseAutocomplete.Positioner data-slot="autocomplete-positioner" align="start" sideOffset={8} className="z-50">
         <BaseAutocomplete.Popup
           data-slot="autocomplete-content"
           className={cn(
@@ -74,10 +75,10 @@ export function AutocompleteContent({
             className,
           )}
         >
-          <BaseAutocomplete.Empty className="px-2 py-2.5 text-muted-foreground empty:hidden">
+          <BaseAutocomplete.Empty data-slot="autocomplete-empty" className="px-2 py-2.5 text-muted-foreground empty:hidden">
             {emptyMessage}
           </BaseAutocomplete.Empty>
-          <BaseAutocomplete.List className="outline-none" {...props} />
+          <BaseAutocomplete.List data-slot="autocomplete-list" className="outline-none" {...props} />
         </BaseAutocomplete.Popup>
       </BaseAutocomplete.Positioner>
     </BaseAutocomplete.Portal>

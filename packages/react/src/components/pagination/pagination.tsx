@@ -94,7 +94,7 @@ export function Pagination({
       {...props}
       className={cn("flex flex-wrap items-center gap-2 font-brifl text-sm leading-tight", className)}
     >
-      <ul className="flex flex-wrap items-center sm:gap-1">
+      <ul data-slot="pagination-list" className="flex flex-wrap items-center sm:gap-1">
         <li>{link(page - 1, previousLabel, <CaretLeftIcon aria-hidden size={16} weight="bold" />)}</li>
         {getPages(page, count).map((entry) => (
           <li key={entry}>

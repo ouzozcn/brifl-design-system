@@ -124,6 +124,7 @@ export function ColumnList({
     const atEnd = columns[target] === undefined;
     return (
       <button
+        data-slot="column-list-move"
         type="button"
         aria-label={name}
         // Stays focusable, so that reaching an end does not drop the keyboard focus.
@@ -143,13 +144,14 @@ export function ColumnList({
 
   return (
     <div data-slot="column-list" className={cn("w-full font-brifl text-sm leading-tight", className)}>
-      <ul ref={list}>
+      <ul ref={list} data-slot="column-list-items">
         {columns.map(({ id, label, visible, locked = false }) => (
           <li
             key={id}
             className={cn("flex h-10 items-center gap-2 rounded-sm", dragged === id && "bg-accent-strong")}
           >
             <button
+              data-slot="column-list-handle"
               type="button"
               aria-label={getMoveLabel(label)}
               disabled={locked}
@@ -181,6 +183,7 @@ export function ColumnList({
             )}
             {lockable && (
               <button
+                data-slot="column-list-toggle"
                 type="button"
                 aria-label={getLockLabel(label)}
                 aria-pressed={locked}
@@ -197,7 +200,7 @@ export function ColumnList({
           </li>
         ))}
       </ul>
-      <div className="mt-2 flex items-center justify-between gap-4">
+      <div data-slot="column-list-footer" className="mt-2 flex items-center justify-between gap-4">
         <Button
           type="button"
           variant="text"

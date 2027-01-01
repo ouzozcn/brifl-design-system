@@ -121,6 +121,7 @@ function CaptionButton({
 }) {
   return (
     <button
+      data-slot="calendar-navigation"
       type="button"
       aria-label={label}
       aria-disabled={!onClick || undefined}
@@ -145,6 +146,7 @@ function DayButton({ day, modifiers, ...props }: DayButtonProps) {
   const middle = modifiers.range_middle;
   return (
     <button
+      data-slot="calendar-day"
       ref={button}
       {...props}
       data-day={day.isoDate}

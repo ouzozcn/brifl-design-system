@@ -148,10 +148,12 @@ function Column({
       value={(value ?? null) as number}
       onValueChange={onValueChange}
       ref={scrollToChosen}
+      data-slot="time-picker-column"
       className="flex flex-1 flex-col items-center gap-0 overflow-y-auto overscroll-contain py-1 [scrollbar-color:var(--disabled-foreground)_var(--border)] [scrollbar-width:thin]"
     >
       {options.map((option) => (
         <Radio.Root
+          data-slot="time-picker-option"
           key={option.value}
           value={option.value}
           className={cn(

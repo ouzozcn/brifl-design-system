@@ -72,7 +72,7 @@ export function Tooltip({
     >
       <BaseTooltip.Trigger render={trigger} delay={delay} />
       <BaseTooltip.Portal>
-        <BaseTooltip.Positioner side={side} sideOffset={10} className="z-50">
+        <BaseTooltip.Positioner data-slot="tooltip-positioner" side={side} sideOffset={10} className="z-50">
           <BaseTooltip.Popup
             id={id}
             role="tooltip"

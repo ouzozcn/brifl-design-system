@@ -48,7 +48,7 @@ export function Comment({
             </span>
             {detail && <span className="text-xs leading-tight text-muted-foreground">{detail}</span>}
           </div>
-          {time && <div className="mt-0.5 text-xs leading-tight text-muted-foreground">{time}</div>}
+          {time && <div data-slot="comment-date" className="mt-0.5 text-xs leading-tight text-muted-foreground">{time}</div>}
         </header>
         {children}
       </div>
@@ -178,6 +178,7 @@ export function CommentReplyForm({
       )}
     >
       <textarea
+        data-slot="comment-reply-input"
         aria-label={placeholder}
         placeholder={placeholder}
         // oxlint-disable-next-line jsx-a11y/no-autofocus
@@ -186,7 +187,7 @@ export function CommentReplyForm({
         onChange={(event) => setText(event.target.value)}
         className="block min-h-20 w-full resize-y bg-transparent px-[11px] py-[9px] leading-normal outline-none placeholder:text-placeholder"
       />
-      <div className="flex items-center gap-2 border-t border-border py-[5px] pr-[7px] pl-[7px]">
+      <div data-slot="comment-reply-footer" className="flex items-center gap-2 border-t border-border py-[5px] pr-[7px] pl-[7px]">
         {tools}
         <Button type="submit" size="sm" className="ml-auto">
           {submitLabel}
@@ -216,6 +217,7 @@ export function CommentReplies({
   return (
     <Collapsible.Root data-slot="comment-replies" {...props} className={cn("w-full", className)}>
       <Collapsible.Trigger
+        data-slot="comment-replies-trigger"
         className={cn(actionStyle, "group/replies -mx-1 text-sm leading-tight")}
       >
         <CaretDownIcon
@@ -226,7 +228,7 @@ export function CommentReplies({
         <span className="group-data-panel-open/replies:hidden">{showLabel}</span>
         <span className="hidden group-data-panel-open/replies:inline">{hideLabel}</span>
       </Collapsible.Trigger>
-      <Collapsible.Panel className="flex flex-col gap-6 pt-4">{children}</Collapsible.Panel>
+      <Collapsible.Panel data-slot="comment-replies-panel" className="flex flex-col gap-6 pt-4">{children}</Collapsible.Panel>
     </Collapsible.Root>
   );
 }
