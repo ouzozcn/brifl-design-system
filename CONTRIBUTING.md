@@ -2,6 +2,8 @@
 
 The [README](README.md) covers setup and how to add a component.
 
+Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Pull requests
 
 1. Work on a branch, [named by its type](#branch-names), and open a pull request to `main`.
