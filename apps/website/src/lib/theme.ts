@@ -9,7 +9,7 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** Whether the website is dark. Components keep their light look, because brifl has no dark design. */
+/** Whether the website is dark. Components keep their light look, because brifl UI has no dark design. */
 export function useDark(): [dark: boolean, setDark: (dark: boolean) => void] {
   const dark = useSyncExternalStore(
     subscribe,

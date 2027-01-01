@@ -95,7 +95,7 @@ export function ReleaseNote({ children }: { children: ReactNode }) {
   if (isReleased) return null;
   return (
     <p className="rounded-xl border border-line bg-panel px-4 py-3 text-sm leading-relaxed">
-      <strong className="font-medium">brifl is not on npm yet.</strong> <span className="text-quiet">{children}</span>
+      <strong className="font-medium">brifl UI is not on npm yet.</strong> <span className="text-quiet">{children}</span>
     </p>
   );
 }

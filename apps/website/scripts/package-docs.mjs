@@ -1,4 +1,4 @@
-// Writes the documentation into the built package as Markdown, for AI assistants that work in an app with brifl.
+// Writes the documentation into the built package as Markdown, for AI assistants that work in an app with brifl UI.
 import { mkdir, rm, writeFile } from "node:fs/promises";
 
 const server = new URL("../dist-docs/", import.meta.url);

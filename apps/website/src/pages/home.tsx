@@ -16,7 +16,7 @@ const facts = [
     title: "Tailwind is optional",
     text: "Use your own Tailwind CSS setup, or import one ready-made stylesheet.",
     to: "/installation",
-    link: "Install brifl",
+    link: "Install brifl UI",
   },
   {
     title: "Yours to theme",
@@ -43,7 +43,7 @@ export function HomePage() {
     <div className="mx-auto w-full max-w-360 px-4 lg:px-8">
       <div className="flex flex-col items-start pt-16 pb-12 md:pt-24 md:pb-16">
         <h1 className="max-w-3xl font-brifl text-4xl leading-[1.1] font-semibold tracking-tight text-balance md:text-6xl">
-          The brifl design system, built for React
+          brifl UI, a design system built for React
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-quiet">
           {components.length} accessible components with a friendly look, on top of Base UI and Tailwind CSS.

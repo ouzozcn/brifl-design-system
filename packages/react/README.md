@@ -1,6 +1,6 @@
 # @brifl/react
 
-React components for the brifl design system, built with Tailwind CSS and [Base UI](https://base-ui.com).
+The React components of brifl UI, built with Tailwind CSS and [Base UI](https://base-ui.com).
 
 ```sh
 npm install @brifl/react @phosphor-icons/react
@@ -25,7 +25,7 @@ export default function CreateBrief() {
 }
 ```
 
-It needs React 19. See [the documentation](https://brifl-design-system.vercel.app) for every component.
+It needs React 19. See [the documentation](https://briflui.dev) for every component.
 
 ## AI assistants
 

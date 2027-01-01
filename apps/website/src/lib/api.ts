@@ -27,7 +27,7 @@ const commonProps: Record<string, string> = {
   align: "Which edge it lines up with on that side.",
 };
 
-/** The page's exported components, with the props that brifl adds to each. */
+/** The page's exported components, with the props that brifl UI adds to each. */
 export function getApi({ parts, defaults = {} }: ComponentPage): PartApi[] {
   return parts.map((part) => {
     const name = typeof part === "string" ? part : part.name;

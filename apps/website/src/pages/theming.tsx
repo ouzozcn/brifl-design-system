@@ -21,7 +21,7 @@ export function ThemingPage() {
     <DocPage page={page} toc={toc}>
       <Text>
         Components take their colors from CSS variables. The names match shadcn/ui, so blocks made for it pick up the
-        brifl look.
+        brifl UI look.
       </Text>
 
       <Heading>Change the theme</Heading>

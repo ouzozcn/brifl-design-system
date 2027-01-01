@@ -1,7 +1,7 @@
 {
   "name": "@brifl/react",
   "version": "0.1.0",
-  "description": "React components for the brifl design system",
+  "description": "The React components of brifl UI",
   "keywords": [
     "react",
     "components",
@@ -10,7 +10,7 @@
     "tailwindcss",
     "base-ui"
   ],
-  "homepage": "https://brifl-design-system.vercel.app",
+  "homepage": "https://briflui.dev",
   "bugs": "https://github.com/ouzozcn/brifl-design-system/issues",
   "repository": {
     "type": "git",

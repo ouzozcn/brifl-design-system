@@ -1,10 +1,10 @@
-import { homepage, version } from "@brifl/react/package.json";
+import { homepage } from "@brifl/react/package.json";
 
 /** The address of this website, without a slash at the end. */
 export const siteUrl = homepage;
 
-/** The version stays 0.0.0 until the first release. */
-export const isReleased = version !== "0.0.0";
+/** Whether the package is on npm. Until then, the website says that it cannot be installed yet. */
+export const isReleased: boolean = false;
 
 /** Files on the AI assistants page. `src/lib/docs.ts` writes them. */
 export const downloads = { everything: "brifl.md", design: "brifl-design.md", skill: "SKILL.md" };

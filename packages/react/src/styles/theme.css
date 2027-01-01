@@ -1,10 +1,10 @@
 /*
- * brifl theme for Tailwind CSS 4.
+ * brifl UI theme for Tailwind CSS 4.
  *
  *   @import "tailwindcss";
  *   @import "@brifl/react/theme.css";
  *
- * Semantic variables use the shadcn/ui names, so blocks made for shadcn/ui pick up the brifl look.
+ * Semantic variables use the shadcn/ui names, so blocks made for shadcn/ui pick up the brifl UI look.
  * Override any of them after this import to change the theme.
  */
 

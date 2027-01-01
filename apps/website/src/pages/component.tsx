@@ -62,7 +62,7 @@ export function ComponentPage({ page }: { page: Page }) {
             <a href={getBaseUiLink(page.baseUi)} className={linkStyle}>
               the Base UI component
             </a>{" "}
-            work too. These are the ones that brifl adds.
+            work too. These are the ones that brifl UI adds.
           </>
         )}
       </Text>

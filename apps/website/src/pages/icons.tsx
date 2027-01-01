@@ -35,7 +35,7 @@ export function IconsPage() {
   return (
     <DocPage page={page}>
       <Text>
-        Icons are as large as the text around them, and brifl components set the size of the icons inside them. Use{" "}
+        Icons are as large as the text around them, and brifl UI components set the size of the icons inside them. Use{" "}
         <InlineCode>weight</InlineCode> for another style. In React Server Components, import from{" "}
         <InlineCode>@phosphor-icons/react/ssr</InlineCode>. The{" "}
         <a href="https://github.com/phosphor-icons/react" className={linkStyle}>

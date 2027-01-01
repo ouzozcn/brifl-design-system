@@ -52,7 +52,7 @@ export function Layout() {
       </a>
       <header className="sticky top-0 z-20 border-b border-line bg-page">
         <div className="mx-auto flex h-14 max-w-360 items-center gap-6 px-4 lg:px-8">
-          <Link to="/" aria-label="brifl, home" className="focusable rounded-sm">
+          <Link to="/" aria-label="brifl UI, home" className="focusable rounded-sm">
             <Logo />
           </Link>
           <nav aria-label="Main" className="flex items-center gap-1 max-md:hidden">

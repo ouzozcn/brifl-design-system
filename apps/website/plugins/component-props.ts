@@ -7,7 +7,7 @@ import type { Plugin } from "vite";
 const id = "virtual:component-props";
 const components = fileURLToPath(new URL("../../../packages/react/src/components/", import.meta.url));
 
-/** Reads each component's comment and the props that brifl adds from the library's source. */
+/** Reads each component's comment and the props that brifl UI adds from the library's source. */
 export function componentProps(): Plugin {
   return {
     name: "component-props",

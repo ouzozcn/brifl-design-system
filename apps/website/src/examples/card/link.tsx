@@ -5,7 +5,7 @@ export default function CardLink() {
     <Card className="w-full max-w-80" render={<a href="https://tailwindcss.com" />}>
       <CardContent>
         <CardTitle>Tailwind CSS</CardTitle>
-        <CardDescription>The styling behind every brifl component.</CardDescription>
+        <CardDescription>The styling behind every brifl UI component.</CardDescription>
       </CardContent>
     </Card>
   );
