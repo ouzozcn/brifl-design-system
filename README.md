@@ -55,7 +55,7 @@ The tests need a browser. Run `pnpm --filter @brifl/react exec playwright instal
 
 ## AI assistants
 
-`npx skills add ouzozcn/brifl-design-system` teaches Claude Code, Codex, Gemini CLI and others to build with brifl UI. The [AI assistants page](https://briflui.dev/ai) explains the options.
+`npx skills add ouzozcn/brifl-ui` teaches Claude Code, Codex, Gemini CLI and others to build with brifl UI. The [AI assistants page](https://briflui.dev/ai) explains the options.
 
 - The skill is `skills/build-ui-with-brifl/SKILL.md`. Its rules are also in `llms.txt` and in the package, so change them only there.
 - The component pages come from the website's source. The guides, such as Theming, have a separate text in `apps/website/src/lib/docs.ts`.

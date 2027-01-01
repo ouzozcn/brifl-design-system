@@ -169,7 +169,7 @@ export const WithButton: Story = {
         <InputGroupInput
           readOnly
           aria-label="Repository"
-          defaultValue="git@github.com:brifl-ds/brifl-design-system.git"
+          defaultValue="git@github.com:ouzozcn/brifl-ui.git"
         />
         <InputGroupIconButton aria-label="Copy" onClick={onCopy}>
           <CopyIcon />
