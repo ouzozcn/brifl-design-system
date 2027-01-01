@@ -6,7 +6,7 @@ import { dirname } from "node:path";
 const dist = new URL("../dist/", import.meta.url);
 const server = new URL("../dist-server/", import.meta.url);
 
-const { files, pages, render } = await import(new URL("entry-server.js", server));
+const { files, pages, previewImage, render } = await import(new URL("entry-server.js", server));
 const template = await readFile(new URL("index.html", dist), "utf8");
 
 // Google's install code for Tag Manager, which loads Google Analytics. Keep it as Google gives it.
@@ -20,6 +20,24 @@ const analytics = `<script async src="https://www.googletagmanager.com/gtm.js?id
 // Vercel sets this to "preview" when it builds a pull request.
 const isPullRequest = process.env.VERCEL_ENV === "preview";
 
+/** What apps such as Slack, LinkedIn and X show when people share a link. */
+const getLinkPreview = (title, description, url) =>
+  [
+    ["property", "og:type", "website"],
+    ["property", "og:site_name", "brifl UI"],
+    ["property", "og:title", title],
+    ["property", "og:description", description],
+    ["property", "og:url", url],
+    ["property", "og:image", previewImage.url],
+    ["property", "og:image:width", previewImage.width],
+    ["property", "og:image:height", previewImage.height],
+    ["property", "og:image:alt", previewImage.alt],
+    // X takes the rest from the lines above.
+    ["name", "twitter:card", "summary_large_image"],
+  ]
+    .map(([kind, name, value]) => `<meta ${kind}="${name}" content="${escape(String(value))}" />`)
+    .join("\n    ");
+
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
 for (const { file, path, title, description, hidden, canonical, structuredData } of pages) {
@@ -29,6 +47,7 @@ for (const { file, path, title, description, hidden, canonical, structuredData }
   // Without "<", no text can end the script early.
   const search = canonical
     ? `<link rel="canonical" href="${canonical}" />
+    ${getLinkPreview(title, description, canonical)}
     <script type="application/ld+json">${JSON.stringify(structuredData).replaceAll("<", "\\u003c")}</script>`
     : "";
   // Hidden pages are the examples inside frames. Counting them would add visits that nobody made.
