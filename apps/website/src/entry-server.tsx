@@ -9,9 +9,9 @@ import { allPages } from "./lib/pages";
 import {
   getCanonicalUrl,
   getPlainDescription,
+  getPreviewImage,
   getSearchEngineFiles,
   getStructuredData,
-  previewImage,
 } from "./lib/search-engines";
 import { getPageTitle, getTitle } from "./lib/titles";
 
@@ -23,6 +23,7 @@ export const pages = [
     description: getPlainDescription(page),
     canonical: getCanonicalUrl(page),
     structuredData: getStructuredData(page),
+    image: getPreviewImage(page),
   })),
   ...allExamples.map(({ page, file, title }) => {
     const path = getPreviewPath(page, file);
@@ -33,9 +34,6 @@ export const pages = [
 ];
 
 export const files = { ...getSiteFiles(), ...getSearchEngineFiles() };
-
-/** What apps show when people share a link to the website. */
-export { previewImage };
 
 export function render(path: string) {
   return renderToString(

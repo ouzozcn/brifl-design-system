@@ -30,6 +30,7 @@ pnpm storybook   # http://localhost:6006
 | --- | --- |
 | `pnpm build` | Builds the package, with the documentation as Markdown inside it |
 | `pnpm build:website` | Builds the website into `apps/website/dist` |
+| `pnpm --filter website build:images` | Makes the images for shared links, after `pnpm build:website` |
 | `pnpm test` | Runs every story in a browser, with accessibility checks |
 | `pnpm typecheck` | Checks types |
 | `pnpm lint` | Checks code style |
@@ -50,6 +51,7 @@ The tests need a browser. Run `pnpm --filter @brifl/react exec playwright instal
    - The Accessibility tab shows the keys and `yourPart`. It measures the rest from each example, also in the menus and dialogs that open.
    - Every prop needs a comment in its source, or the build stops. Props that mean the same everywhere, such as `disabled`, have one in `apps/website/src/lib/api.ts`.
    - Prop tables, search, the sidebar and the Markdown versions follow by themselves.
+   - Run `pnpm build:website` and then `pnpm --filter website build:images <slug>` to make the image for shared links. If the component shows little until it is open, add it to `open` in `apps/website/scripts/link-previews.mjs`.
 5. Use theme colors such as `bg-primary`, not hex values.
 6. Take icons from `@phosphor-icons/react`. Leave the weight at `regular`, and use `bold` for icons of 16 px or smaller that a component draws itself. Those also need `aria-hidden`.
 
