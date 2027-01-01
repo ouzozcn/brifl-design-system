@@ -165,6 +165,29 @@ export const Choices: Story = {
 };
 
 /** Empty and malformed fields are reported on submit, and focus moves to the first one. */
+/** A description that is not in a Field is about the whole Fieldset. */
+export const GroupDescription: Story = {
+  render: () => (
+    <Fieldset>
+      <FieldsetLegend>Comments</FieldsetLegend>
+      <FieldDescription>When someone answers on your brief.</FieldDescription>
+      <Field>
+        <FieldLabel>
+          <Switch />
+          Email
+        </FieldLabel>
+        <FieldDescription>To your work address.</FieldDescription>
+      </Field>
+    </Fieldset>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("group", { name: "Comments" })).toHaveAccessibleDescription(
+      "When someone answers on your brief.",
+    );
+    await expect(canvas.getByRole("switch", { name: "Email" })).toHaveAccessibleDescription("To your work address.");
+  },
+};
+
 export const Validation: Story = {
   render: function Validation() {
     const [saved, setSaved] = useState("");

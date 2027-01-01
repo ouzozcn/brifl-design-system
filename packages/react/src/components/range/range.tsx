@@ -31,11 +31,12 @@ export function Range<Value extends number | readonly number[]>({
       {...props}
       className={cn("group/range w-full", className)}
     >
-      <Slider.Control className="flex h-8 cursor-pointer pointer-coarse:h-11 touch-none items-center select-none data-disabled:cursor-not-allowed">
-        <Slider.Track className="h-1.5 w-full rounded-full bg-border forced-colors:border">
-          <Slider.Indicator className="rounded-full bg-primary data-disabled:bg-disabled-foreground forced-colors:bg-[Highlight]" />
+      <Slider.Control data-slot="range-control" className="flex h-8 cursor-pointer pointer-coarse:h-11 touch-none items-center select-none data-disabled:cursor-not-allowed">
+        <Slider.Track data-slot="range-track" className="h-1.5 w-full rounded-full bg-border forced-colors:border">
+          <Slider.Indicator data-slot="range-indicator" className="rounded-full bg-primary data-disabled:bg-disabled-foreground forced-colors:bg-[Highlight]" />
           {Array.from({ length: count }, (_, index) => (
             <Slider.Thumb
+              data-slot="range-thumb"
               key={index}
               index={index}
               aria-label={thumbLabels?.[index] ?? (count === 1 ? label : undefined)}

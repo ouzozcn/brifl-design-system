@@ -43,8 +43,9 @@ export function Progress({
       {...props}
       className={cn("flex w-full items-center gap-2 font-brifl text-sm leading-tight text-foreground", className)}
     >
-      <BaseProgress.Track className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-border">
+      <BaseProgress.Track data-slot="progress-track" className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-border">
         <BaseProgress.Indicator
+          data-slot="progress-indicator"
           className={cn(
             "h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none forced-colors:bg-[Highlight]",
             "data-indeterminate:w-1/3 data-indeterminate:animate-brifl-slide",
@@ -57,7 +58,7 @@ export function Progress({
       {children ? (
         <span className="shrink-0 tabular-nums">{children}</span>
       ) : (
-        status === "progress" && <BaseProgress.Value className="shrink-0 tabular-nums empty:hidden" />
+        status === "progress" && <BaseProgress.Value data-slot="progress-value" className="shrink-0 tabular-nums empty:hidden" />
       )}
       {status === "success" && <CheckCircleIcon aria-hidden size={20} className="shrink-0 text-success-strong" />}
       {status === "failure" && <XCircleIcon aria-hidden size={20} className="shrink-0 text-destructive-strong" />}
@@ -123,7 +124,7 @@ export function ProgressCircle({
       </svg>
       {children ??
         {
-          progress: <BaseProgress.Value className="tabular-nums" />,
+          progress: <BaseProgress.Value data-slot="progress-value" className="tabular-nums" />,
           success: <CheckIcon aria-hidden className="size-1/4 text-success-strong" />,
           failure: <XIcon aria-hidden className="size-1/4 text-destructive-strong" />,
         }[status]}

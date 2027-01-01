@@ -15,7 +15,7 @@ export type BreadcrumbProps = ComponentProps<"nav">;
 export function Breadcrumb({ className, children, ...props }: BreadcrumbProps): ReactElement {
   return (
     <nav aria-label="Breadcrumb" data-slot="breadcrumb" {...props} className={cn("font-brifl", className)}>
-      <ol className="flex flex-wrap items-center gap-y-1 pointer-coarse:gap-y-3 text-sm leading-tight text-muted-foreground">{children}</ol>
+      <ol data-slot="breadcrumb-list" className="flex flex-wrap items-center gap-y-1 pointer-coarse:gap-y-3 text-sm leading-tight text-muted-foreground">{children}</ol>
     </nav>
   );
 }

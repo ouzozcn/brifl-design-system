@@ -67,11 +67,12 @@ export function Banner({
         <span className="sr-only">{statusLabel}</span>
       </span>
       <div className="flex min-w-0 flex-1 basis-40 flex-col gap-0.5">
-        {title && <p className="font-medium">{title}</p>}
+        {title && <p data-slot="banner-title" className="font-medium">{title}</p>}
         <div>{children}</div>
       </div>
       {actions && (
         <div
+          data-slot="banner-actions"
           className={cn(
             "-my-1.5 ml-auto flex shrink-0 items-center gap-2 self-center",
             // On phones the close button keeps its corner, and the actions go below the message.
@@ -83,6 +84,7 @@ export function Banner({
       )}
       {onClose && (
         <button
+          data-slot="banner-close"
           type="button"
           aria-label={closeLabel}
           onClick={onClose}

@@ -96,6 +96,7 @@ export function Rating({
         const lit = star <= (hovered ?? value);
         return (
           <Radio.Root
+            data-slot="rating-option"
             key={star}
             value={star}
             aria-label={getLabel(star)}
@@ -157,6 +158,7 @@ export function EmojiRating({
     >
       {emojis.map((emoji) => (
         <Radio.Root
+          data-slot="rating-option"
           key={emoji.value}
           value={emoji.value}
           aria-label={labels[emoji.value]}

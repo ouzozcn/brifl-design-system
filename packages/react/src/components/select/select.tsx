@@ -146,7 +146,7 @@ function toText(label: ReactNode, value: unknown) {
 export type SelectVariant = "primary" | "secondary";
 
 export interface SelectTriggerProps extends Omit<WithClassName<BaseSelect.Trigger.Props>, "children"> {
-  /** `secondary` has no outline until it is used, for toolbars and filters. */
+  /** `secondary` has no outline until it is used and is only as wide as its value, for toolbars and filters. */
   variant?: SelectVariant;
   /** Shown while nothing is chosen. */
   placeholder?: ReactNode;
@@ -183,11 +183,11 @@ export function SelectTrigger({
       {...props}
       className={cn(
         triggerBox,
-        "group/select-trigger w-full min-w-0 not-data-disabled:not-data-popup-open:hover:border-foreground/70",
-                variant === "primary" && "border-input bg-background group-data-success/field:border-success-strong",
-        variant === "secondary" && "border-transparent bg-transparent",
+        "group/select-trigger min-w-0 not-data-disabled:not-data-popup-open:hover:border-foreground/70",
+                variant === "primary" && "w-full border-input bg-background group-data-success/field:border-success-strong",
+        variant === "secondary" && "w-fit max-w-full border-transparent bg-transparent",
         "data-invalid:border-destructive-strong data-invalid:focus-visible:outline-destructive-strong",
-        withTags ? "peer absolute inset-0 h-full" : className,
+        withTags ? "peer absolute inset-0 size-full" : className,
       )}
     >
       {startIcon && (
@@ -222,11 +222,12 @@ export function SelectTrigger({
     box.current?.querySelector<HTMLElement>("[role=combobox]")?.focus();
   };
   return (
-    <div ref={box} data-slot="select-tags-box" className={cn("relative min-h-10 w-full min-w-0", className)}>
+    <div ref={box} data-slot="select-tags-box" className={cn("relative min-h-10 min-w-0", variant === "primary" ? "w-full" : "w-57.5 max-w-full", className)}>
       {trigger}
       {hasTags && (
         // Clicks between the tags reach the trigger below.
         <div
+          data-slot="select-tags"
           className={cn(
             "pointer-events-none relative flex min-h-10 items-center gap-2 py-2 pr-10 pl-2 peer-data-disabled:[&_button]:hidden [&_button]:pointer-events-auto",
             startIcon && "pl-10",
@@ -316,7 +317,7 @@ export function SelectContent({
         >
           {searchable && (
             <>
-              <div className="relative mx-2 mt-2.5 mb-1.5 shrink-0 text-placeholder focus-within:text-foreground">
+              <div data-slot="select-search" className="relative mx-2 mt-2.5 mb-1.5 shrink-0 text-placeholder focus-within:text-foreground">
                 <MagnifyingGlassIcon
                   aria-hidden
                   size={16}
@@ -384,7 +385,7 @@ export function SelectItem({ children, className, ...props }: SelectItemProps): 
         {children}
       </BaseSelect.ItemText>
       {!indicator && (
-        <BaseSelect.ItemIndicator className="ml-auto flex">
+        <BaseSelect.ItemIndicator data-slot="select-item-indicator" className="ml-auto flex">
           <CheckIcon aria-hidden weight="bold" className="size-4!" />
         </BaseSelect.ItemIndicator>
       )}
