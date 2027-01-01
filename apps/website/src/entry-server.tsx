@@ -7,13 +7,21 @@ import { getTitle } from "./layout/layout";
 import { getSiteFiles } from "./lib/docs";
 import { allExamples, getPreviewPath } from "./lib/examples";
 import { allPages } from "./lib/pages";
+import {
+  getCanonicalUrl,
+  getPlainDescription,
+  getSearchEngineFiles,
+  getStructuredData,
+} from "./lib/search-engines";
 
 export const pages = [
-  ...allPages.map(({ slug, title, description }) => ({
-    file: slug ? `${slug}/index.html` : "index.html",
-    path: `/${slug}`,
-    title: getTitle(title),
-    description: description.replaceAll("`", ""),
+  ...allPages.map((page) => ({
+    file: page.slug ? `${page.slug}/index.html` : "index.html",
+    path: `/${page.slug}`,
+    title: getTitle(page.title),
+    description: getPlainDescription(page),
+    canonical: getCanonicalUrl(page),
+    structuredData: getStructuredData(page),
   })),
   ...allExamples.map(({ page, file, title }) => {
     const path = getPreviewPath(page, file);
@@ -23,7 +31,7 @@ export const pages = [
   { file: "404.html", path: "/404", title: getTitle("Page not found"), description: "" },
 ];
 
-export const files = getSiteFiles();
+export const files = { ...getSiteFiles(), ...getSearchEngineFiles() };
 
 export function render(path: string) {
   return renderToString(
