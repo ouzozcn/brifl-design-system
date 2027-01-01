@@ -7,11 +7,10 @@ import { type ReactElement, type ReactNode, type RefObject, useRef, useState } f
 import { announce } from "../../lib/announce";
 import { focusRing } from "../../lib/styles";
 import { Button, IconButton } from "../button";
-import { Card, CardDescription, CardTitle } from "../card";
 import { Empty } from "../empty";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../input";
-import { ListItemMedia } from "../list";
 import { Modal, ModalClose, ModalContent, ModalHeader, type ModalProps, ModalTitle, ModalTrigger } from "../modal";
+import { TemplateCard } from "../template-card";
 
 export interface CreateModalTemplate {
   /** Tells the templates apart. */
@@ -218,45 +217,38 @@ function CreateModalPanel({
               >
                 {results.map((template) => (
                   <li key={template.id} className="flex">
-                    <Card className="w-full gap-3 p-4">
-                      <div className="flex items-center gap-3">
-                        {template.icon && (
-                          <ListItemMedia aria-hidden className={cn("size-10", template.iconClassName)}>
-                            {template.icon}
-                          </ListItemMedia>
-                        )}
-                        <CardTitle className="min-w-0 wrap-break-word">{template.name}</CardTitle>
-                      </div>
-                      {template.description && <CardDescription>{template.description}</CardDescription>}
-                      {template.detail && (
-                        <div className="flex items-center gap-1.5 text-sm text-muted-foreground [&_svg]:size-4">
-                          {template.detail}
-                        </div>
-                      )}
-                      <div data-slot="create-modal-actions" className="mt-auto flex flex-wrap gap-2 pt-1">
-                        <ModalClose
-                          render={
+                    <TemplateCard
+                      name={template.name}
+                      icon={template.icon}
+                      iconClassName={template.iconClassName}
+                      description={template.description}
+                      detail={template.detail}
+                      actions={
+                        <>
+                          <ModalClose
+                            render={
+                              <Button
+                                size="sm"
+                                aria-label={`${selectLabel}: ${template.name}`}
+                                onClick={() => onSelect(template)}
+                              >
+                                {selectLabel}
+                              </Button>
+                            }
+                          />
+                          {onPreview && (
                             <Button
                               size="sm"
-                              aria-label={`${selectLabel}: ${template.name}`}
-                              onClick={() => onSelect(template)}
+                              variant="secondary"
+                              aria-label={`${previewLabel}: ${template.name}`}
+                              onClick={() => onPreview(template)}
                             >
-                              {selectLabel}
+                              {previewLabel}
                             </Button>
-                          }
-                        />
-                        {onPreview && (
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            aria-label={`${previewLabel}: ${template.name}`}
-                            onClick={() => onPreview(template)}
-                          >
-                            {previewLabel}
-                          </Button>
-                        )}
-                      </div>
-                    </Card>
+                          )}
+                        </>
+                      }
+                    />
                   </li>
                 ))}
               </ul>

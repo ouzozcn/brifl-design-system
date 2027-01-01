@@ -1316,6 +1316,27 @@ export const blocks: ComponentPage[] = [
     examples: [{ file: "plans", title: "Plans", description: "Three cards, with a switch for monthly or yearly prices." }],
   },
   {
+    slug: "template-card",
+    title: "Template Card",
+    description: "Something people can start from, such as a template for a form.",
+    guidelines: [
+      "Say in the description when to use the template, in one sentence.",
+      "Put the cards in a grid. They get the same height, and their buttons line up.",
+      "To choose a template in a dialog, use a [Create Modal](/create-modal). It is made of these cards.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the next button."],
+      ["Enter", "Activates the button."],
+    ],
+    yourPart: [
+      "Set `headingLevel`, so the headings of the page stay in order.",
+      'Give buttons that repeat on every card a name of their own, such as `aria-label="Use template: UX audit brief"`.',
+    ],
+    parts: ["TemplateCard"],
+    otherProps: "element",
+    examples: [{ file: "gallery", title: "Gallery", description: "The cards share the width, and go under each other on a phone." }],
+  },
+  {
     slug: "create-modal",
     title: "Create Modal",
     description: "Starts something new, from scratch or from a template.",

@@ -201,6 +201,7 @@ function getDesignGuide(linkTo: LinkTo) {
         ["Approval", "White, 12 px corners, 1 px `primary` outline, or `destructive-strong` for a risky step, soft shadow"],
         ["List item", "A card with 12 px padding, a 36 px square with 8 px corners for the icon, and 12 px between rows. The selected one has a `primary` outline on `accent`."],
         ["Pricing card", "A card with 24 px padding. The price is centered, 48 px with weight 300, above a button as wide as the card."],
+        ["Template card", "A card with 16 px padding. A 40 px square with the icon is next to the name, and small buttons are at the bottom."],
         ["Create modal", "800 × 640 px. The categories are on the left, 160 px wide, and the templates on the right, in two columns."],
         ["Table", "The header is 40 px high, on `muted`. Rows are 56 px high, with a `border` line between them."],
       ],
