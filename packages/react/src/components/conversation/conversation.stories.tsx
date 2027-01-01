@@ -67,3 +67,27 @@ export const Short: Story = {
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },
 };
+
+/** Scrolling up counts at once, also when the browser has not yet reported the last jump to the end. */
+export const ScrollUpDuringReply: Story = {
+  render: () => <Messages count={10} />,
+  play: async ({ canvas }) => {
+    const log = canvas.getByRole("log");
+    await waitFor(() => expect(distanceToEnd(log)).toBeLessThan(2));
+    log.scrollTop = 0;
+    await userEvent.click(await canvas.findByRole("button", { name: "Latest message" }));
+    const last = canvas.getAllByRole("article").at(-1)!;
+    await new Promise<void>((resolve) => {
+      // Runs right after the component has followed the new height, and before the scroll event.
+      const observer = new ResizeObserver(() => {
+        if (last.style.minHeight === "") return;
+        observer.disconnect();
+        log.scrollTop = 0;
+        resolve();
+      });
+      observer.observe(last.parentElement!);
+      last.style.minHeight = "300px";
+    });
+    await expect(await canvas.findByRole("button", { name: "Latest message" })).toBeVisible();
+  },
+};
