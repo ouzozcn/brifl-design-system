@@ -69,7 +69,6 @@ Nobody edits version numbers by hand.
    pnpm release
    ```
 
-Before the first release:
+Publishing needs an npm account in the `brifl` organization, with two-factor authentication. Run `npm login` first.
 
-- Create the `brifl` organization on npm, which owns the `@brifl` scope, and run `npm login`.
-- In the release pull request, set `isReleased` to `true` in `apps/website/src/lib/site.ts`, and remove “not on npm yet” from the README and `skills/build-ui-with-brifl/SKILL.md`. The package includes this text, so it has to be right before you publish.
+Right after the first release, open a pull request that sets `isOnNpm` to `true` in `apps/website/src/lib/site.ts`, and removes “not on npm yet” from the README and `skills/build-ui-with-brifl/SKILL.md`.
