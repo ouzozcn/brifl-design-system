@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, Outlet, useLocation, useNavigationType } from "react-router";
 
 import { allPages, components, gallery, home } from "../lib/pages";
+import { getPageTitle, getTitle } from "../lib/titles";
 import { repositoryUrl } from "../lib/site";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
@@ -33,7 +34,7 @@ export function Layout() {
 
   useEffect(() => {
     const page = allPages.find((item) => item.slug === pathname.replaceAll("/", ""));
-    document.title = getTitle(page?.title);
+    document.title = page ? getPageTitle(page) : getTitle("Page not found");
     const changedPage = previousPath.current !== pathname;
     previousPath.current = pathname;
 
@@ -116,7 +117,3 @@ export function Layout() {
 }
 
 const footerLink = "focusable rounded-xs transition-colors hover:text-ink";
-
-export function getTitle(title?: string) {
-  return title && title !== home.title ? `${title} · ${home.title}` : home.title;
-}

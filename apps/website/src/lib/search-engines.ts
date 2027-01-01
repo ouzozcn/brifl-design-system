@@ -1,4 +1,4 @@
-// What search engines read: the sitemap, robots.txt and the structured data. Only the build uses this.
+// What search engines and link previews read, such as the sitemap and the structured data. Only the build uses this.
 import { allPages, components, gallery, home, type PlainPage } from "./pages";
 import { repositoryUrl, servedUrl } from "./site";
 
@@ -7,6 +7,14 @@ export const getCanonicalUrl = ({ slug }: PlainPage) => `${servedUrl}/${slug}`;
 
 /** Descriptions are also shown outside the website, where backticks do nothing. */
 export const getPlainDescription = ({ description }: PlainPage) => description.replaceAll("`", "");
+
+/** The image of a link preview, from `public/`. Apps need its whole address. */
+export const previewImage = {
+  url: `${servedUrl}/preview.png`,
+  width: 1200,
+  height: 630,
+  alt: "React components with a friendly face, above a form, a card and a chat made with brifl UI",
+};
 
 const escapeXml = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
