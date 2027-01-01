@@ -26,7 +26,7 @@ export function Card({ render, className, ...props }: CardProps): ReactElement {
   });
 }
 
-/** The colored strip or picture at the top. Color it with a class such as `bg-brifl-secondary-10`. */
+/** The colored strip or picture at the top. Color it with classes such as `bg-brifl-secondary-10 text-brifl-ink`. */
 export function CardMedia({ className, ...props }: ComponentProps<"div">): ReactElement {
   return (
     <div

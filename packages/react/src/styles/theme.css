@@ -6,6 +6,9 @@
  *
  * Semantic variables use the shadcn/ui names, so blocks made for shadcn/ui pick up the brifl UI look.
  * Override any of them after this import to change the theme.
+ *
+ * The class `dark` on <html> turns on the dark theme. Menus and dialogs open at the end of <body>, so a class further
+ * down would miss them.
  */
 
 /* Lets Tailwind find the class names used inside this package. */
@@ -45,7 +48,8 @@
 
   /*
    * Status. The base color is the 2019 original, for fills and icons.
-   * `-strong` is an added darker shade that is readable as text, or behind white text.
+   * `-strong` is an added shade that is readable as text: darker in the light theme, and lighter in the dark one.
+   * `-fill` goes behind white text.
    */
   --success: #2ed573;
   --success-subtle: #eafbf1;
@@ -53,12 +57,87 @@
   --destructive: #ff4757;
   --destructive-subtle: #ffedee;
   --destructive-strong: #d71237;
+  --destructive-fill: #d71237;
   --warning: #ffa502;
   --warning-subtle: #fff6e6;
   --warning-strong: #9d6300;
   --info: #0984e3;
   --info-subtle: #e6f3fc;
   --info-strong: #046ebf;
+
+  /* What a dialog puts over the page, and the color and strength of shadows. */
+  --overlay: rgb(27 33 48 / 40%);
+  --shade: 27 33 48;
+  --shade-strength: 1;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces get lighter as they come closer, because shadows hardly show on a dark page. */
+  --background: #12151c;
+  --foreground: #eef1f7;
+  --card: #181c25;
+  --card-foreground: #eef1f7;
+  --popover: #1d222c;
+  --popover-foreground: #eef1f7;
+  --muted: #272d3a;
+  --muted-foreground: #cdd3de;
+
+  /* White stays readable on `primary`. Blue text and thin blue shapes use the lighter `accent-foreground`. */
+  --primary: #3f6bf0;
+  --primary-hover: #3159d8;
+  --primary-active-border: #8fa8ff;
+  --primary-foreground: #ffffff;
+  --secondary: #1d222c;
+  --secondary-foreground: #eef1f7;
+  --accent: #1a2339;
+  --accent-active: #2a3a68;
+  --accent-strong: #223058;
+  --accent-foreground: #b3c5ff;
+  --disabled: #232936;
+  --disabled-foreground: #737c90;
+
+  --border: #303746;
+  --border-strong: #4b5569;
+  --input: #959eb1;
+  --ring: #8fa8ff;
+  --placeholder: #b3bac8;
+
+  --success: #2ed573;
+  --success-subtle: #12301f;
+  --success-strong: #6fe3a1;
+  --destructive: #ff4757;
+  --destructive-subtle: #3d1a20;
+  --destructive-strong: #ffa9b1;
+  --destructive-fill: #d71237;
+  --warning: #ffa502;
+  --warning-subtle: #372808;
+  --warning-strong: #ffc55c;
+  --info: #0984e3;
+  --info-subtle: #0f2c43;
+  --info-strong: #8ccaff;
+
+  --overlay: rgb(0 0 0 / 60%);
+  --shade: 0 0 0;
+  --shade-strength: 3;
+
+  /* The tints for tags turn dark, and the text on them light. */
+  --color-brifl-orange-subtle: #3d2a0c;
+  --color-brifl-orange-strong: #ffc978;
+  --color-brifl-purple-subtle: #30234f;
+  --color-brifl-purple-strong: #d2bcff;
+  --color-brifl-pink-subtle: #41203d;
+  --color-brifl-pink-strong: #fbb0ee;
+  --color-brifl-yellow-subtle: #353009;
+  --color-brifl-yellow-strong: #f2d85c;
+  --color-brifl-sky-subtle: #10304a;
+  --color-brifl-sky-strong: #97cfff;
+  --color-brifl-green-subtle: #123522;
+  --color-brifl-green-strong: #7fe5ab;
+  --color-brifl-red-subtle: #431c23;
+  --color-brifl-red-strong: #ffb0b8;
+  --color-brifl-amber: #f5a623;
 }
 
 @theme inline {
@@ -93,19 +172,24 @@
   --color-destructive: var(--destructive);
   --color-destructive-subtle: var(--destructive-subtle);
   --color-destructive-strong: var(--destructive-strong);
+  --color-destructive-fill: var(--destructive-fill);
   --color-warning: var(--warning);
   --color-warning-subtle: var(--warning-subtle);
   --color-warning-strong: var(--warning-strong);
   --color-info: var(--info);
   --color-info-subtle: var(--info-subtle);
   --color-info-strong: var(--info-strong);
+  --color-overlay: var(--overlay);
 }
 
 @theme static {
   /* Three heights above the page: a card, a list or tooltip, and a dialog. */
-  --shadow-raised: 0 1px 2px rgb(27 33 48 / 6%);
-  --shadow-soft: 0 1px 2px rgb(27 33 48 / 6%), 0 8px 24px rgb(27 33 48 / 12%);
-  --shadow-dialog: 0 2px 6px rgb(27 33 48 / 8%), 0 24px 64px rgb(27 33 48 / 24%);
+  --shadow-raised: 0 1px 2px rgb(var(--shade) / calc(6% * var(--shade-strength)));
+  --shadow-soft: 0 1px 2px rgb(var(--shade) / calc(6% * var(--shade-strength))), 0 8px 24px rgb(var(--shade) / calc(12% * var(--shade-strength)));
+  --shadow-dialog: 0 2px 6px rgb(var(--shade) / calc(8% * var(--shade-strength))), 0 24px 64px rgb(var(--shade) / calc(24% * var(--shade-strength)));
+
+  /* Dark text for pastel surfaces that look the same in both themes, such as an Avatar. */
+  --color-brifl-ink: #1b2130;
 
   /* The full palette from the Figma Color page. */
   --color-brifl-blue: #1f4fde;
@@ -116,7 +200,7 @@
   --color-brifl-purple: #5f27cd;
   --color-brifl-pink: #f368e0;
   --color-brifl-yellow: #fed330;
-  /* Pale tints of the palette, each with a dark shade that is readable as text on it. For tags. */
+  /* Pale tints of the palette, each with a dark shade that is readable as text on it. For tags. `.dark` swaps them. */
   --color-brifl-orange-subtle: #ffedcf;
   --color-brifl-orange-strong: #7a4a00;
   --color-brifl-purple-subtle: #ece4fb;

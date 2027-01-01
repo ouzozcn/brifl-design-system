@@ -33,5 +33,6 @@ export function exampleCode(): Plugin {
 
 function getLanguage(file: string) {
   if (file.endsWith(".css")) return "css";
+  if (file.endsWith(".html")) return "html";
   return file.endsWith(".md") ? "md" : "tsx";
 }

@@ -43,12 +43,12 @@ const buttonVariants = cva(
           "not-data-disabled:hover:bg-muted not-data-disabled:active:bg-border",
         ],
         warning: [
-          "bg-warning text-foreground",
+          "bg-warning text-brifl-ink",
           "not-data-disabled:hover:brightness-95 not-data-disabled:active:border-warning-strong",
           "data-disabled:bg-disabled",
         ],
         destructive: [
-          "bg-destructive-strong text-primary-foreground",
+          "bg-destructive-fill text-white",
           "not-data-disabled:hover:brightness-90 not-data-disabled:active:border-destructive",
           "data-disabled:bg-disabled",
         ],

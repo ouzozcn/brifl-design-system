@@ -27,7 +27,7 @@ export function Switch({ className, ...props }: SwitchProps): ReactElement {
     >
       <BaseSwitch.Thumb
         data-slot="switch-thumb"
-        className="size-5 rounded-full bg-white shadow-raised transition-transform data-checked:translate-x-4 motion-reduce:transition-none forced-colors:bg-[CanvasText] rtl:data-checked:-translate-x-4"
+        className="size-5 rounded-full bg-background not-data-disabled:data-checked:bg-white shadow-raised transition-transform data-checked:translate-x-4 motion-reduce:transition-none forced-colors:bg-[CanvasText] rtl:data-checked:-translate-x-4"
       />
     </BaseSwitch.Root>
   );

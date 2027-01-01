@@ -90,7 +90,6 @@
 
 @utility canvas {
   @apply bg-background font-brifl text-foreground;
-  color-scheme: light;
 }
 
 /* The focus ring of the website's own links and buttons. */

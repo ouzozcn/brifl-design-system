@@ -375,7 +375,7 @@ export function SelectItem({ children, className, ...props }: SelectItemProps): 
         searchable && popupItemHighlight,
         indicator
           ? popupItemWithIndicator
-          : "data-selected:font-medium data-selected:text-primary",
+          : "data-selected:font-medium data-selected:text-accent-foreground",
         isHidden && "hidden",
         className,
       )}

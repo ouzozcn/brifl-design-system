@@ -39,7 +39,7 @@ export function Suggestion({ icon, className, children, ...props }: SuggestionPr
         className={cn(
           "flex min-h-9 max-w-full cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-background px-[11px] py-1.5 text-left font-brifl text-sm leading-tight text-foreground",
           "transition-colors hover:bg-muted active:bg-border disabled:cursor-not-allowed disabled:border-border disabled:text-disabled-foreground motion-reduce:transition-none pointer-coarse:min-h-11",
-          "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-primary disabled:[&_svg]:text-disabled-foreground",
+          "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-accent-foreground disabled:[&_svg]:text-disabled-foreground",
           focusRing,
           className,
         )}

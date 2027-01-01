@@ -97,7 +97,7 @@ export function Approval({
       <div className="flex items-start gap-2.5">
         <span data-slot="approval-icon"
           aria-hidden
-          className={cn("mt-px shrink-0 [&_svg]:size-5", risky ? "text-destructive-strong" : "text-primary")}
+          className={cn("mt-px shrink-0 [&_svg]:size-5", risky ? "text-destructive-strong" : "text-accent-foreground")}
         >
           {pending ? <HandPalmIcon weight="fill" /> : outcomes[status].icon}
         </span>

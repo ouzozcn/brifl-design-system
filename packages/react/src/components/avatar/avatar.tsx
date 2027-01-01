@@ -26,18 +26,18 @@ export type AvatarColor =
 // The secondary palette from Figma, each with the text color that stays readable on it.
 // No text color is readable enough on its teal and coral, so those two are a lighter and a darker shade.
 const colors = {
-  teal: "bg-brifl-teal text-foreground",
+  teal: "bg-brifl-teal text-brifl-ink",
   indigo: "bg-brifl-secondary-2 text-white",
-  peach: "bg-brifl-secondary-3 text-foreground",
-  lime: "bg-brifl-secondary-4 text-foreground",
-  rose: "bg-brifl-secondary-5 text-foreground",
-  aqua: "bg-brifl-secondary-6 text-foreground",
+  peach: "bg-brifl-secondary-3 text-brifl-ink",
+  lime: "bg-brifl-secondary-4 text-brifl-ink",
+  rose: "bg-brifl-secondary-5 text-brifl-ink",
+  aqua: "bg-brifl-secondary-6 text-brifl-ink",
   navy: "bg-brifl-secondary-7 text-white",
   violet: "bg-brifl-secondary-8 text-white",
   coral: "bg-brifl-coral text-white",
-  amber: "bg-brifl-secondary-10 text-foreground",
-  ice: "bg-brifl-secondary-11 text-foreground",
-  lemon: "bg-brifl-secondary-12 text-foreground",
+  amber: "bg-brifl-secondary-10 text-brifl-ink",
+  ice: "bg-brifl-secondary-11 text-brifl-ink",
+  lemon: "bg-brifl-secondary-12 text-brifl-ink",
 } satisfies Record<AvatarColor, string>;
 
 const colorNames = Object.keys(colors) as AvatarColor[];

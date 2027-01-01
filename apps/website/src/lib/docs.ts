@@ -1,6 +1,11 @@
 // The documentation as Markdown files. Only the build uses this, so that visitors do not download it.
 import skill from "../../../../skills/build-ui-with-brifl/SKILL.md?raw";
 // oxlint-disable-next-line import/default -- the snippet has no default export
+import darkHtml from "../snippets/dark.html?example-code";
+// oxlint-disable-next-line import/default -- the snippet has no default export
+import darkScript from "../snippets/dark-script.js?example-code";
+import darkTheme from "../snippets/dark.css?example-code";
+// oxlint-disable-next-line import/default -- the snippet has no default export
 import icons from "../snippets/icons.tsx?example-code";
 // oxlint-disable-next-line import/default -- the snippet only has imports
 import noTailwind from "../snippets/no-tailwind.tsx?example-code";
@@ -15,6 +20,10 @@ import { getColor, getShadow, palette, textStyles, themeGroups } from "./tokens"
 
 const css = ({ source }: { source: string }) => `\`\`\`css\n${source}\n\`\`\``;
 const tsx = ({ source }: { source: string }) => `\`\`\`tsx\n${source}\n\`\`\``;
+const html = ({ source }: { source: string }) => `\`\`\`html\n${source}\n\`\`\``;
+const js = ({ source }: { source: string }) => `\`\`\`js\n${source}\n\`\`\``;
+/** A color in the light and the dark theme. */
+const getBoth = (token: string) => [`\`${getColor(token)}\``, `\`${getColor(token, "dark")}\``];
 const table = (head: string[], rows: string[][]) =>
   [head, head.map(() => "---"), ...rows].map((row) => `| ${row.join(" | ")} |`).join("\n");
 
@@ -36,10 +45,17 @@ const guideBlocks: Record<string, string[]> = {
     tsx(usage),
   ],
   theming: [
-    "Components take their colors from CSS variables. The names match shadcn/ui. There is no dark theme.",
+    "Components take their colors from CSS variables. The names match shadcn/ui. They have a light and a dark theme.",
     "## Change the theme",
     "Set the variables after the import. You only need the ones you want to change.",
     css(theme),
+    "## Dark theme",
+    "Add the class `dark` to the `html` element, and every component turns dark. Without the class, the theme stays light. Put it on `html` and not further down, because menus and dialogs open at the end of the page.",
+    html(darkHtml),
+    "To follow the setting of the device, run this script in the head, before the page shows.",
+    js(darkScript),
+    "Variables you set on `:root` count in both themes, so give your own colors a dark value too. With Tailwind CSS, the first line lets `dark:` in your own code follow the same class. The components do not need it.",
+    css(darkTheme),
     "## Theme one area",
     "Set the variables on any element, and the components inside it follow.",
     tsx(scoped),
@@ -48,8 +64,8 @@ const guideBlocks: Record<string, string[]> = {
     ...themeGroups.flatMap(({ title, tokens }) => [
       `### ${title}`,
       table(
-        ["Variable", "Default", "Use"],
-        tokens.map(([name, use]) => [`\`--${name}\``, `\`${getColor(name)}\``, use]),
+        ["Variable", "Light", "Dark", "Use"],
+        tokens.map(([name, use]) => [`\`--${name}\``, ...getBoth(name), use]),
       ),
     ]),
   ],
@@ -57,8 +73,8 @@ const guideBlocks: Record<string, string[]> = {
     `## ${title}`,
     description,
     table(
-      ["Name", "Tailwind color", "Value"],
-      colors.map(([token, name]) => [name, `\`${token.replace(/^color-/, "")}\``, `\`${getColor(token)}\``]),
+      ["Name", "Tailwind color", "Light", "Dark"],
+      colors.map(([token, name]) => [name, `\`${token.replace(/^color-/, "")}\``, ...getBoth(token)]),
     ),
   ]),
   typography: [
@@ -133,19 +149,19 @@ function getDesignGuide(linkTo: LinkTo) {
       `${siteUrl}/llms.txt.`,
     "## Principles",
     [
-      "- Pages are white and calm. Blue marks the main action and what is selected. Use one main button per view.",
+      "- Pages are calm, and white in the light theme. Blue marks the main action and what is selected. Use one main button per view.",
       "- Use the status colors only for a status, with an icon or text that says the same.",
       "- Text needs a contrast of at least 4.5:1. For text in a status color, use the `-strong` shade.",
       "- Every field has a visible label above it. A placeholder is not a label.",
-      "- There is no dark theme.",
+      "- There is a light and a dark theme, and the tables below have the colors of both. Use the light one unless asked. Where this guide says white for a surface, the dark theme uses `card` for cards, `popover` for menus and dialogs, and `background` for fields and the open tab.",
       "- Icons are from Phosphor (https://phosphoricons.com), in the regular weight. They are 20 px in buttons and fields, and 16 px in small buttons.",
     ].join("\n"),
     "## Theme colors",
     ...themeGroups.flatMap(({ title, tokens }) => [
       `### ${title}`,
       table(
-        ["Name", "Value", "Use"],
-        tokens.map(([name, use]) => [name, `\`${getColor(name)}\``, use]),
+        ["Name", "Light", "Dark", "Use"],
+        tokens.map(([name, use]) => [name, ...getBoth(name), use]),
       ),
     ]),
     "## Palette",
@@ -156,8 +172,8 @@ function getDesignGuide(linkTo: LinkTo) {
         `### ${title}`,
         description,
         table(
-          ["Name", "Value"],
-          colors.map(([token, name]) => [name, `\`${getColor(token)}\``]),
+          ["Name", "Light", "Dark"],
+          colors.map(([token, name]) => [name, ...getBoth(token)]),
         ),
       ]),
     "## Typography",
@@ -179,7 +195,7 @@ function getDesignGuide(linkTo: LinkTo) {
         ["Tabs", "A `muted` bar with 8 px corners and 4 px padding. Tabs are 32 px high, and the open one is white."],
         ["Card", "White, 12 px corners, 1 px `border` outline, raised shadow"],
         ["Menu and popover", "White, 12 px corners, 1 px `border` outline, soft shadow. Rows are 36 px high."],
-        ["Modal", "Up to 480 px wide, 12 px corners, dialog shadow, on a page dimmed with 40% `foreground`"],
+        ["Modal", "Up to 480 px wide, 12 px corners, dialog shadow, on a page dimmed with `overlay`"],
         ["Message", "A person’s message is a bubble on `accent-strong` with 12 px corners, on the right, up to 85% wide. A reply has no bubble and uses the full width."],
         ["Prompt input", "White, 12 px corners, 1 px `input` outline, raised shadow. The buttons are 32 px high, below the text."],
         ["Approval", "White, 12 px corners, 1 px `primary` outline, or `destructive-strong` for a risky step, soft shadow"],
@@ -187,7 +203,7 @@ function getDesignGuide(linkTo: LinkTo) {
       ],
     ),
     table(
-      ["Shadow", "CSS"],
+      ["Shadow", "CSS, in the light theme"],
       ["raised", "soft", "dialog"].map((name) => [name, `\`${getShadow(name)}\``]),
     ),
     "## Components",

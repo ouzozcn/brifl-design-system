@@ -236,8 +236,8 @@ export function DataTable<Data extends RowData>({
 function SortIcon({ sorted }: { sorted: false | "asc" | "desc" }) {
   return (
     <span data-slot="data-table-sort-icon" aria-hidden className="flex flex-col text-placeholder *:-my-0.5">
-      <CaretUpIcon size={12} weight="fill" className={cn(sorted === "asc" && "text-primary", sorted === "desc" && "opacity-40")} />
-      <CaretDownIcon size={12} weight="fill" className={cn(sorted === "desc" && "text-primary", sorted === "asc" && "opacity-40")} />
+      <CaretUpIcon size={12} weight="fill" className={cn(sorted === "asc" && "text-accent-foreground", sorted === "desc" && "opacity-40")} />
+      <CaretDownIcon size={12} weight="fill" className={cn(sorted === "desc" && "text-accent-foreground", sorted === "asc" && "opacity-40")} />
     </span>
   );
 }

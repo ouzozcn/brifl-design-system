@@ -69,8 +69,10 @@ Icons
 Colors and type
 
 - Use theme colors, such as `bg-primary`, `text-muted-foreground` and `border-border`, not hex values or Tailwind's own palette.
-- For text in a status color, use the `-strong` shade, such as `text-destructive-strong`. The base shade is too light to read.
-- To change the look, set the CSS variables after the theme import. brifl UI has no dark theme, so do not add `dark:` classes to its components.
+- For text in a status color, use the `-strong` shade, such as `text-destructive-strong`. The base shade is hard to read. Behind white text, use `bg-primary` or `bg-destructive-fill`.
+- To change the look, set the CSS variables after the theme import. Use `:root` for the light theme and `.dark` for the dark one.
+- The class `dark` on `<html>` turns on the dark theme for every component. The theme colors change on their own, so do not add `dark:` classes to brifl UI components or next to theme colors.
+- On a pastel color of the palette, such as `bg-brifl-secondary-10`, use `text-brifl-ink`. It stays dark in both themes.
 - Headings use `text-heading-1` to `text-heading-4`. The brifl UI typeface is `font-brifl`, and needs `@brifl/react/font.css`.
 
 Accessibility

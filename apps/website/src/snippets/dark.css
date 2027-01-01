@@ -1,0 +1,11 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: #0f766e;
+  --accent-foreground: #0f766e;
+}
+
+.dark {
+  --primary: #0f7f76;
+  --accent-foreground: #6fdccf;
+}

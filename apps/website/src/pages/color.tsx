@@ -3,22 +3,25 @@ import type { TocItem } from "../layout/table-of-contents";
 import { contrast } from "../lib/contrast";
 import { useCopy } from "../lib/copy";
 import { getPage } from "../lib/pages";
+import { useDark } from "../lib/theme";
 import { getColor, palette } from "../lib/tokens";
 
 const page = getPage("color");
 
 const white = "#ffffff";
-const dark = getColor("foreground");
+const ink = getColor("color-brifl-ink");
 
 const toc: TocItem[] = palette.map(({ title }) => ({ title }));
 
 export function ColorPage() {
   const [copied, copy] = useCopy();
+  const [dark] = useDark();
   return (
     <DocPage page={page} toc={toc}>
       <Text>
         Each color shows the more readable of white and dark text, with its contrast ratio. AA is the usual minimum for
-        text, and AAA is stricter. AA Large is only enough for large text.
+        text, and AAA is stricter. AA Large is only enough for large text. The colors follow the theme of this website, so
+        switch it to see the other ones.
       </Text>
       {palette.map(({ title, description, colors }) => (
         <section key={title}>
@@ -26,7 +29,7 @@ export function ColorPage() {
           <Text>{description}</Text>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4">
             {colors.map(([token, name]) => {
-              const value = getColor(token);
+              const value = getColor(token, dark ? "dark" : "light");
               return <Swatch key={token} name={name} value={value} copied={copied === value} onCopy={copy} />;
             })}
           </ul>
@@ -50,7 +53,7 @@ function Swatch({
   copied: boolean;
   onCopy: (value: string) => void;
 }) {
-  const text = contrast(value, white) >= contrast(value, dark) ? white : dark;
+  const text = contrast(value, white) >= contrast(value, ink) ? white : ink;
   const ratio = contrast(value, text);
   return (
     <li>

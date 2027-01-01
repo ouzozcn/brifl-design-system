@@ -37,7 +37,7 @@ const tagVariants = cva(tagBase, {
       purple: "bg-brifl-purple-subtle text-brifl-purple-strong",
       pink: "bg-brifl-pink-subtle text-brifl-pink-strong",
       yellow: "bg-brifl-yellow-subtle text-brifl-yellow-strong",
-      brand: "bg-accent-strong text-primary-hover",
+      brand: "bg-accent-strong text-accent-foreground",
       blue: "bg-brifl-sky-subtle text-brifl-sky-strong",
       green: "bg-brifl-green-subtle text-brifl-green-strong",
       red: "bg-brifl-red-subtle text-brifl-red-strong",
@@ -76,7 +76,7 @@ export function Tag({
           className={cn(
             "truncate rounded-sm py-1 hover:underline",
             focusRing,
-            color === "gray" && "text-primary",
+            color === "gray" && "text-accent-foreground",
           )}
         >
           {children}
