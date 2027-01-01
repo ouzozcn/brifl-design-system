@@ -16,7 +16,7 @@ export function MobileMenu() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Popup className="fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-page px-4 pb-12 text-ink transition-opacity outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none lg:hidden">
-          <div className="sticky top-0 mb-4 flex h-14 items-center justify-between bg-page">
+          <div className="sticky top-0 mb-4 flex h-16 items-center justify-between bg-page">
             <Dialog.Title className="font-medium">Menu</Dialog.Title>
             <Dialog.Close render={<SiteIconButton aria-label="Close menu" />}>
               <XIcon size={20} />

@@ -33,7 +33,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-14 ml-8 h-[calc(100dvh-3.5rem)] w-48 shrink-0 overflow-y-auto overscroll-contain py-10 max-xl:hidden"
+      className="sticky top-16 ml-8 h-[calc(100dvh-4rem)] w-48 shrink-0 overflow-y-auto overscroll-contain py-10 max-xl:hidden"
     >
       <h2 className="mb-2 text-xs font-medium text-quiet">On this page</h2>
       <ul>
