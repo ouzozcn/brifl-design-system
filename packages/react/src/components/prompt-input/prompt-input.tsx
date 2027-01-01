@@ -2,7 +2,7 @@
 
 import { ArrowUpIcon, StopIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
-import { type ComponentProps, type KeyboardEvent, type ReactElement, type ReactNode, useRef, useState } from "react";
+import { type ComponentProps, type KeyboardEvent, type ReactElement, type ReactNode, useState } from "react";
 
 import { fieldBox } from "../../lib/styles";
 import { IconButton } from "../button";
@@ -14,7 +14,7 @@ export interface PromptInputProps
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  /** Called with the text when people press Enter or the send button. An uncontrolled field is empty again afterwards. */
+  /** Called with the text when people press Enter or the send button. The field is empty again afterwards. */
   onSend: (text: string) => void;
   /** A reply is being written. The send button becomes a stop button, and people can already type the next message. */
   running?: boolean;
@@ -28,6 +28,11 @@ export interface PromptInputProps
   sendLabel?: string;
   /** Names the stop button. */
   stopLabel?: string;
+}
+
+/** Puts the cursor back in the text after a button was used. */
+function focusField(form: HTMLFormElement | null) {
+  form?.querySelector("textarea")?.focus();
 }
 
 /** Where people write to an assistant. It grows with the text. Enter sends, and Shift and Enter start a new line. */
@@ -47,7 +52,6 @@ export function PromptInput({
   onKeyDown,
   ...props
 }: PromptInputProps): ReactElement {
-  const field = useRef<HTMLTextAreaElement>(null);
   const [ownText, setOwnText] = useState(defaultValue);
   const text = value ?? ownText;
   const canSend = !disabled && !running && (text.trim() !== "" || Boolean(attachments));
@@ -78,7 +82,7 @@ export function PromptInput({
       onSubmit={(event) => {
         event.preventDefault();
         send();
-        field.current?.focus();
+        focusField(event.currentTarget);
       }}
       className={cn(
         fieldBox,
@@ -90,7 +94,6 @@ export function PromptInput({
     >
       {attachments && <div className="px-[11px] pt-[11px]">{attachments}</div>}
       <textarea
-        ref={field}
         data-slot="prompt-input-field"
         rows={1}
         {...props}
@@ -103,9 +106,9 @@ export function PromptInput({
       <div className="flex items-center gap-1 px-[7px] pb-[7px]">
         {tools}
         {running ? (
-          <IconButton key="stop" size="sm" variant="secondary" aria-label={stopLabel} className="ml-auto" onClick={() => {
+          <IconButton key="stop" size="sm" variant="secondary" aria-label={stopLabel} className="ml-auto" onClick={(event) => {
             onStop?.();
-            field.current?.focus();
+            focusField(event.currentTarget.form);
           }}>
             <StopIcon aria-hidden weight="fill" />
           </IconButton>

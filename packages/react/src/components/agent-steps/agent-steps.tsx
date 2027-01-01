@@ -62,6 +62,7 @@ export function AgentSteps({
       className={cn("w-full rounded-xl border border-border bg-card font-brifl text-sm leading-tight text-foreground", className)}
     >
       <Collapsible.Trigger
+        data-slot="agent-steps-trigger"
         className={cn(
           "group/steps flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-[11px] py-2 text-left hover:bg-muted",
           focusRing,
@@ -100,6 +101,7 @@ export function AgentStepList({ className, ...props }: AgentStepListProps): Reac
 export interface AgentStepProps extends Omit<ComponentProps<"li">, "title"> {
   /** What the step does, in the words of the person who reads it. */
   title: ReactNode;
+  /** Sets the icon. Say why it failed in the children. */
   status?: AgentStepStatus;
   /** How long it took, or a count. */
   detail?: ReactNode;

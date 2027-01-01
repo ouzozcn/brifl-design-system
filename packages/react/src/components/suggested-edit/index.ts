@@ -1,1 +1,4 @@
-export * from "./suggested-edit";
+export {
+  SuggestedEdit,
+  type SuggestedEditProps,
+} from "./suggested-edit";

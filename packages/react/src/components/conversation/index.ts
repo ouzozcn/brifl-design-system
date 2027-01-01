@@ -1,1 +1,4 @@
-export * from "./conversation";
+export {
+  Conversation,
+  type ConversationProps,
+} from "./conversation";

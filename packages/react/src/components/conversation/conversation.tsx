@@ -27,6 +27,7 @@ export function Conversation({
   const view = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const following = useRef(true);
+  const lastTop = useRef(0);
   const [away, setAway] = useState(false);
 
   useEffect(() => {
@@ -42,7 +43,10 @@ export function Conversation({
 
   function checkPosition() {
     const box = view.current!;
-    following.current = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+    const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+    // Only scrolling up stops it. A long piece of a reply can also leave the end out of view for a moment.
+    following.current = atEnd || (following.current && box.scrollTop >= lastTop.current);
+    lastTop.current = box.scrollTop;
     setAway(!following.current);
   }
 

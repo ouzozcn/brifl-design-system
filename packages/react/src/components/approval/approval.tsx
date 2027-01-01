@@ -5,6 +5,7 @@ import { cn } from "cn";
 import { type ComponentProps, type ReactElement, type ReactNode, useEffect, useId, useRef } from "react";
 
 import { announce } from "../../lib/announce";
+import { keepFocus } from "../../lib/keep-focus";
 import { Button } from "../button";
 
 export type ApprovalStatus = "pending" | "approved" | "rejected" | "expired";
@@ -22,7 +23,9 @@ export interface ApprovalProps extends Omit<ComponentProps<"div">, "title"> {
   status?: ApprovalStatus;
   /** The step deletes something or cannot be undone. The card and its button turn red. */
   risky?: boolean;
+  /** Called when people say yes. Start the step, and set `status`. */
   onApprove: () => void;
+  /** Called when people say no. Set `status`. */
   onReject: () => void;
   /** Says what happens, such as "Send brief". */
   approveLabel?: ReactNode;
@@ -59,14 +62,16 @@ export function Approval({
   ...props
 }: ApprovalProps): ReactElement {
   const id = useId();
-  const card = useRef<HTMLDivElement>(null);
   const answered = useRef(false);
   const pending = status === "pending";
 
   useEffect(() => {
-    if (pending) announce(`${announceLabel}: ${document.getElementById(id)?.textContent}`);
-    // The button that had the focus is gone, so the card takes it.
-    else if (answered.current) card.current?.focus({ preventScroll: true });
+    if (pending) {
+      const heading = document.getElementById(id);
+      // Nobody can answer a card in an inert part of the page, such as a picture of it.
+      if (!heading?.closest("[inert]")) announce(`${announceLabel}: ${heading?.textContent}`);
+    }
+    else if (answered.current) keepFocus(id);
     answered.current = false;
   }, [pending, announceLabel, id]);
 
@@ -78,7 +83,6 @@ export function Approval({
   return (
     <div
       role="group"
-      ref={card}
       tabIndex={-1}
       aria-labelledby={id}
       data-slot="approval"

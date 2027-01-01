@@ -4,14 +4,24 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { type ComponentProps, type ReactElement, type ReactNode, useEffect, useId, useMemo, useRef } from "react";
 
+import { keepFocus } from "../../lib/keep-focus";
 import { Button } from "../button";
 
 type Change = { kind: "same" | "removed" | "added"; text: string };
+
+/** Comparing takes the product of both lengths. Above this, the whole text counts as changed. */
+const maxComparisons = 4_000_000;
 
 /** Compares two texts word by word. */
 function compareWords(before: string, after: string): Change[] {
   const a = before.match(/\s+|\S+/g) ?? [];
   const b = after.match(/\s+|\S+/g) ?? [];
+  if (a.length * b.length > maxComparisons) {
+    return [
+      { kind: "removed", text: before },
+      { kind: "added", text: after },
+    ];
+  }
   // lengths[i][j] is the longest run of words that a from i and b from j share.
   const lengths = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
   for (let i = a.length - 1; i >= 0; i--) {
@@ -58,14 +68,22 @@ export interface SuggestedEditProps extends Omit<ComponentProps<"div">, "title" 
   after: string;
   /** `accepted` shows the new text and `discarded` the old one, without buttons. */
   status?: "pending" | "accepted" | "discarded";
+  /** Called when people keep the change. Save the new text, and set `status`. */
   onAccept: () => void;
+  /** Called when people throw the change away. Set `status`. */
   onDiscard: () => void;
+  /** The text of the button that keeps the change. */
   acceptLabel?: ReactNode;
+  /** The text of the button that throws it away. */
   discardLabel?: ReactNode;
   /** What shows after people accept it. */
   acceptedLabel?: ReactNode;
   /** What shows after people discard it. */
   discardedLabel?: ReactNode;
+  /** What screen readers hear before words that go away. */
+  removedLabel?: string;
+  /** What screen readers hear before new words. */
+  addedLabel?: string;
 }
 
 /** A change to a text that a person keeps or throws away. It marks the words that differ. */
@@ -80,19 +98,19 @@ export function SuggestedEdit({
   discardLabel = "Discard",
   acceptedLabel = "Accepted",
   discardedLabel = "Discarded",
+  removedLabel = "Removed",
+  addedLabel = "Added",
   className,
   ...props
 }: SuggestedEditProps): ReactElement {
   const id = useId();
-  const card = useRef<HTMLDivElement>(null);
   const answered = useRef(false);
   const changes = useMemo(() => compareWords(before, after), [before, after]);
 
   useEffect(() => {
-    // The button that had the focus is gone, so the card takes it.
-    if (status !== "pending" && answered.current) card.current?.focus({ preventScroll: true });
+    if (status !== "pending" && answered.current) keepFocus(id);
     answered.current = false;
-  }, [status]);
+  }, [status, id]);
 
   function answer(callback: () => void) {
     answered.current = true;
@@ -102,7 +120,6 @@ export function SuggestedEdit({
   return (
     <div
       role="group"
-      ref={card}
       tabIndex={-1}
       aria-labelledby={id}
       data-slot="suggested-edit"
@@ -135,9 +152,9 @@ export function SuggestedEdit({
           changes.map(({ kind, text }, index) => {
             // oxlint-disable react/no-array-index-key
             if (kind === "removed")
-              return <del key={index} className="rounded-sm bg-destructive-subtle text-destructive-strong decoration-1">{text}</del>;
+              return <del key={index} className="rounded-sm bg-destructive-subtle text-destructive-strong decoration-1"><span className="sr-only"> {removedLabel}: </span>{text}</del>;
             if (kind === "added")
-              return <ins key={index} className="rounded-sm bg-success-subtle [del+&]:ml-1 text-success-strong decoration-1 underline-offset-3">{text}</ins>;
+              return <ins key={index} className="rounded-sm bg-success-subtle [del+&]:ml-1 text-success-strong decoration-1 underline-offset-3"><span className="sr-only"> {addedLabel}: </span>{text}</ins>;
             return <span key={index}>{text}</span>;
             // oxlint-enable react/no-array-index-key
           })}

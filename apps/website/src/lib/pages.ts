@@ -90,7 +90,7 @@ export const gallery: PlainPage = {
   description: "Every component in the library, with live examples, code and props.",
 };
 
-export const components: ComponentPage[] = [
+export const generalComponents: ComponentPage[] = [
   {
     slug: "autocomplete",
     title: "Autocomplete",
@@ -1049,13 +1049,209 @@ export const components: ComponentPage[] = [
   },
 ];
 
-/** In Figma, but not in code yet. */
+/** For apps where people work with an assistant or an agent. */
+export const aiComponents: ComponentPage[] = [
+  {
+    slug: "agent-steps",
+    title: "Agent Steps",
+    description: "Shows what an agent is doing, in one line that opens to every step.",
+    guidelines: [
+      "While the agent works, `title` says what it does now. Afterwards it says what it did, such as “Read 4 files”.",
+      "Write the steps for the person who reads them. “Read the kick-off notes” helps, and the name of a function does not.",
+      "Use `AgentStepList` on its own for a plan that always stays open.",
+      "It shows what you pass to it. Update the steps when your agent reports them.",
+    ],
+    keyboard: [["Enter", "Shows or hides the steps."], ["Space", "Does the same."]],
+    yourPart: [
+      "When a step fails, say why and what people can do, in the children of `AgentStep`.",
+      "Translate `statusLabel` when your app is not in English. Screen readers read it instead of the icon.",
+    ],
+    parts: ["AgentSteps", "AgentStepList", "AgentStep"],
+    baseUi: "collapsible",
+    examples: [
+      { file: "error", title: "With an error" },
+      { file: "plan", title: "Plan", description: "`AgentStepList` without the line that opens it." },
+    ],
+  },
+  {
+    slug: "approval",
+    title: "Approval",
+    description: "Stops an agent until a person says yes or no.",
+    guidelines: [
+      "Ask before a step that sends, buys, publishes or deletes something. Do not ask for steps that are easy to undo, or people stop reading.",
+      "Write the title as a question with real names and numbers, and say on the button what happens, such as “Send brief”.",
+      "Show the values that the agent will use in `ApprovalDetails`, not a summary of them.",
+      "The card only asks. Your server has to hold the step until the answer arrives, and check that this person may approve it.",
+      "For a question that your own app asks, use a [Modal](/modal).",
+    ],
+    keyboard: [["Tab", "Moves to the next button."], ["Enter", "Presses the button."], ["Space", "Does the same."]],
+    yourPart: [
+      "Do not move the focus to the card. People may be typing, and could approve it by accident. Screen readers read the title when it appears.",
+      "Keep the answered card in the conversation with its `status` and `outcome`, so people can look up what they agreed to.",
+      "When an answer has a time limit, say so, and give people enough time.",
+    ],
+    parts: ["Approval", "ApprovalDetails"],
+    otherProps: "element",
+    examples: [
+      { file: "risky", title: "Risky step", description: "For something that cannot be undone." },
+      { file: "options", title: "With an option", description: "`loading` blocks both buttons while the step starts." },
+      { file: "answered", title: "Answered" },
+    ],
+  },
+  {
+    slug: "attachment",
+    title: "Attachment",
+    description: "A file that goes with a message.",
+    guidelines: [
+      "Use it in the `attachments` of a [Prompt Input](/prompt-input), and in a [Message](/message).",
+      "It only shows the file. Choosing and uploading it is up to your app.",
+      "For a picture, pass a small version as `icon`, such as `<img src={url} alt=\"\" />`.",
+    ],
+    keyboard: [["Enter", "Removes the file, on its remove button."], ["Space", "Does the same."]],
+    yourPart: [
+      "Say in `detail` what went wrong, such as “Larger than 50 MB”. The red box alone does not say it.",
+      "After a file is removed, move the focus to the text field or the next file.",
+    ],
+    parts: ["AttachmentList", "Attachment"],
+    otherProps: "element",
+    examples: [{ file: "status", title: "Status" }],
+  },
+  {
+    slug: "conversation",
+    title: "Conversation",
+    description: "Holds the messages between a person and an assistant, and scrolls them.",
+    guidelines: [
+      "Give it a height, or put it in a flex column with a height, above a [Prompt Input](/prompt-input).",
+      "It follows a reply while it is written. When people scroll up it stays where they are, and shows a button to the newest message.",
+      "It works with any AI service. Keep the messages in your app, and render a [Message](/message) for each.",
+    ],
+    keyboard: [["↓ ↑", "Scrolls the messages."], ["Home, End", "Goes to the first or the newest message."]],
+    yourPart: [
+      "Each message starts with a hidden `h3`. Put an `h2` above the conversation, such as its title.",
+      "Leave the focus in the text field when a reply arrives.",
+    ],
+    parts: ["Conversation"],
+    otherProps: "element",
+    examples: [
+      { file: "follow", title: "Following a reply", description: "Select “Reply again”, then scroll up while the reply is written." },
+    ],
+  },
+  {
+    slug: "message",
+    title: "Message",
+    description: "One message from a person or an assistant.",
+    guidelines: [
+      "`MessageText` styles the HTML inside it. Turn Markdown from a model into elements with a renderer that removes unsafe HTML.",
+      "Set `streaming` from the moment people send their message, so that the dot shows before the first words arrive.",
+      "When a reply stops early, keep what was written and say why below it. Use a [Banner](/banner) for an error.",
+      "For feedback between people, use a [Comment](/comment).",
+    ],
+    yourPart: [
+      "Set `streaming` to `false` when the reply is complete. Screen readers hear when it starts and ends, not every word.",
+      "Give every button in `MessageActions` an `aria-label`.",
+      "Set `author` to the name of your assistant. Screen readers read it above each message.",
+    ],
+    parts: ["Message", "MessageText", "MessageActions"],
+    otherProps: "element",
+    examples: [
+      { file: "streaming", title: "Streaming", description: "Before the first words, and while the reply is written." },
+      { file: "formatting", title: "Formatting", description: "Headings, lists, tables, links and code." },
+      { file: "files", title: "With a file" },
+    ],
+  },
+  {
+    slug: "prompt-input",
+    title: "Prompt Input",
+    description: "Where people write to an assistant.",
+    guidelines: [
+      "It grows with the text, up to 240 px.",
+      "Set `running` while a reply is written. The send button becomes a stop button, and people can already type the next message.",
+      "On phones, Enter starts a new line, because their keyboards have no Shift + Enter.",
+      "For other long text, use the `Textarea` of [Input](/input).",
+    ],
+    keyboard: [
+      ["Enter", "Sends the message."],
+      ["Shift + Enter", "Starts a new line."],
+      ["Tab", "Moves to the buttons below the text."],
+    ],
+    yourPart: [
+      "Name the field with an `aria-label`. The placeholder is not a label.",
+      "Give every button in `tools` an `aria-label`, or visible text.",
+      "Make `onStop` stop the reply at once, and keep what was already written.",
+    ],
+    parts: ["PromptInput"],
+    otherProps: "element",
+    examples: [
+      { file: "running", title: "Stopping a reply", description: "Send the message, then stop it." },
+      { file: "files", title: "With a file and tools" },
+    ],
+  },
+  {
+    slug: "sources",
+    title: "Sources",
+    description: "Shows what a reply is based on, next to the sentence and at its end.",
+    guidelines: [
+      "Put a `Citation` right after the sentence, without a space before it.",
+      "Quote the words that support the sentence, so people can check it without opening the source.",
+      "The order of the sources in `SourceList` gives them their numbers. Use the same numbers in `Citation`.",
+      "Only show sources that the assistant really used. Check links from a model before you show them.",
+    ],
+    keyboard: [["Enter", "Opens the quote."], ["Space", "Does the same."], ["Esc", "Closes the quote."]],
+    yourPart: [
+      "Give each source a title that makes sense on its own. Screen readers read it with the number.",
+      "Do not count on people opening a citation. List every source in `SourceList` too.",
+    ],
+    parts: ["Citation", "SourceList", "Source"],
+    otherProps: "none",
+    examples: [{ file: "plain", title: "Without links", description: "For sources that people cannot open." }],
+  },
+  {
+    slug: "suggested-edit",
+    title: "Suggested Edit",
+    description: "A change to a text that people accept or discard.",
+    guidelines: [
+      "Use it where an assistant changes text outside a chat, such as in an editor or a form.",
+      "Pass the whole old and new text. It marks the words that changed by itself.",
+      "Show one paragraph at a time. A long text with many changes is hard to read.",
+      "Change the real text only in `onAccept`, and let people undo it.",
+    ],
+    keyboard: [["Tab", "Moves to the next button."], ["Enter", "Presses the button."], ["Space", "Does the same."]],
+    yourPart: [
+      "Say in `title` what changes, such as “Shorter goal”, so people can tell several edits apart.",
+      "Translate `removedLabel` and `addedLabel` when your app is not in English. Screen readers read them before each change.",
+    ],
+    parts: ["SuggestedEdit"],
+    otherProps: "element",
+    examples: [{ file: "field", title: "In a form", description: "The field only changes when people accept the edit." }],
+  },
+  {
+    slug: "suggestion",
+    title: "Suggestion",
+    description: "A request that people can send without typing it.",
+    guidelines: [
+      "Show three or four before the first message, or one to three after a reply.",
+      "Word it as the person would say it, such as “Write a brief from my notes”.",
+      "Put the text in the [Prompt Input](/prompt-input) when people may want to change it. Send it right away when they will not.",
+    ],
+    keyboard: [["Tab", "Moves to the next suggestion."], ["Enter", "Uses it."], ["Space", "Does the same."]],
+    yourPart: [
+      "When the suggestions go away after a click, move the focus to the text field.",
+      "Write the whole request in the text. An icon alone does not say enough.",
+    ],
+    parts: ["SuggestionList", "Suggestion"],
+    otherProps: "element",
+    examples: [{ file: "prompt", title: "With a prompt input", description: "A suggestion fills in the text, so people can change it first." }],
+  },
+];
+
+export const components = [...generalComponents, ...aiComponents];
 
 /** The sidebar, and the order of the previous and next links. */
 export const sections: { title: string; pages: PlainPage[] }[] = [
   { title: "Get started", pages: guides },
   { title: "Foundations", pages: foundations },
-  { title: "Components", pages: components },
+  { title: "Components", pages: generalComponents },
+  { title: "AI products", pages: aiComponents },
 ];
 
 export const allPages: PlainPage[] = [home, gallery, ...sections.flatMap(({ pages }) => pages)];

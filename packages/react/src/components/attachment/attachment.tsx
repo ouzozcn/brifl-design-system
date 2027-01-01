@@ -91,7 +91,7 @@ export function AttachmentList({ className, ...props }: AttachmentListProps): Re
       aria-label="Attachments"
       data-slot="attachment-list"
       {...props}
-      className={cn("flex max-w-full flex-wrap gap-2 group-data-[from=user]/message:justify-end", className)}
+      className={cn("flex max-w-full list-none flex-wrap gap-2 group-data-[from=user]/message:justify-end", className)}
     />
   );
 }

@@ -32,6 +32,7 @@ Components
 - To render another element, pass it to `render`, such as `<ModalTrigger render={<Button>Open</Button>} />`. There is no `asChild`.
 - For a link that looks like a button, use `<Button nativeButton={false} role="link" render={<a href="/briefs" />}>`.
 - Use `className` for layout, such as width and margins. Change the look with `variant`, `size` and the theme.
+- For a chat, an assistant or an agent, use the components for AI products below. They work with any AI service, and do not fetch or store anything.
 - Use one `primary` button per view. Use `secondary` or `text` for the other actions, and `destructive` to confirm that something is deleted.
 
 | You may look for | In brifl UI |
@@ -47,6 +48,14 @@ Components
 | Combobox | `Select` with `searchable`, or `Autocomplete` when people can type anything |
 | Data table | `DataTable` with `useDataTable` |
 | Button with only an icon | `IconButton`, with an `aria-label` |
+| Chat window, message list, scroll area for a chat | `Conversation`, with a `Message` for each message |
+| Chat bubble, streamed or Markdown response | `Message` with `MessageText`. Set `streaming` while the reply is written. |
+| Chat input, composer, prompt box | `PromptInput` |
+| Reasoning, chain of thought, tool call, task list, plan | `AgentSteps` with `AgentStepList` and `AgentStep` |
+| Tool confirmation, human in the loop | `Approval` with `ApprovalDetails` |
+| Inline citation, references | `Citation`, with a `SourceList` at the end |
+| Prompt starters, quick replies | `SuggestionList` with `Suggestion` |
+| Text diff, AI rewrite | `SuggestedEdit` |
 
 brifl UI has no toast, accordion, sidebar or chart. Build those with [Base UI](https://base-ui.com/llms.txt) or plain elements, and the colors of the theme.
 
