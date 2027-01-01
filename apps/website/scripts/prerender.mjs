@@ -8,13 +8,28 @@ const server = new URL("../dist-server/", import.meta.url);
 
 const { files, pages, render } = await import(new URL("entry-server.js", server));
 const template = await readFile(new URL("index.html", dist), "utf8");
+
+// Google's install code for Tag Manager, which loads Google Analytics. Keep it as Google gives it.
+// It is added here, not in `index.html`, so the dev server and the one-file preview are not counted.
+const analytics = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5CPRHJ7C"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>`;
+// Vercel sets this to "preview" when it builds a pull request.
+const isPullRequest = process.env.VERCEL_ENV === "preview";
+
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
 for (const { file, path, title, description, hidden } of pages) {
   // Tells AI assistants that open the page where its Markdown version is.
   const markdown = `${path.slice(1)}.md`;
   const alternate = files[markdown] ? `<link rel="alternate" type="text/markdown" href="/${markdown}" />` : "";
+  // Hidden pages are the examples inside frames. Counting them would add visits that nobody made.
+  const isCounted = !hidden && !isPullRequest;
   const html = template
+    .replace('<meta charset="utf-8" />', (charset) => (isCounted ? `${charset}\n    ${analytics}` : charset))
     .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + escape(description))
     .replace("</title>", hidden ? '</title><meta name="robots" content="noindex" />' : `</title>${alternate}`)
