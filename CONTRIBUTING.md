@@ -70,5 +70,3 @@ Nobody edits version numbers by hand.
    ```
 
 Publishing needs an npm account in the `brifl` organization, with two-factor authentication. Run `npm login` first.
-
-Right after the first release, open a pull request that sets `isOnNpm` to `true` in `apps/website/src/lib/site.ts`, and removes “not on npm yet” from the README and `skills/build-ui-with-brifl/SKILL.md`.

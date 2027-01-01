@@ -9,7 +9,7 @@ export const siteUrl = homepage;
  */
 export const servedUrl = "https://www.briflui.dev";
 
-const isOnNpm: boolean = false;
+const isOnNpm: boolean = true;
 
 /**
  * Until the package is on npm, the website says that it cannot be installed yet. The documentation inside the package
