@@ -58,6 +58,9 @@ Components
 | Inline citation, references | `Citation`, with a `SourceList` at the end |
 | Prompt starters, quick replies | `SuggestionList` with `Suggestion` |
 | Text diff, AI rewrite | `SuggestedEdit` |
+| Item, list row, settings row, integration row | `ListItem` in a `List` |
+| Plan, pricing table | `PricingCard`, one for each plan |
+| Template gallery, new project dialog | `CreateModal` |
 
 brifl UI has no toast, accordion, sidebar, chart or file upload. Build those with [Base UI](https://base-ui.com/llms.txt) or plain elements, and the colors of the theme. To choose a file, open an `<input type="file" hidden>` from a `Button`. Show the chosen files with `Attachment`. `Input` is not made for files.
 
