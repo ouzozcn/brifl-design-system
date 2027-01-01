@@ -92,7 +92,7 @@ export function PromptInput({
         className,
       )}
     >
-      {attachments && <div className="px-[11px] pt-[11px]">{attachments}</div>}
+      {attachments && <div data-slot="prompt-input-attachments" className="px-[11px] pt-[11px]">{attachments}</div>}
       <textarea
         data-slot="prompt-input-field"
         rows={1}
@@ -103,7 +103,7 @@ export function PromptInput({
         onKeyDown={sendOnEnter}
         className="block field-sizing-content max-h-60 min-h-12 w-full resize-none overflow-y-auto bg-transparent px-[15px] pt-[13px] pb-2 leading-normal outline-none [scrollbar-width:thin] placeholder:text-placeholder disabled:cursor-not-allowed"
       />
-      <div className="flex items-center gap-1 px-[7px] pb-[7px]">
+      <div data-slot="prompt-input-bar" className="flex items-center gap-1 px-[7px] pb-[7px]">
         {tools}
         {running ? (
           <IconButton key="stop" size="sm" variant="secondary" aria-label={stopLabel} className="ml-auto" onClick={(event) => {

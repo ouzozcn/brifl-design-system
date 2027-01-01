@@ -80,7 +80,7 @@ export function AgentSteps({
           className="shrink-0 text-muted-foreground transition-transform group-data-panel-open/steps:rotate-180 motion-reduce:transition-none"
         />
       </Collapsible.Trigger>
-      <Collapsible.Panel className="border-t border-border px-[11px] py-3">{children}</Collapsible.Panel>
+      <Collapsible.Panel data-slot="agent-steps-panel" className="border-t border-border px-[11px] py-3">{children}</Collapsible.Panel>
     </Collapsible.Root>
   );
 }
