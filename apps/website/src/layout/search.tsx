@@ -83,11 +83,11 @@ export function Search() {
     >
       <Dialog.Trigger
         aria-keyshortcuts="Meta+K Control+K"
-        className="focusable flex h-9 cursor-pointer items-center gap-2 rounded-md text-sm text-quiet transition-colors hover:text-ink max-md:w-9 max-md:justify-center md:mr-2 md:w-60 md:bg-panel md:px-3"
+        className="focusable flex h-9 cursor-pointer items-center gap-2 rounded-lg text-sm text-quiet transition-colors hover:text-ink max-lg:w-9 max-lg:justify-center max-lg:hover:bg-panel lg:mr-1 lg:w-60 lg:border lg:border-line lg:px-3 lg:hover:border-quiet/50"
       >
-        <MagnifyingGlassIcon size={16} />
-        <span className="max-md:sr-only">Search</span>
-        <kbd aria-hidden className="ml-auto font-sans text-xs max-md:hidden">{apple ? "⌘K" : "Ctrl K"}</kbd>
+        <MagnifyingGlassIcon size={16} className="max-lg:size-4.5" />
+        <span className="max-lg:sr-only">Search</span>
+        <kbd aria-hidden className="ml-auto font-sans text-xs max-lg:hidden">{apple ? "⌘K" : "Ctrl K"}</kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-30 bg-black/40 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />

@@ -1,4 +1,6 @@
 import {
+  Attachment,
+  AttachmentList,
   Avatar,
   AvatarGroup,
   Badge,
@@ -23,7 +25,9 @@ import {
   InputGroupAddon,
   InputGroupIconButton,
   InputGroupInput,
-  PasswordInput,
+  Message,
+  MessageText,
+  PromptInput,
   Radio,
   RadioGroup,
   StatusTag,
@@ -37,28 +41,32 @@ import { type ReactNode, useState } from "react";
 
 import { useCopy } from "../lib/copy";
 
+/** The last card fills what is left, so the columns end together. Phones show two cards of each column. */
+const column = "flex min-w-0 flex-col gap-3 sm:gap-4 md:*:last:flex-1 max-sm:*:nth-3:hidden";
+
 /** Real components, arranged as the screens of an app for creative briefs. */
 export function Showcase() {
   return (
     <section
       aria-labelledby="showcase"
-      className="canvas grid items-start gap-4 rounded-2xl border border-line bg-panel p-4 md:grid-cols-2 md:gap-6 md:p-6 xl:grid-cols-3 dark:bg-[#f7f7f8]"
+      className="grid gap-3 font-brifl text-foreground [color-scheme:light] sm:gap-4 md:grid-cols-2 xl:grid-cols-3"
     >
       <h2 id="showcase" className="sr-only">
         Components in use
       </h2>
-      <div className="flex min-w-0 flex-col gap-4 md:gap-6">
+      <div className={column}>
         <NewBrief />
-        <Team />
+        <Settings />
       </div>
-      <div className="flex min-w-0 flex-col gap-4 md:gap-6">
+      <div className={column}>
         <Brief />
         <Share />
-        <Topics />
+        <Files />
       </div>
-      <div className="flex min-w-0 flex-col gap-4 max-xl:col-span-full max-xl:grid max-xl:items-start md:gap-6 md:max-xl:grid-cols-2">
-        <SignIn />
-        <Settings />
+      <div className={`${column} md:max-xl:col-span-full md:max-xl:grid md:max-xl:grid-cols-2 md:max-xl:*:nth-3:hidden`}>
+        <Assistant />
+        <Team />
+        <Topics />
       </div>
     </section>
   );
@@ -213,6 +221,17 @@ function Share() {
   );
 }
 
+function Files() {
+  return (
+    <Panel title="Files">
+      <AttachmentList>
+        <Attachment className="w-full" name="Brandbook.pdf" detail="PDF, 2.4 MB" />
+        <Attachment className="w-full" name="Sketches.zip" detail="Uploading" status="uploading" />
+      </AttachmentList>
+    </Panel>
+  );
+}
+
 const allTopics = ["Branding", "Mobile", "Illustration"];
 
 function Topics() {
@@ -235,20 +254,23 @@ function Topics() {
   );
 }
 
-function SignIn() {
+function Assistant() {
+  const [question, setQuestion] = useState("");
   return (
-    <Panel title="Welcome back">
-      <Field>
-        <FieldLabel>E-mail address</FieldLabel>
-        <Input type="email" autoComplete="off" placeholder="clara@example.com" />
-      </Field>
-      <Field>
-        <FieldLabel>Password</FieldLabel>
-        <PasswordInput autoComplete="off" />
-      </Field>
-      <Button>Sign in</Button>
-      <Divider label="or" />
-      <Button variant="secondary">Use single sign-on</Button>
+    <Panel title="Ask about this brief">
+      <Message from="user">
+        <MessageText>When can we launch?</MessageText>
+      </Message>
+      <Message from="assistant">
+        <MessageText>In the second week of March, if the design is approved by 20 January.</MessageText>
+      </Message>
+      <PromptInput
+        aria-label="Question about the brief"
+        placeholder="Ask a question"
+        value={question}
+        onValueChange={setQuestion}
+        onSend={() => setQuestion("")}
+      />
     </Panel>
   );
 }
@@ -264,11 +286,6 @@ function Settings() {
       <Field>
         <FieldLabel>
           <Switch defaultChecked /> Allow file uploads
-        </FieldLabel>
-      </Field>
-      <Field>
-        <FieldLabel>
-          <Switch /> Require every answer
         </FieldLabel>
       </Field>
       <Divider />

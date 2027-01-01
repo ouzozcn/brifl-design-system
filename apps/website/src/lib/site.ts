@@ -10,3 +10,4 @@ export const isReleased: boolean = false;
 export const downloads = { everything: "brifl.md", design: "brifl-design.md", skill: "SKILL.md" };
 
 export const repository = "ouzozcn/brifl-ui";
+export const repositoryUrl = `https://github.com/${repository}`;
