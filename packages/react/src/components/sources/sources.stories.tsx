@@ -38,7 +38,9 @@ export const Default: Story = {
     const citation = canvas.getByRole("button", { name: "Source 1, Kick-off notes.pdf" });
     citation.focus();
     await userEvent.keyboard("{Enter}");
-    await expect(await screen.findByText("“March at the latest.”")).toBeVisible();
+    // The popover stays invisible until it has its position, which can take a moment.
+    const quote = await screen.findByText("“March at the latest.”");
+    await waitFor(() => expect(quote).toBeVisible());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByText("“March at the latest.”")).not.toBeInTheDocument());
     await waitFor(() => expect(citation).toHaveFocus());
