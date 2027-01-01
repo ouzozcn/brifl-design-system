@@ -9,8 +9,13 @@ export const siteUrl = homepage;
  */
 export const servedUrl = "https://www.briflui.dev";
 
-/** Whether the package is on npm. Until then, the website says that it cannot be installed yet. */
-export const isReleased: boolean = false;
+const isOnNpm: boolean = false;
+
+/**
+ * Until the package is on npm, the website says that it cannot be installed yet. The documentation inside the package
+ * never says so, because whoever reads it has installed the package. `build:docs` sets that mode.
+ */
+export const isReleased = isOnNpm || import.meta.env.MODE === "package";
 
 /** Files on the AI assistants page. `src/lib/docs.ts` writes them. */
 export const downloads = { everything: "brifl.md", design: "brifl-design.md", skill: "SKILL.md" };
