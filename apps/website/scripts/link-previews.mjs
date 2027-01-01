@@ -15,6 +15,7 @@ const button = "main button";
 const field = "main input, main button";
 const open = {
   autocomplete: { act: (page) => page.locator("main [role=combobox]").pressSequentially("a"), popup: "[role=listbox]" },
+  "create-modal": { act: click(button), popup: "[role=dialog]", alone: true },
   "date-picker": { act: click(field), popup: "[role=dialog]" },
   drawer: { act: click(button), popup: "[role=dialog]", alone: true },
   "dropdown-menu": { act: click(button), popup: "[role=menu]" },
@@ -27,7 +28,7 @@ const open = {
 };
 
 /** Components that need more room than the others. */
-const wide = ["table", "page-header"];
+const wide = ["table", "page-header", "create-modal"];
 
 /** What to show of the pages that are not about one component. */
 const guides = {
