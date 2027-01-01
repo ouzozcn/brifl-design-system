@@ -33,7 +33,10 @@ export function Conversation({
   useEffect(() => {
     const box = view.current!;
     const follow = () => {
-      if (following.current) box.scrollTop = box.scrollHeight;
+      if (!following.current) return;
+      box.scrollTop = box.scrollHeight;
+      // The scroll event comes later. Without this, scrolling up before it arrives would not count.
+      lastTop.current = box.scrollTop;
     };
     const observer = new ResizeObserver(follow);
     observer.observe(content.current!);

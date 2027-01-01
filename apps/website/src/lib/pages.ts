@@ -1256,7 +1256,112 @@ export const aiComponents: ComponentPage[] = [
   },
 ];
 
-export const components = [...generalComponents, ...aiComponents];
+/** Larger pieces, made of the components above. */
+export const blocks: ComponentPage[] = [
+  {
+    slug: "list-item",
+    title: "List Item",
+    description: "One row of a list, with a picture, a title and actions.",
+    guidelines: [
+      "Use it for things that people open, choose or act on. To compare values in columns, use a [Table](/table).",
+      "Pass a link or a button to `render` on `ListItemTitle`, and a click anywhere on the row uses it.",
+      "Use `plain` inside a panel that already has a border, such as a Popover.",
+      "On a pastel color, give the icon `text-brifl-ink`, so it is easy to see.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the next row that people can open, and to the buttons in it."],
+      ["Enter", "Opens the row or activates the button."],
+    ],
+    yourPart: [
+      "Put every `ListItem` in a `List`, so screen readers say how many there are.",
+      'Give buttons that repeat on every row a name of their own, such as `aria-label="Connect Calendar"`.',
+      "Give a logo or picture an empty `alt` when the title says the same.",
+    ],
+    parts: [
+      "List",
+      "ListItem",
+      "ListItemMedia",
+      "ListItemContent",
+      "ListItemTitle",
+      "ListItemDescription",
+      "ListItemActions",
+    ],
+    defaults: { "List.variant": '"card"' },
+    otherProps: "element",
+    examples: [
+      { file: "selectable", title: "Selectable", description: "A click anywhere on a row selects it. The menu button works on its own." },
+      { file: "picker", title: "In a popover", description: "A search field, tabs and a `plain` list make a picker." },
+    ],
+  },
+  {
+    slug: "pricing-card",
+    title: "Pricing Card",
+    description: "One plan, with its price and what it includes.",
+    guidelines: [
+      "Put the cards in a grid. They get the same height, and their prices and buttons line up.",
+      "Use a `primary` button for the plan you recommend, and `secondary` for the others.",
+      "Start the list with what the plan adds, such as “Everything in Free, plus:”.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the button."],
+      ["Enter", "Activates the button."],
+    ],
+    yourPart: [
+      "Set `headingLevel`, so the headings of the page stay in order.",
+      "Name the plan in its button, such as “Upgrade to Pro”. “Upgrade” alone does not say which plan.",
+      "Write the currency and the period, so the price makes sense when people hear it.",
+    ],
+    parts: ["PricingCard"],
+    otherProps: "element",
+    examples: [{ file: "plans", title: "Plans", description: "Three cards, with a switch for monthly or yearly prices." }],
+  },
+  {
+    slug: "template-card",
+    title: "Template Card",
+    description: "Something people can start from, such as a template for a form.",
+    guidelines: [
+      "Say in the description when to use the template, in one sentence.",
+      "Put the cards in a grid. They get the same height, and their buttons line up.",
+      "To choose a template in a dialog, use a [Create Modal](/create-modal). It is made of these cards.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the next button."],
+      ["Enter", "Activates the button."],
+    ],
+    yourPart: [
+      "Set `headingLevel`, so the headings of the page stay in order.",
+      'Give buttons that repeat on every card a name of their own, such as `aria-label="Use template: UX audit brief"`.',
+    ],
+    parts: ["TemplateCard"],
+    otherProps: "element",
+    examples: [{ file: "gallery", title: "Gallery", description: "The cards share the width, and go under each other on a phone." }],
+  },
+  {
+    slug: "create-modal",
+    title: "Create Modal",
+    description: "Starts something new, from scratch or from a template.",
+    guidelines: [
+      "Use it when people create the same kind of thing again and again, such as a form or a project.",
+      "Keep the names of templates short, and say in the description when to use them.",
+      "For a few templates, pass `categories={[]}` to hide the categories.",
+      "For any other dialog, use a [Modal](/modal).",
+    ],
+    keyboard: [
+      ["Tab", "Moves through the choices, the categories, the search field and the templates."],
+      ["Enter", "Uses the button that has the focus."],
+      ["Esc", "Closes the modal."],
+    ],
+    yourPart: [
+      "After people choose, move the focus to what you created, or open its page.",
+      "Translate the labels, such as `searchLabel` and `getResultsText`, when the app is not in English.",
+    ],
+    parts: ["CreateModal"],
+    otherProps: "none",
+    examples: [{ file: "templates", title: "Only templates", description: "Without `onStartBlank` and `onPreview`, and with no categories." }],
+  },
+];
+
+export const components = [...generalComponents, ...aiComponents, ...blocks];
 
 /** The sidebar, and the order of the previous and next links. */
 export const sections: { title: string; pages: PlainPage[] }[] = [
@@ -1264,6 +1369,7 @@ export const sections: { title: string; pages: PlainPage[] }[] = [
   { title: "Foundations", pages: foundations },
   { title: "Components", pages: generalComponents },
   { title: "AI products", pages: aiComponents },
+  { title: "Blocks", pages: blocks },
 ];
 
 export const allPages: PlainPage[] = [home, gallery, ...sections.flatMap(({ pages }) => pages)];

@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { DocPage } from "../layout/doc-page";
 import { getPreview } from "../lib/examples";
-import { aiComponents, type ComponentPage, gallery, generalComponents } from "../lib/pages";
+import { aiComponents, blocks, type ComponentPage, gallery, generalComponents } from "../lib/pages";
 
 export function GalleryPage() {
   return (
@@ -10,6 +10,8 @@ export function GalleryPage() {
       <Tiles pages={generalComponents} />
       <h2 className="mt-14 mb-6 font-brifl text-2xl font-semibold tracking-tight">For AI products</h2>
       <Tiles pages={aiComponents} headingLevel="h3" />
+      <h2 className="mt-14 mb-6 font-brifl text-2xl font-semibold tracking-tight">Blocks</h2>
+      <Tiles pages={blocks} headingLevel="h3" />
     </DocPage>
   );
 }
