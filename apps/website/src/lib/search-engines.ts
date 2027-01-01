@@ -8,13 +8,14 @@ export const getCanonicalUrl = ({ slug }: PlainPage) => `${servedUrl}/${slug}`;
 /** Descriptions are also shown outside the website, where backticks do nothing. */
 export const getPlainDescription = ({ description }: PlainPage) => description.replaceAll("`", "");
 
-/** The image of a link preview, from `public/`. Apps need its whole address. */
-export const previewImage = {
-  url: `${servedUrl}/preview.png`,
+/** The image of a link preview, which `scripts/link-previews.mjs` makes. Apps need its whole address. */
+export const getPreviewImage = ({ slug, title }: PlainPage) => ({
+  file: `og/${slug || "home"}.png`,
+  url: `${servedUrl}/og/${slug || "home"}.png`,
   width: 1200,
   height: 630,
-  alt: "React components with a friendly face, above a form, a card and a chat made with brifl UI",
-};
+  alt: slug === home.slug ? "React components with a friendly face, made with brifl UI" : `${title} in brifl UI`,
+});
 
 const escapeXml = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
