@@ -342,6 +342,7 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Give it a label with [Field](/form), or an `aria-label`.",
       "For a birthday, a text field is quicker than going back through many years.",
+      "A day is a `Date`. A range is `{ from: Date, to?: Date }`, and has no `to` until people choose the end.",
       "In a form, the value is sent as `2027-01-31`. A range is sent as `2027-01-04/2027-01-31`.",
     ],
     keyboard: [
@@ -390,7 +391,7 @@ export const components: ComponentPage[] = [
     description: "A side panel over the page, for tasks that need more room than a modal.",
     guidelines: [
       "Always add a `DrawerTitle`. Screen readers read it when the drawer opens.",
-      "Give it a button that closes it. Not everyone finds the swipe or the Esc key.",
+      "It has no close button of its own. Put a `DrawerClose` in the header or footer, because not everyone finds the swipe or the Esc key.",
       "Change its size with a class on `DrawerContent`, such as `w-120`.",
     ],
     keyboard: [
@@ -485,7 +486,11 @@ export const components: ComponentPage[] = [
     guidelines: [
       "`Field` links the label, help text and error to the control, so screen readers read them together.",
       "Errors show when the form is submitted. `match` picks the message for each kind of error.",
+      "Check each rule once. An empty `required` field that also fails `validate` shows both messages.",
+      "`Form` does not submit while a rule of the browser fails, such as `required` or `type=\"email\"`. Give each of these rules a `FieldError`, or the field turns red without a reason.",
+      "To write all checks yourself, use `<form noValidate>` instead of `Form`. Set `invalid` on each `Field`, and give its `FieldError` a `match` without a value.",
       "Pass errors from a server to `Form` through `errors`, by field name.",
+      "`FieldLabel` and `FieldError` only work inside a `Field`. A `FieldDescription` can also describe a whole `Fieldset`.",
     ],
     keyboard: [
       ["Tab", "Moves to the next control."],
@@ -502,7 +507,7 @@ export const components: ComponentPage[] = [
       "Form",
       "Field",
       "FieldLabel",
-      { name: "FieldDescription", description: "Help text for the control." },
+      "FieldDescription",
       "FieldError",
       "FieldItem",
       "Fieldset",
@@ -815,7 +820,8 @@ export const components: ComponentPage[] = [
     guidelines: [
       "Give it a label with [Field](/form), or an `aria-label` on `SelectTrigger`.",
       "Pass `items` when values and labels differ, so the closed select shows the label.",
-      "Use `searchable` for long lists. For two or three options, a [Radio](/radio) group is quicker.",
+      "Use `searchable` for long lists. It searches the text of the options. For two or three options, a [Radio](/radio) group is quicker.",
+      "It is as wide as the place it is in. Next to other controls, give `SelectTrigger` a width, such as `w-48`, or use `secondary`.",
     ],
     keyboard: [
       ["Enter", "Opens the list, or chooses the option."],
@@ -838,7 +844,12 @@ export const components: ComponentPage[] = [
     ],
     baseUi: "select",
     examples: [
-      { file: "variants", title: "Variants", description: "`secondary` has no outline until it is used." },
+      {
+        file: "variants",
+        title: "Variants",
+        description: "`secondary` has no outline until it is used, and is only as wide as its value.",
+      },
+      { file: "filters", title: "Filters", description: "Above a list, next to a search field." },
       { file: "multiple", title: "Multiple", description: "Each choice becomes a tag that can be removed." },
       { file: "checkboxes", title: "With checkboxes" },
       { file: "radio", title: "With radio buttons" },
@@ -926,6 +937,7 @@ export const components: ComponentPage[] = [
       "Name the list with an `aria-label` on `TabsList`.",
       "Use links instead when each view has its own address.",
       "The list scrolls sideways when the tabs do not fit.",
+      "A closed panel is removed, with what people typed in it. Add `keepMounted` to a `TabPanel` with a form, so that it stays.",
     ],
     keyboard: [
       ["→ ←", "Moves between tabs. In vertical tabs, use ↓ and ↑."],

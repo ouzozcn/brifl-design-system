@@ -24,14 +24,16 @@ Setup
 - With Tailwind CSS 4, import `@brifl/react/theme.css` after `tailwindcss` in the main stylesheet. Without Tailwind, import `@brifl/react/styles.css` once where the app starts. Never use both.
 - Without Tailwind, utility classes such as `max-w-sm` in `className` and in the examples do nothing. Write your own CSS for layout.
 - Wrap the app in one `TooltipProvider`.
+- brifl UI does not style the page itself. Put `bg-background font-brifl text-foreground` on the body or the outermost element, and the content of the page in a `<main>`. Without Tailwind, use `var(--background)`, `var(--font-brifl)` and `var(--foreground)` in your CSS.
 
 Components
 
 - Import every component from `@brifl/react`. There are no other paths, and no files to copy into the project.
 - Use a brifl UI component when there is one, instead of a styled `<button>`, `<input>`, `<select>` or `<table>`.
-- To render another element, pass it to `render`, such as `<ModalTrigger render={<Button>Open</Button>} />`. There is no `asChild`.
+- To render another element, pass it to `render`, such as `<ModalTrigger render={<Button>Open</Button>} />`. The text or icon goes inside that element, not next to it. There is no `asChild`.
 - For a link that looks like a button, use `<Button nativeButton={false} role="link" render={<a href="/briefs" />}>`.
 - Use `className` for layout, such as width and margins. Change the look with `variant`, `size` and the theme.
+- Fields and selects are as wide as the place they are in. In a row of filters, give each a width, such as `w-48`.
 - Use one `primary` button per view. Use `secondary` or `text` for the other actions, and `destructive` to confirm that something is deleted.
 
 | You may look for | In brifl UI |
@@ -48,7 +50,7 @@ Components
 | Data table | `DataTable` with `useDataTable` |
 | Button with only an icon | `IconButton`, with an `aria-label` |
 
-brifl UI has no toast, accordion, sidebar or chart. Build those with [Base UI](https://base-ui.com/llms.txt) or plain elements, and the colors of the theme.
+brifl UI has no toast, accordion, sidebar, chart or file upload. Build those with [Base UI](https://base-ui.com/llms.txt) or plain elements, and the colors of the theme. To choose a file, open an `<input type="file" hidden>` from a `Button`. `Input` is not made for files.
 
 Icons
 
@@ -65,9 +67,13 @@ Colors and type
 Accessibility
 
 - Put every form control in a `Field` with a `FieldLabel`. A placeholder is not a label. A control outside a `Field` needs an `aria-label`.
+- `FieldLabel` and `FieldError` only work inside a `Field`. Outside one they crash the page, and the type check does not notice.
 - Every `Modal` needs a `ModalTitle`, and every `Drawer` a `DrawerTitle`.
+- Do not skip heading levels. `PageHeaderTitle` is an `<h1>` and `CardTitle` an `<h3>`, so a card right under the page title needs `<CardTitle render={<h2 />}>`.
 - Follow “Accessibility: your part” on the page of each component you use.
 
 ## Before you finish
 
-Run the project's type check. The props are typed, so a wrong name or value shows up there.
+1. Run the project's type check. The props are typed, so a wrong name or value shows up there.
+2. Open every view, tab and dialog that you changed, if you can run the app, and look for errors in the console. A part outside its parent passes the type check and the build, and then crashes the page.
+3. Look at it at the width of a phone too. If you could not open the app, say so.

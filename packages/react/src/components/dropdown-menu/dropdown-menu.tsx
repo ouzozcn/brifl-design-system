@@ -219,7 +219,7 @@ export function DropdownMenuRadioItem({
       {indicator === "radio" && <ItemIndicator shape="radio" />}
       {children}
       {indicator === "bar" && (
-        <BaseMenu.RadioItemIndicator className="ml-auto flex">
+        <BaseMenu.RadioItemIndicator data-slot="dropdown-menu-item-indicator" className="ml-auto flex">
           <CheckIcon aria-hidden weight="bold" className="size-4!" />
         </BaseMenu.RadioItemIndicator>
       )}

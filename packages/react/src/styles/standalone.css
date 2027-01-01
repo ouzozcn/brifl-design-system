@@ -6,13 +6,17 @@
 
 /* Tailwind's page-wide reset would change the host app, so only brifl UI elements are reset. */
 @layer base {
-  :where([data-slot]),
+  :where([data-slot], [data-slot="calendar"] *),
   :where([data-slot])::before,
   :where([data-slot])::after {
     box-sizing: border-box;
     border: 0 solid;
     margin: 0;
     padding: 0;
+  }
+
+  :where(ol[data-slot], ul[data-slot]) {
+    list-style: none;
   }
 
   :where(button[data-slot], input[data-slot], textarea[data-slot]) {

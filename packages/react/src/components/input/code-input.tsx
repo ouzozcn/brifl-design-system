@@ -57,10 +57,10 @@ export function CodeInput({
       )}
     >
       {header && (
-        <div className="flex min-h-12 items-center justify-between gap-4 border-b border-white/50 px-4">{header}</div>
+        <div data-slot="code-input-header" className="flex min-h-12 items-center justify-between gap-4 border-b border-white/50 px-4">{header}</div>
       )}
-      <div className="flex max-h-120 overflow-auto py-3">
-        <div aria-hidden className="sticky left-0 z-1 w-12 shrink-0 bg-inherit pl-4 text-white/70 select-none">
+      <div data-slot="code-input-body" className="flex max-h-120 overflow-auto py-3">
+        <div data-slot="code-input-lines" aria-hidden className="sticky left-0 z-1 w-12 shrink-0 bg-inherit pl-4 text-white/70 select-none">
           {Array.from({ length: lines }, (_, index) => (
             <div key={index} className="font-mono text-base leading-6 sm:text-sm">
               {index + 1}
@@ -68,7 +68,7 @@ export function CodeInput({
           ))}
         </div>
         <div className="relative min-w-0 flex-1">
-          <div aria-hidden className={cn(text, "min-h-full w-max min-w-full pr-4", !value && "text-brifl-secondary-4")}>
+          <div data-slot="code-input-text" aria-hidden className={cn(text, "min-h-full w-max min-w-full pr-4", !value && "text-brifl-secondary-4")}>
             {value ? (highlight?.(value) ?? value) : placeholder}
             {/* An empty last line has no height of its own. */}
             {"\n "}

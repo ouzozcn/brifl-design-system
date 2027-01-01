@@ -44,7 +44,7 @@ export const Default: Story = {
   ),
   play: async ({ canvas }) => {
     const input = canvas.getByRole("combobox", { name: "Job" });
-    await expect(input.closest("[data-slot]")!.getBoundingClientRect().height).toBe(40);
+    await expect(input.closest("[data-slot=autocomplete-input]")!.getBoundingClientRect().height).toBe(40);
     await userEvent.type(input, "de");
     await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(5));
     await userEvent.keyboard("{ArrowDown}{ArrowDown}");

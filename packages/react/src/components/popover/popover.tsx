@@ -34,7 +34,7 @@ export function PopoverContent({
 }: PopoverContentProps): ReactElement {
   return (
     <BasePopover.Portal>
-      <BasePopover.Positioner side={side} align={align} sideOffset={8} className="z-50">
+      <BasePopover.Positioner data-slot="popover-positioner" side={side} align={align} sideOffset={8} className="z-50">
         <BasePopover.Popup
           data-slot="popover-content"
           {...props}

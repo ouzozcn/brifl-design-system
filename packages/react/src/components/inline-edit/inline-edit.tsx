@@ -136,6 +136,7 @@ export function InlineEdit({
       {field}
       <div className="flex gap-2">
         <button
+          data-slot="inline-edit-cancel"
           type="button"
           aria-label={cancelLabel}
           onClick={() => close(false, true)}
@@ -144,6 +145,7 @@ export function InlineEdit({
           <XIcon aria-hidden size={20} />
         </button>
         <button
+          data-slot="inline-edit-save"
           type="button"
           aria-label={saveLabel}
           onClick={() => close(true, true)}
