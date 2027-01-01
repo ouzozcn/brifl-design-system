@@ -25,7 +25,7 @@ export function Spinner({
       role="status"
       aria-label={label}
       {...props}
-      className={cn("inline-block shrink-0 text-primary", size === "sm" ? "size-7" : "size-10", className)}
+      className={cn("inline-block shrink-0 text-accent-foreground", size === "sm" ? "size-7" : "size-10", className)}
     >
       <SpinnerGraphic className="size-full" />
     </span>

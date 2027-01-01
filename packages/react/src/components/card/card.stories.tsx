@@ -35,7 +35,7 @@ export const Default: Story = {
 export const WithMedia: Story = {
   render: () => (
     <Card className="w-55">
-      <CardMedia className="bg-brifl-secondary-10">
+      <CardMedia className="bg-brifl-secondary-10 text-brifl-ink">
         <DeviceMobileIcon />
       </CardMedia>
       <CardContent className="p-2">

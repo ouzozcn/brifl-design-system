@@ -87,7 +87,7 @@ export function Heading({ level = 2, children }: { level?: 2 | 3; children: stri
 }
 
 export function Text({ children }: { children: ReactNode }) {
-  return <p className="mb-4 max-w-2xl leading-relaxed text-pretty text-quiet">{children}</p>;
+  return <p className="mb-4 max-w-2xl leading-relaxed [figure+&]:mt-6 text-pretty text-quiet">{children}</p>;
 }
 
 /** Shows until the first version is on npm. */

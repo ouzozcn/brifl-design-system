@@ -5,6 +5,11 @@
 /* theme.css looks for built .js files. Storybook runs from source. */
 @source "../src";
 
+body,
+.docs-story {
+  background: var(--background) !important;
+}
+
 /* Stories have fixed widths. Keep them inside the screen, so that phone sizes show the real layout. */
 .sb-main-centered #storybook-root {
   min-width: 0;

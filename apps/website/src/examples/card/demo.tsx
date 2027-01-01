@@ -12,7 +12,7 @@ import { DeviceMobileIcon } from "@phosphor-icons/react";
 export default function CardDemo() {
   return (
     <Card className="w-full max-w-80">
-      <CardMedia className="bg-brifl-secondary-10">
+      <CardMedia className="bg-brifl-secondary-10 text-brifl-ink">
         <DeviceMobileIcon />
       </CardMedia>
       <CardContent>

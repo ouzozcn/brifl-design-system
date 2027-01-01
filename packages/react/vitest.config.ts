@@ -11,18 +11,20 @@ export default defineConfig({
   test: {
     projects: [
       { test: { name: "unit", include: ["tests/**/*.test.ts"], environment: "node" } },
-      {
+      // Every story, with its accessibility checks, in each theme.
+      ...["light", "dark"].map((theme) => ({
         plugins: [storybookTest({ configDir: fileURLToPath(new URL(".storybook", import.meta.url)) })],
         test: {
-          name: "storybook",
+          name: `storybook-${theme}`,
+          env: { STORYBOOK_THEME: theme },
           browser: {
             enabled: true,
             headless: true,
             provider: playwright({ launchOptions: executablePath ? { executablePath } : {} }),
-            instances: [{ browser: "chromium" }],
+            instances: [{ browser: "chromium" as const }],
           },
         },
-      },
+      })),
     ],
   },
 });

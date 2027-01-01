@@ -138,7 +138,7 @@ function PageButton({
       "transition-colors motion-reduce:transition-none",
       focusRing,
       disabled ? "cursor-not-allowed text-disabled-foreground" : "cursor-pointer hover:bg-muted",
-      current && !disabled && ["border-primary bg-accent-strong font-medium text-primary", forcedSelected],
+      current && !disabled && ["border-primary bg-accent-strong font-medium text-accent-foreground", forcedSelected],
     ),
   };
   if (href !== undefined && !disabled) {

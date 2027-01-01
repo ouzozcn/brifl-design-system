@@ -49,7 +49,7 @@ export function Progress({
           className={cn(
             "h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none forced-colors:bg-[Highlight]",
             "data-indeterminate:w-1/3 data-indeterminate:animate-brifl-slide",
-            status === "progress" && "bg-primary",
+            status === "progress" && "bg-accent-foreground",
             status === "success" && "bg-success-strong",
             status === "failure" && "bg-destructive-strong",
           )}
@@ -115,7 +115,7 @@ export function ProgressCircle({
             strokeLinecap={percent < 100 ? "round" : "butt"}
             className={cn(
               "transition-[stroke-dasharray] duration-300 motion-reduce:transition-none",
-              status === "progress" && "stroke-primary",
+              status === "progress" && "stroke-accent-foreground",
               status === "success" && "stroke-success-strong",
               status === "failure" && "stroke-destructive-strong",
             )}

@@ -18,7 +18,7 @@ import {
   RocketLaunchIcon,
   ShoppingBagIcon,
 } from "@phosphor-icons/react";
-import { type ReactNode, useState } from "react";
+import { Fragment, type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
 import { CodeBlock, CopyButton } from "../layout/code-block";
@@ -216,8 +216,13 @@ function Feature(props: { title: string; text: string; to: string; link: string;
 }
 
 function AccentCode({ accent }: { accent: Accent }) {
-  const theme = getAccentTheme(accent);
-  const source = `:root {\n${theme.map(([name, value]) => `  ${name}: ${value};`).join("\n")}\n}\n`;
+  const themes = [
+    [":root", getAccentTheme(accent, "light")],
+    [".dark", getAccentTheme(accent, "dark")],
+  ] as const;
+  const source = themes
+    .map(([selector, theme]) => `${selector} {\n${theme.map(([name, value]) => `  ${name}: ${value};`).join("\n")}\n}\n`)
+    .join("\n");
   return (
     <figure className="overflow-hidden rounded-xl border border-line bg-panel">
       <figcaption className="flex h-10 items-center justify-between border-b border-line pr-0.5 pl-4 font-mono text-xs text-quiet">
@@ -230,14 +235,19 @@ function AccentCode({ accent }: { accent: Accent }) {
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- lets the keyboard scroll long lines */}
       <pre tabIndex={0} aria-label="Theme code" className="shiki">
         <code>
-          {":root {\n"}
-          {theme.map(([name, value]) => (
-            <span key={name}>
-              {"  "}
-              <span className="text-(--code-token-constant)">{name}</span>: {value};{"\n"}
-            </span>
+          {themes.map(([selector, theme], index) => (
+            <Fragment key={selector}>
+              {index > 0 && "\n\n"}
+              {`${selector} {\n`}
+              {theme.map(([name, value]) => (
+                <span key={name}>
+                  {"  "}
+                  <span className="text-(--code-token-constant)">{name}</span>: {value};{"\n"}
+                </span>
+              ))}
+              {"}"}
+            </Fragment>
           ))}
-          {"}"}
         </code>
       </pre>
     </figure>

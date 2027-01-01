@@ -22,7 +22,7 @@ const statusLabels: Record<AgentStepStatus, string> = {
 function StepIcon({ status }: { status: AgentStepStatus }): ReactElement {
   return (
     <span data-slot="agent-step-icon" aria-hidden className="flex size-5 shrink-0 items-center justify-center [&>svg]:size-5">
-      {status === "running" && <SpinnerGraphic className="text-primary" />}
+      {status === "running" && <SpinnerGraphic className="text-accent-foreground" />}
       {status === "done" && <CheckCircleIcon className="text-success-strong" />}
       {status === "error" && <XCircleIcon className="text-destructive-strong" />}
       {status === "waiting" && <CircleDashedIcon className="text-placeholder" />}

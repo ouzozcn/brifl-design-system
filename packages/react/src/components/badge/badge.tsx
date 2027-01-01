@@ -11,7 +11,7 @@ const badgeVariants = cva(
       variant: {
         default: "bg-muted text-muted-foreground",
         primary: "bg-primary text-primary-foreground",
-        important: "bg-destructive-strong text-white",
+        important: "bg-destructive-fill text-white",
         added: "bg-success-subtle text-success-strong",
         removed: "bg-destructive-subtle text-destructive-strong",
       } satisfies Record<BadgeVariant, string>,

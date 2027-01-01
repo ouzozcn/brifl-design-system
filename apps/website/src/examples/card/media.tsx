@@ -5,7 +5,7 @@ export default function BriefCards() {
   return (
     <div className="flex flex-wrap justify-center gap-6">
       <Card className="w-55">
-        <CardMedia className="bg-brifl-secondary-10">
+        <CardMedia className="bg-brifl-secondary-10 text-brifl-ink">
           <DeviceMobileIcon />
         </CardMedia>
         <CardContent>
@@ -14,7 +14,7 @@ export default function BriefCards() {
         </CardContent>
       </Card>
       <Card className="w-55">
-        <CardMedia className="bg-brifl-secondary-4">
+        <CardMedia className="bg-brifl-secondary-4 text-brifl-ink">
           <DesktopIcon />
         </CardMedia>
         <CardContent>
@@ -23,7 +23,7 @@ export default function BriefCards() {
         </CardContent>
       </Card>
       <Card className="w-55">
-        <CardMedia className="bg-brifl-secondary-9">
+        <CardMedia className="bg-brifl-secondary-9 text-brifl-ink">
           <CodeIcon />
         </CardMedia>
         <CardContent>

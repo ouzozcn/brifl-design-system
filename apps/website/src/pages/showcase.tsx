@@ -49,7 +49,7 @@ export function Showcase() {
   return (
     <section
       aria-labelledby="showcase"
-      className="grid gap-3 font-brifl text-foreground [color-scheme:light] sm:gap-4 md:grid-cols-2 xl:grid-cols-3"
+      className="grid gap-3 font-brifl text-foreground sm:gap-4 md:grid-cols-2 xl:grid-cols-3"
     >
       <h2 id="showcase" className="sr-only">
         Components in use
@@ -159,7 +159,7 @@ function Team() {
 function Brief() {
   return (
     <Card>
-      <CardMedia className="h-24 bg-brifl-secondary-10">
+      <CardMedia className="h-24 bg-brifl-secondary-10 text-brifl-ink">
         <DeviceMobileIcon />
       </CardMedia>
       <CardContent className="gap-3 p-5">

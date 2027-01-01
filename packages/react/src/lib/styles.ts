@@ -58,4 +58,4 @@ export const popupGroupLabel =
 export const popupSeparator = "-mx-[3px] my-[3px] h-px shrink-0 bg-border";
 
 /** The dimmed page behind a Modal or Drawer. */
-export const backdrop = "fixed inset-0 z-50 bg-foreground/40 supports-[-webkit-touch-callout:none]:absolute";
+export const backdrop = "fixed inset-0 z-50 bg-overlay supports-[-webkit-touch-callout:none]:absolute";

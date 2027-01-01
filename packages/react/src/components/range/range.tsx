@@ -33,7 +33,7 @@ export function Range<Value extends number | readonly number[]>({
     >
       <Slider.Control data-slot="range-control" className="flex h-8 cursor-pointer pointer-coarse:h-11 touch-none items-center select-none data-disabled:cursor-not-allowed">
         <Slider.Track data-slot="range-track" className="h-1.5 w-full rounded-full bg-border forced-colors:border">
-          <Slider.Indicator data-slot="range-indicator" className="rounded-full bg-primary data-disabled:bg-disabled-foreground forced-colors:bg-[Highlight]" />
+          <Slider.Indicator data-slot="range-indicator" className="rounded-full bg-accent-foreground data-disabled:bg-disabled-foreground forced-colors:bg-[Highlight]" />
           {Array.from({ length: count }, (_, index) => (
             <Slider.Thumb
               data-slot="range-thumb"
@@ -41,9 +41,8 @@ export function Range<Value extends number | readonly number[]>({
               index={index}
               aria-label={thumbLabels?.[index] ?? (count === 1 ? label : undefined)}
               className={cn(
-                "size-5 rounded-full border-2 border-primary bg-background shadow-soft",
-                "transition-colors hover:border-primary data-dragging:border-primary motion-reduce:transition-none",
-                "outline-offset-2 has-[:focus-visible]:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring",
+                "size-5 rounded-full border-2 border-accent-foreground bg-background shadow-soft",
+                "outline-offset-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring",
                 "data-disabled:border-disabled-foreground",
               )}
             />

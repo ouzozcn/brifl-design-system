@@ -25,6 +25,8 @@ export default function CreateBrief() {
 }
 ```
 
+Every component has a light and a dark theme. Add the class `dark` to the `html` element to turn on the dark one.
+
 It needs React 19. See [the documentation](https://briflui.dev) for every component.
 
 ## AI assistants

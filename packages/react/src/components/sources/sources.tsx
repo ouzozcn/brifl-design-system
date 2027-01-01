@@ -34,7 +34,7 @@ export function Citation({ number, title, href, origin, children, label = `Sourc
         data-slot="citation"
         aria-label={label}
         className={cn(
-          "relative mx-0.5 inline cursor-pointer rounded-md bg-accent-strong px-1.5 py-[3px] font-brifl text-xs leading-none whitespace-nowrap font-medium text-primary-hover tabular-nums",
+          "relative mx-0.5 inline cursor-pointer rounded-md bg-accent-strong px-1.5 py-[3px] font-brifl text-xs leading-none whitespace-nowrap font-medium text-accent-foreground tabular-nums",
           "transition-colors after:absolute after:-inset-0.5 hover:bg-accent-active data-popup-open:bg-primary data-popup-open:text-primary-foreground motion-reduce:transition-none pointer-coarse:after:-inset-2",
           focusRing,
           "outline-offset-1",
@@ -47,7 +47,7 @@ export function Citation({ number, title, href, origin, children, label = `Sourc
         {href === undefined ? (
           <span className="font-medium">{title}</span>
         ) : (
-          <a href={href} data-slot="citation-link" className={cn("rounded-sm font-medium text-primary underline decoration-1 underline-offset-3 hover:decoration-2", focusRing)}>
+          <a href={href} data-slot="citation-link" className={cn("rounded-sm font-medium text-accent-foreground underline decoration-1 underline-offset-3 hover:decoration-2", focusRing)}>
             {title}
           </a>
         )}
@@ -91,7 +91,7 @@ export function Source({ title, href, origin, className, ...props }: SourceProps
       {...props}
       className={cn(
         "relative flex min-w-0 items-start gap-2.5 rounded-lg border border-border bg-card p-[9px] text-sm leading-tight text-foreground [counter-increment:source]",
-        "before:flex before:h-5 before:min-w-5 before:shrink-0 before:items-center before:justify-center before:rounded-md before:bg-accent-strong before:px-1 before:text-xs before:font-medium before:text-primary-hover before:content-[counter(source)]",
+        "before:flex before:h-5 before:min-w-5 before:shrink-0 before:items-center before:justify-center before:rounded-md before:bg-accent-strong before:px-1 before:text-xs before:font-medium before:text-accent-foreground before:content-[counter(source)]",
         "has-[a]:hover:border-border-strong has-[a]:hover:bg-muted",
         "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
         className,

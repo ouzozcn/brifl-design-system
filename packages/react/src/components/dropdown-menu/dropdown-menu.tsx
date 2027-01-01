@@ -212,7 +212,7 @@ export function DropdownMenuRadioItem({
         popupItem,
         indicator === "radio"
           ? popupItemWithIndicator
-          : "data-checked:font-medium data-checked:text-primary",
+          : "data-checked:font-medium data-checked:text-accent-foreground",
         className,
       )}
     >

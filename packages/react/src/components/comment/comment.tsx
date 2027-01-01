@@ -63,7 +63,7 @@ export function CommentText({ className, ...props }: CommentTextProps): ReactEle
     <div
       data-slot="comment-text"
       {...props}
-      className={cn("text-sm leading-normal wrap-anywhere [&_a]:text-primary [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-3 [&_a]:hover:decoration-2", className)}
+      className={cn("text-sm leading-normal wrap-anywhere [&_a]:text-accent-foreground [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-3 [&_a]:hover:decoration-2", className)}
     />
   );
 }

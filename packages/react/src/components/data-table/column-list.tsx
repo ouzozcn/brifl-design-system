@@ -189,7 +189,7 @@ export function ColumnList({
                 aria-pressed={locked}
                 onClick={() => update(id, { locked: !locked })}
                 className={cn(
-                  "flex size-8 shrink-0 pointer-coarse:size-10 cursor-pointer items-center justify-center rounded-sm text-placeholder hover:bg-accent aria-pressed:text-primary",
+                  "flex size-8 shrink-0 pointer-coarse:size-10 cursor-pointer items-center justify-center rounded-sm text-placeholder hover:bg-accent aria-pressed:text-accent-foreground",
                   focusRing,
                   "outline-offset-0",
                 )}

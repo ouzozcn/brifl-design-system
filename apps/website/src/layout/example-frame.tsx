@@ -15,6 +15,7 @@ import { type ComponentProps, type ComponentType, Fragment, useEffect, useRef, u
 
 import type { Code } from "../lib/code";
 import type { Accessibility } from "../lib/pages";
+import { useDark } from "../lib/theme";
 import { AccessibilityPanel } from "./accessibility-panel";
 import { CopyButton, HighlightedCode } from "./code-block";
 
@@ -50,6 +51,8 @@ export function ExampleFrame({
   const [tab, setTab] = useState<"preview" | "code" | "accessibility">("preview");
   const [size, setSize] = useState<Size>("desktop");
   const [reloads, setReloads] = useState(0);
+  // Measures the colors again when the theme changes.
+  const [dark] = useDark();
   const device = sizes[size];
 
   return (
@@ -128,7 +131,7 @@ export function ExampleFrame({
           tabIndex={-1}
           className={`${panel} bg-page ${tall ? "min-h-96" : "min-h-64"}`}
         >
-          <AccessibilityPanel path={path} title={title} {...accessibility} />
+          <AccessibilityPanel key={String(dark)} path={path} title={title} {...accessibility} />
         </Tabs.Panel>
       )}
     </Tabs.Root>
@@ -194,7 +197,7 @@ function DeviceFrame({ title, src, width, height }: { title: string; src: string
       <iframe
         title={title}
         src={src}
-        className="shrink-0 origin-top border-x border-line bg-white"
+        className="shrink-0 origin-top border-x border-line bg-background"
         style={{ width, height, scale }}
       />
     </div>
@@ -250,7 +253,7 @@ function FullScreen({
               };
               frame.addEventListener("keydown", onKeyDown, { capture: true });
             }}
-            className="mx-auto min-h-0 w-full flex-1 border border-line bg-white"
+            className="mx-auto min-h-0 w-full flex-1 border border-line bg-background"
             style={{ maxWidth: "width" in device ? device.width : undefined }}
           />
         </Dialog.Popup>
