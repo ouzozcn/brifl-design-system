@@ -127,6 +127,19 @@
   }
 }
 
+/* The face of the logo while something loads. */
+@utility animate-look-around {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: look-around 2.8s var(--ease-spring) infinite;
+  }
+}
+
+@utility animate-wonder {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wonder 2.8s var(--ease-spring) infinite;
+  }
+}
+
 @keyframes pop-in {
   from {
     opacity: 0;
@@ -166,6 +179,40 @@
   }
   97% {
     scale: 1 0.1;
+  }
+}
+
+/* Left, up and right, then back to the middle. */
+@keyframes look-around {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  15%,
+  30% {
+    translate: -4px 0;
+  }
+  45%,
+  60% {
+    translate: 2.5px -3px;
+  }
+  75%,
+  85% {
+    translate: 4px 0;
+  }
+}
+
+/* From a smile to a straight mouth while the eyes look up. The shapes are moods 5 and 3 in `face.tsx`. */
+@keyframes wonder {
+  0%,
+  30%,
+  75%,
+  100% {
+    d: path("M3.63 36 C3.63 55.2 32.42 55.2 32.42 36");
+  }
+  45%,
+  60% {
+    d: path("M5 43 C9 43 27 43 31 43");
   }
 }
 

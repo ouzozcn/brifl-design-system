@@ -1,9 +1,9 @@
-import { Spinner } from "@brifl/react";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { lazy, Suspense, useDeferredValue, useState, useSyncExternalStore } from "react";
 
 import { CodeBlock } from "../layout/code-block";
 import { DocPage, Text } from "../layout/doc-page";
+import { LoadingFace } from "../layout/face";
 import { InlineCode, linkStyle } from "../layout/rich-text";
 import { getPage } from "../lib/pages";
 // oxlint-disable-next-line import/default -- the snippet has no default export
@@ -18,12 +18,17 @@ const weights: Weight[] = ["thin", "light", "regular", "bold", "fill", "duotone"
 const IconGrid = lazy(() => import("./icon-grid"));
 
 const subscribe = () => () => {};
-const spinner = <Spinner className="mx-auto mt-16 text-brand" />;
+const loading = (
+  <p role="status" className="mt-16">
+    <LoadingFace className="mx-auto h-16" />
+    <span className="sr-only">Loading</span>
+  </p>
+);
 
 export function IconsPage() {
   const [query, setQuery] = useState("");
   const [weight, setWeight] = useState<Weight>("regular");
-  // The built HTML has a spinner here, because the icons load in the browser.
+  // The built HTML has the loading face here, because the icons load in the browser.
   const inBrowser = useSyncExternalStore(
     subscribe,
     () => true,
@@ -79,11 +84,11 @@ export function IconsPage() {
         </fieldset>
       </div>
       {inBrowser ? (
-        <Suspense fallback={spinner}>
+        <Suspense fallback={loading}>
           <IconGrid query={deferredQuery} weight={deferredWeight} />
         </Suspense>
       ) : (
-        spinner
+        loading
       )}
     </DocPage>
   );

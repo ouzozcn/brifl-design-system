@@ -3,6 +3,7 @@ import { Fragment, type ReactNode, useId, useState } from "react";
 
 import type { Contrast, Group, Item } from "../lib/measure";
 import type { Accessibility } from "../lib/pages";
+import { LoadingFace } from "./face";
 import { KeyList } from "./key-list";
 import { RichText } from "./rich-text";
 
@@ -16,7 +17,12 @@ export function AccessibilityPanel({ path, title, keyboard, yourPart }: Accessib
     <div className="relative p-4 md:p-6">
       {!groups && <Measurer path={path} title={title} onDone={setGroups} />}
       <p role="status" className="text-sm text-quiet empty:hidden">
-        {!groups && "Measuring the example…"}
+        {!groups && (
+          <span className="flex items-center gap-3">
+            <LoadingFace className="h-8" />
+            Measuring the example…
+          </span>
+        )}
         {groups === "failed" && "The example could not be measured. Open the tab again to retry."}
         {groups && groups !== "failed" && !measured && "Screen readers skip this example, and nothing in it can be used."}
       </p>
