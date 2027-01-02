@@ -3,7 +3,7 @@ import { Link, Outlet, useLocation, useNavigationType } from "react-router";
 
 import { allPages, components, gallery, home } from "../lib/pages";
 import { getPageTitle, getTitle } from "../lib/titles";
-import { repositoryUrl } from "../lib/site";
+import { Footer } from "./footer";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { Search } from "./search";
@@ -93,27 +93,7 @@ export function Layout() {
       <main ref={main} id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
         <Outlet />
       </main>
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-360 flex-wrap items-center justify-between gap-x-10 gap-y-5 px-4 py-10 text-sm text-quiet lg:px-8">
-          <p>Designed by Oğuzhan Özcan. Built on Base UI and Tailwind CSS, with icons from Phosphor.</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {links.map(({ to, title }) => (
-              <li key={to}>
-                <Link to={to} className={footerLink}>
-                  {title}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <a href={repositoryUrl} className={footerLink}>
-                GitHub
-              </a>
-            </li>
-          </ul>
-        </div>
-      </footer>
+      <Footer links={links} />
     </div>
   );
 }
-
-const footerLink = "focusable rounded-xs transition-colors hover:text-ink";
