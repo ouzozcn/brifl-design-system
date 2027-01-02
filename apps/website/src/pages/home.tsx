@@ -14,22 +14,28 @@ import {
   type IconWeight,
   LightbulbIcon,
   PaletteIcon,
+  PauseIcon,
+  PlayIcon,
   PuzzlePieceIcon,
   RocketLaunchIcon,
   ShoppingBagIcon,
 } from "@phosphor-icons/react";
 import { Fragment, type ReactNode, useState } from "react";
+import { flushSync } from "react-dom";
 import { Link } from "react-router";
 
 import { CodeBlock, CopyButton } from "../layout/code-block";
 import { KeyList } from "../layout/key-list";
 import { linkStyle } from "../layout/rich-text";
 import { type Accent, accents, getAccentStyle, getAccentTheme } from "../lib/accents";
+import { useReducedMotion } from "../lib/autoplay";
 import { getPreview } from "../lib/examples";
 import { aiComponents, components, generalComponents } from "../lib/pages";
 // oxlint-disable-next-line import/default -- the snippet only has imports
 import noTailwind from "../snippets/no-tailwind.tsx?example-code";
 import setup from "../snippets/setup.css?example-code";
+import { ComponentList } from "./component-list";
+import { Contribute, heading } from "./contribute";
 import { Showcase } from "./showcase";
 
 const select = generalComponents.find(({ slug }) => slug === "select")!;
@@ -42,12 +48,15 @@ const aiExamples = ["agent-steps", "approval", "suggested-edit"].map((slug) => {
 
 export function HomePage() {
   const [accent, setAccent] = useState(accents[0]!);
+  const reducedMotion = useReducedMotion();
+  const [choice, setChoice] = useState<"play" | "pause">();
+  const paused = choice ? choice === "pause" : reducedMotion;
 
   return (
     <div className="mx-auto w-full max-w-360 px-2 pb-20 sm:px-4 md:pb-28 lg:px-8">
       <div
         style={getAccentStyle(accent)}
-        className="rounded-3xl bg-primary px-3 pt-10 pb-3 text-white transition-colors duration-300 motion-reduce:transition-none sm:px-6 sm:pb-6 md:pt-16"
+        className="rounded-3xl bg-primary px-3 pt-10 pb-3 text-white sm:px-6 sm:pb-6 md:pt-16"
       >
         <div className="grid items-end gap-x-12 gap-y-6 px-2 lg:grid-cols-[1fr_22rem]">
           <h1 className="font-brifl text-[clamp(2.5rem,5.6vw,5.25rem)] leading-[1.04] text-balance font-semibold tracking-[-0.035em]">
@@ -68,10 +77,18 @@ export function HomePage() {
             </div>
           </div>
         </div>
-        <div className="mt-10 mb-4 flex justify-end px-2 max-lg:justify-start md:mt-12">
+        <div className="mt-10 mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-2 md:mt-12">
           <AccentPicker accent={accent} onChange={setAccent} />
+          <button
+            type="button"
+            onClick={() => setChoice(paused ? "play" : "pause")}
+            className="-mx-2 flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm outline-2 outline-transparent transition-colors hover:bg-white/15 focus-visible:outline-white"
+          >
+            {paused ? <PlayIcon aria-hidden weight="fill" /> : <PauseIcon aria-hidden weight="fill" />}
+            {paused ? "Play the demo" : "Pause the demo"}
+          </button>
         </div>
-        <Showcase />
+        <Showcase paused={paused} />
       </div>
 
       <div className="px-2 sm:px-4 lg:px-0">
@@ -79,15 +96,7 @@ export function HomePage() {
           <h2 id="all" className={heading}>
             Everything from Autocomplete to Tooltip
           </h2>
-          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-1.5 font-brifl text-xl leading-snug sm:text-2xl md:gap-x-7 md:gap-y-3 md:text-3xl">
-            {generalComponents.map(({ slug, title }) => (
-              <li key={slug}>
-                <Link to={`/${slug}`} className="focusable rounded-sm text-quiet transition-colors hover:text-brand">
-                  {title}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ComponentList />
         </section>
 
         <div className="grid gap-x-16 gap-y-20 border-t border-line py-16 md:py-24 lg:grid-cols-2">
@@ -163,14 +172,35 @@ export function HomePage() {
             <IconSampler />
           </Feature>
         </div>
+
+        <Contribute />
       </div>
     </div>
   );
 }
 
-const heading = "font-brifl text-3xl leading-tight font-semibold tracking-tight text-balance md:text-4xl";
 const heroButton =
   "inline-flex h-11 items-center rounded-lg px-5 text-sm font-medium transition-colors outline-2 outline-offset-2 outline-transparent focus-visible:outline-white";
+
+/** Shows a change as a circle that grows from an element, in browsers that can. */
+function spread(from: Element, change: () => void) {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+  const swatch = from.closest("[role=radio]") ?? from;
+  const box = swatch.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const transition = document.startViewTransition(() => flushSync(change));
+  transition.ready.then(
+    () =>
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+      ),
+    // Another color was chosen before this one was shown.
+    () => {},
+  );
+}
 
 function AccentPicker({ accent, onChange }: { accent: Accent; onChange: (accent: Accent) => void }) {
   return (
@@ -179,7 +209,9 @@ function AccentPicker({ accent, onChange }: { accent: Accent; onChange: (accent:
       <RadioGroup
         aria-labelledby="accent"
         value={accent.name}
-        onValueChange={(name) => onChange(accents.find((item) => item.name === name)!)}
+        onValueChange={(name, { event }) =>
+          spread(event.target as Element, () => onChange(accents.find((item) => item.name === name)!))
+        }
         className="flex gap-1"
       >
         {accents.map(({ name, color }) => (

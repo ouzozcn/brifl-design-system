@@ -1,13 +1,15 @@
 // Makes the image that apps show for a shared link, one for each page, in `public/og/`. Each has the real component.
 // Run it after `pnpm build:website`, when a page is new or its component looks different, and then build again.
 // For only some pages, name them: `pnpm --filter website build:images button modal`.
-import { mkdir, readFile } from "node:fs/promises";
+// It also makes the pictures of open menus and dialogs in `public/open/`, for the component list on the home page.
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 import { chromium } from "playwright";
 import { preview } from "vite";
 
 const root = new URL("../", import.meta.url);
 const output = new URL("public/og/", root);
+const openOutput = new URL("public/open/", root);
 
 /** Components that show little until they are open: what to do, and what to take a picture of. */
 const click = (selector) => (page) => page.locator(selector).first().click();
@@ -26,6 +28,19 @@ const open = {
   "time-picker": { act: click(field), popup: "[role=dialog], [role=listbox]" },
   tooltip: { act: (page) => page.locator(button).first().hover(), popup: "[role=tooltip]" },
 };
+
+/** Components that the home page shows open. `src/pages/component-list.tsx` has the same list. */
+const shownOpen = [
+  "autocomplete",
+  "date-picker",
+  "drawer",
+  "dropdown-menu",
+  "modal",
+  "popover",
+  "select",
+  "time-picker",
+  "tooltip",
+];
 
 /** Components that need more room than the others. */
 const wide = ["table", "page-header", "create-modal"];
@@ -72,13 +87,14 @@ async function getBox(locators) {
   return { x, y, width: right - x, height: bottom - y };
 }
 
-async function takePicture(stage, slug) {
+async function takePicture(stage, slug, theme = "light") {
   const viewport = { width: wide.includes(slug) ? 660 : 480, height: slug === "drawer" ? 400 : 760 };
   await stage.setViewportSize(viewport);
   const guide = guides[slug];
   await stage.goto(`${origin}/${guide ? `${slug}/` : `preview/${slug}/demo/`}`);
+  await stage.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), theme === "dark");
   await stage.addStyleTag({
-    content: "main { background: white !important } header.sticky { display: none } * { caret-color: transparent !important }",
+    content: "main { background: var(--background) !important } header.sticky { display: none } * { caret-color: transparent !important }",
   });
   await stage.evaluate(() => document.fonts.ready);
   let targets;
@@ -116,10 +132,16 @@ async function takePicture(stage, slug) {
   const isLong = guide && clip.height > clip.width * 0.8;
   if (isLong) clip.height = Math.min(clip.height, clip.width * 0.9);
   const image = await stage.screenshot({ clip });
-  return { ...clip, isLong, isAlone: open[slug]?.alone, url: `data:image/png;base64,${image.toString("base64")}` };
+  return { ...clip, image, isLong, isAlone: open[slug]?.alone, url: `data:image/png;base64,${image.toString("base64")}` };
 }
 
 async function makeImage(stage, canvas, slug) {
+  if (shownOpen.includes(slug)) {
+    for (const theme of ["light", "dark"]) {
+      const { image } = await takePicture(stage, slug, theme);
+      await writeFile(new URL(`${slug}-${theme}.png`, openOutput), image);
+    }
+  }
   const picture = slug ? await takePicture(stage, slug) : undefined;
   await canvas.goto(origin);
   const title = slug && (await readFile(new URL(`dist/${slug}/index.html`, root), "utf8")).match(/<h1[^>]*>([^<]*)/)[1];
@@ -134,24 +156,24 @@ async function makeImage(stage, canvas, slug) {
       };
       const logo = document.querySelector("header svg");
       const showcase = document.querySelector("h1").closest(".rounded-3xl").lastElementChild;
-      const image = add(
+      const sheet = add(
         document.body,
         "position:fixed;left:0;top:0;width:1200px;height:630px;z-index:99;overflow:hidden;background:#1f4fde;color:white;font-family:var(--font-brifl)",
       );
       logo.style.cssText = "position:absolute;left:64px;top:56px;height:50px;color:white";
-      image.append(logo);
+      sheet.append(logo);
       const heading = "position:absolute;left:62px;font-weight:600;letter-spacing:-.035em;line-height:1.06;";
 
       if (!shot) {
-        add(image, `${heading}top:132px;width:900px;font-size:78px`, "React components with a friendly face");
-        add(image, "position:absolute;left:64px;top:346px;width:1340px;scale:.8;transform-origin:0 0").append(showcase);
+        add(sheet, `${heading}top:132px;width:900px;font-size:78px`, "React components with a friendly face");
+        add(sheet, "position:absolute;left:64px;top:346px;width:1340px;scale:.8;transform-origin:0 0").append(showcase);
         return;
       }
-      const words = add(image, `${heading}bottom:112px;width:400px;font-size:84px`, name);
+      const words = add(sheet, `${heading}bottom:112px;width:400px;font-size:84px`, name);
       for (let size = 84; words.scrollWidth > 400; size -= 2) words.style.fontSize = `${size}px`;
-      add(image, "position:absolute;left:64px;bottom:60px;font-size:26px", "brifl UI for React");
+      add(sheet, "position:absolute;left:64px;bottom:60px;font-size:26px", "brifl UI for React");
       const panel = add(
-        image,
+        sheet,
         "position:absolute;left:500px;top:56px;right:56px;bottom:56px;display:flex;justify-content:center;overflow:hidden;border-radius:28px;background:white",
       );
       panel.style.alignItems = shot.isLong ? "start" : "center";
@@ -164,7 +186,7 @@ async function makeImage(stage, canvas, slug) {
       panel.append(demo);
       return demo.decode();
     },
-    { name: title, shot: picture },
+    { name: title, shot: picture && { ...picture, image: undefined } },
   );
   await canvas.evaluate(() => document.fonts.ready);
   await canvas.waitForTimeout(150);
@@ -175,12 +197,13 @@ async function makeImage(stage, canvas, slug) {
 }
 
 await mkdir(output, { recursive: true });
+await mkdir(openOutput, { recursive: true });
 const queue = [...slugs];
 const failed = [];
 async function work() {
   // Large enough for a sharp picture after a small component is enlarged.
   const stage = await newPage({ deviceScaleFactor: 3, reducedMotion: "reduce" });
-  const canvas = await newPage({ viewport: { width: 1440, height: 800 } });
+  const canvas = await newPage({ viewport: { width: 1440, height: 800 }, reducedMotion: "reduce" });
   while (queue.length) {
     const slug = queue.shift();
     await makeImage(stage, canvas, slug).catch((error) => failed.push(`${slug}: ${error.message.split("\n")[0]}`));
