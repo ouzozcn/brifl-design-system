@@ -57,5 +57,5 @@ export const popupGroupLabel =
   "mt-1.5 flex h-6 shrink-0 items-center px-2 text-xs font-medium leading-tight text-muted-foreground";
 export const popupSeparator = "-mx-[3px] my-[3px] h-px shrink-0 bg-border";
 
-/** The dimmed page behind a Modal or Drawer. */
+/** The dimmed page behind a Dialog or Drawer. */
 export const backdrop = "fixed inset-0 z-50 bg-overlay supports-[-webkit-touch-callout:none]:absolute";

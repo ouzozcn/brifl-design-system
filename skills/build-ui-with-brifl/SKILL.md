@@ -30,7 +30,7 @@ Components
 
 - Import every component from `@brifl/react`. There are no other paths, and no files to copy into the project.
 - Use a brifl UI component when there is one, instead of a styled `<button>`, `<input>`, `<select>` or `<table>`.
-- To render another element, pass it to `render`, such as `<ModalTrigger render={<Button>Open</Button>} />`. The text or icon goes inside that element, not next to it. There is no `asChild`.
+- To render another element, pass it to `render`, such as `<DialogTrigger render={<Button>Open</Button>} />`. The text or icon goes inside that element, not next to it. There is no `asChild`.
 - For a link that looks like a button, use `<Button nativeButton={false} role="link" render={<a href="/briefs" />}>`.
 - Use `className` for layout, such as width and margins. Change the look with `variant`, `size` and the theme.
 - For a chat, an assistant or an agent, use the components for AI products below. They work with any AI service, and do not fetch or store anything.
@@ -39,13 +39,14 @@ Components
 
 | You may look for | In brifl UI |
 | --- | --- |
-| Dialog, AlertDialog | `Modal`, with `role="alertdialog"` on `ModalContent` for a warning |
+| Modal | `Dialog` |
+| AlertDialog | `Dialog`, with `role="alertdialog"` on `DialogContent` for a warning |
 | Sheet | `Drawer` |
 | Alert | `Banner` |
 | Label, FormField | `Field` with `FieldLabel`, `FieldDescription` and `FieldError` |
-| Toggle | `Switch` |
-| Slider | `Range` |
-| Separator | `Divider` |
+| Toggle for a setting | `Switch` |
+| Range input | `Slider` |
+| Divider | `Separator` |
 | Chip, or a badge with text | `Tag`, or `StatusTag` for a state. `Badge` is only for counts. |
 | Combobox | `Select` with `searchable`, or `Autocomplete` when people can type anything |
 | Data table | `DataTable` with `useDataTable` |
@@ -61,7 +62,7 @@ Components
 | Item, list row, settings row, integration row | `ListItem` in a `List` |
 | Plan, pricing table | `PricingCard`, one for each plan |
 | Template gallery | `TemplateCard`, one for each template |
-| New project dialog, template picker | `CreateModal` |
+| New project dialog, template picker | `CreateDialog` |
 
 brifl UI has no toast, accordion, sidebar, chart or file upload. Build those with [Base UI](https://base-ui.com/llms.txt) or plain elements, and the colors of the theme. To choose a file, open an `<input type="file" hidden>` from a `Button`. Show the chosen files with `Attachment`. `Input` is not made for files.
 
@@ -83,7 +84,7 @@ Accessibility
 
 - Put every form control in a `Field` with a `FieldLabel`. A placeholder is not a label. A control outside a `Field` needs an `aria-label`.
 - `FieldLabel` and `FieldError` only work inside a `Field`. Outside one they crash the page, and the type check does not notice.
-- Every `Modal` needs a `ModalTitle`, and every `Drawer` a `DrawerTitle`.
+- Every `Dialog` needs a `DialogTitle`, and every `Drawer` a `DrawerTitle`.
 - Do not skip heading levels. `PageHeaderTitle` is an `<h1>` and `CardTitle` an `<h3>`, so a card right under the page title needs `<CardTitle render={<h2 />}>`.
 - Follow “Accessibility: your part” on the page of each component you use.
 

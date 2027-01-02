@@ -13,16 +13,16 @@ import { type ComponentPage, generalComponents } from "../lib/pages";
 const shownOpen = new Set([
   "autocomplete",
   "date-picker",
+  "dialog",
   "drawer",
   "dropdown-menu",
-  "modal",
   "popover",
   "select",
   "time-picker",
   "tooltip",
 ]);
 /** Their pictures end at the edge of the dialog, so they need one here. */
-const dialogs = new Set(["drawer", "modal"]);
+const dialogs = new Set(["dialog", "drawer"]);
 /** The one-file preview of the website has no pictures. */
 const hasPictures = import.meta.env.MODE !== "preview";
 

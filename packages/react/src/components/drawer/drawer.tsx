@@ -16,7 +16,7 @@ export interface DrawerProps extends Omit<BaseDrawer.Root.Props, "swipeDirection
 
 const swipeDirections = { left: "left", right: "right", top: "up", bottom: "down" } as const;
 
-/** A side panel over the page, for tasks that need more room than a Modal. */
+/** A side panel over the page, for tasks that need more room than a Dialog. */
 export function Drawer({ side = "right", ...props }: DrawerProps): ReactElement {
   return <BaseDrawer.Root {...props} swipeDirection={swipeDirections[side]} />;
 }

@@ -8,7 +8,7 @@ import type { WithClassName } from "../../lib/types";
 
 export type PopoverProps = BasePopover.Root.Props;
 
-/** Opens a small panel next to a button, for controls that do not need a whole Modal. */
+/** Opens a small panel next to a button, for controls that do not need a whole Dialog. */
 export function Popover(props: PopoverProps): ReactElement {
   return <BasePopover.Root {...props} />;
 }
