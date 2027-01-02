@@ -135,6 +135,8 @@ export const generalComponents: ComponentPage[] = [
       "Do not let the color of an avatar mean something, because not everyone sees the difference.",
     ],
     parts: [{ name: "Avatar", description: "One person." }, "AvatarGroup"],
+    baseUi: "avatar",
+    otherProps: "element",
     examples: [
       { file: "variants", title: "Sizes and content", description: "A placeholder, initials or a photo, in three sizes." },
       { file: "name", title: "With name" },
@@ -330,6 +332,7 @@ export const generalComponents: ComponentPage[] = [
       "CommentReplyForm",
       "CommentReplies",
     ],
+    baseUi: "collapsible",
     otherProps: "element",
     examples: [
       { file: "reply", title: "With replies", description: "Write a reply to see it under the comment." },
@@ -365,6 +368,7 @@ export const generalComponents: ComponentPage[] = [
           'The calendar on its own, with the same props as the pickers for its days. Add `mode="range"` for a start and an end.',
       },
     ],
+    baseUi: "popover",
     otherProps: "none",
     examples: [
       { file: "range", title: "Start and end" },
@@ -757,7 +761,7 @@ export const generalComponents: ComponentPage[] = [
       { name: "RadioGroup", description: "Holds the selected value." },
       { name: "Radio", description: "One option." },
     ],
-    baseUi: "radio",
+    baseUi: "radio-group",
     examples: [
       { file: "description", title: "With help text" },
       { file: "disabled", title: "Disabled option" },
@@ -807,7 +811,7 @@ export const generalComponents: ComponentPage[] = [
       "Rating",
       "EmojiRating",
     ],
-    baseUi: "radio",
+    baseUi: "radio-group",
     examples: [
       { file: "emoji", title: "Emoji" },
       { file: "states", title: "Read only and disabled" },
@@ -1004,6 +1008,7 @@ export const generalComponents: ComponentPage[] = [
       "When only some times work, say which ones in the help text.",
     ],
     parts: ["TimePicker"],
+    baseUi: "radio-group",
     otherProps: "none",
     examples: [
       { file: "hours", title: "24 hours" },
@@ -1214,6 +1219,7 @@ export const aiComponents: ComponentPage[] = [
       "Do not count on people opening a citation. List every source in `SourceList` too.",
     ],
     parts: ["Citation", "SourceList", "Source"],
+    baseUi: "popover",
     otherProps: "none",
     examples: [{ file: "plain", title: "Without links", description: "For sources that people cannot open." }],
   },
