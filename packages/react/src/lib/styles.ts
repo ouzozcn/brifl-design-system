@@ -68,3 +68,15 @@ export const foldingPanel = [
   "-mx-1 overflow-hidden px-1 transition-[height] duration-200 ease-out",
   "data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
 ];
+
+/** A button that stays pressed, in a Toggle, ToggleGroup or Toolbar. */
+export const toggleButton = [
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-brifl text-sm leading-tight font-medium whitespace-nowrap text-foreground select-none",
+  "transition-colors motion-reduce:transition-none",
+  "not-data-disabled:hover:bg-muted",
+  "data-pressed:bg-accent-strong data-pressed:text-accent-foreground not-data-disabled:data-pressed:hover:bg-accent-active",
+  "forced-colors:data-pressed:bg-[Highlight] forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none",
+  "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
+  "[&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
+  focusRing,
+];

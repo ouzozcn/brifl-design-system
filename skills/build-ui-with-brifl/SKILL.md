@@ -46,7 +46,10 @@ Components
 | Sheet | `Drawer` |
 | Alert | `Banner` |
 | Label, FormField | `Field` with `FieldLabel`, `FieldDescription` and `FieldError` |
-| Toggle for a setting | `Switch` |
+| Toggle for a setting | `Switch`. `Toggle` is a button that stays pressed. |
+| Segmented control, button group | `ToggleGroup` with `ToggleGroupItem` |
+| InputOTP, verification code | `OtpInput`. `CodeInput` is for source code. |
+| Gauge, usage bar | `Meter`. `Progress` is for a task that gets done. |
 | Range input | `Slider` |
 | Divider | `Separator` |
 | Chip, or a badge with text | `Tag`, or `StatusTag` for a state. `Badge` is only for counts. |

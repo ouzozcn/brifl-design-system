@@ -681,6 +681,7 @@ export const generalComponents: ComponentPage[] = [
       "InputGroupButton",
       { name: "InputGroupIconButton", description: "An icon button that fills one end of the group." },
       "NumberInput",
+      "OtpInput",
       "CodeInput",
     ],
     baseUi: "input",
@@ -695,8 +696,28 @@ export const generalComponents: ComponentPage[] = [
       { file: "count", title: "Character count" },
       { file: "number", title: "Numbers" },
       { file: "phone", title: "Phone number" },
+      { file: "otp", title: "Verification code", description: "`OtpInput` moves on by itself, and takes a pasted code." },
       { file: "between", title: "Between two values" },
       { file: "code", title: "Code", description: "`highlight` colors the code. Without it, the code is white." },
+    ],
+  },
+  {
+    slug: "meter",
+    title: "Meter",
+    description: "Shows how much of something is used or reached, such as storage.",
+    guidelines: [
+      "Use it for an amount that goes up and down. For a task that gets done, use [Progress](/progress).",
+      "`children` replaces the percentage, for example with “8 of 10 GB”. Set `aria-valuetext` to the same text.",
+    ],
+    yourPart: [
+      "Give it a `label`, or an `aria-label` when there is no room for one.",
+      "Say in the text what the color means, such as “almost full”.",
+    ],
+    parts: ["Meter"],
+    baseUi: "meter",
+    examples: [
+      { file: "status", title: "Status" },
+      { file: "plain", title: "Without a label" },
     ],
   },
   {
@@ -853,6 +874,27 @@ export const generalComponents: ComponentPage[] = [
       { file: "emoji", title: "Emoji" },
       { file: "states", title: "Read only and disabled" },
     ],
+  },
+  {
+    slug: "scroll-area",
+    title: "Scroll Area",
+    description: "Scrolls its content, with thin scrollbars that look the same in every browser.",
+    guidelines: [
+      "Give it a height, such as `h-60`, or a largest one, such as `max-h-60`.",
+      "Do not use it for a whole page. People expect the scrollbar of their browser there.",
+      "Menus, dialogs and a [Conversation](/conversation) scroll on their own, so they do not need it.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the area when there is something to scroll."],
+      ["Arrow keys, Page Up, Page Down", "Scrolls."],
+    ],
+    yourPart: [
+      "Name it with `aria-label`, because the keyboard can move to it.",
+      "Let the last visible row be cut off, so people see that there is more.",
+    ],
+    parts: ["ScrollArea"],
+    baseUi: "scroll-area",
+    examples: [{ file: "horizontal", title: "Sideways" }],
   },
   {
     slug: "select",
@@ -1146,6 +1188,78 @@ export const generalComponents: ComponentPage[] = [
       { file: "action", title: "With action" },
       { file: "promise", title: "Following a task", description: "The message changes when the promise is done." },
     ],
+  },
+  {
+    slug: "toggle",
+    title: "Toggle",
+    description: "A button that stays pressed until people press it again.",
+    guidelines: [
+      "Use it for something that is on or off in a view, such as a grid or a favorite. For a setting, use a [Switch](/switch).",
+      "For several that belong together, use a [Toggle Group](/toggle-group).",
+    ],
+    keyboard: [["Enter, Space", "Presses or releases it."]],
+    yourPart: [
+      "Give it text, or an `aria-label` when it only has an icon.",
+      "Keep the name the same when it is pressed. Screen readers already say “pressed”.",
+    ],
+    parts: ["Toggle"],
+    baseUi: "toggle",
+    examples: [
+      { file: "variants", title: "Variants and sizes" },
+      { file: "disabled", title: "Disabled" },
+    ],
+  },
+  {
+    slug: "toggle-group",
+    title: "Toggle Group",
+    description: "A row of buttons to choose how something is shown, such as by day or by week.",
+    guidelines: [
+      "`value` is always a list, also when only one can be pressed.",
+      "Pressing the chosen one again leaves none. To keep one, ignore an empty list in `onValueChange`, as in the first example.",
+      "To switch between parts of a page, use [Tabs](/tabs). In a form, use a [Radio](/radio).",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the group."],
+      ["→ ←", "Moves between the buttons."],
+      ["Enter, Space", "Presses or releases a button."],
+    ],
+    yourPart: [
+      "Name the group with `aria-label`.",
+      "Give every button text, or an `aria-label` when it only has an icon.",
+    ],
+    parts: ["ToggleGroup", "ToggleGroupItem"],
+    baseUi: "toggle-group",
+    examples: [{ file: "multiple", title: "Several pressed" }],
+  },
+  {
+    slug: "toolbar",
+    title: "Toolbar",
+    description: "A bar of controls that work on the same thing, such as a text.",
+    guidelines: [
+      "Use it for three or more controls. The Tab key stops at it once, which helps only when there are several.",
+      "Put toggles that share a value in a [Toggle Group](/toggle-group), and use `ToolbarToggle` for the buttons in it.",
+      "Use one text field at most, and put it last, because it needs the arrow keys itself.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the bar, and out of it."],
+      ["→ ←", "Moves between the controls."],
+      ["Home, End", "Goes to the first or last control."],
+    ],
+    yourPart: [
+      "Name the bar, and each group in it, with `aria-label`.",
+      "Give every button with only an icon an `aria-label`.",
+    ],
+    parts: [
+      "Toolbar",
+      "ToolbarButton",
+      "ToolbarToggle",
+      "ToolbarLink",
+      "ToolbarInput",
+      "ToolbarGroup",
+      "ToolbarSeparator",
+    ],
+    baseUi: "toolbar",
+    examples: [{ file: "controls", title: "With a choice and a field" }],
   },
   {
     slug: "tooltip",
