@@ -101,7 +101,7 @@ export function InlineEdit({
       event.preventDefault();
       close(true, true);
     } else if (event.key === "Escape") {
-      // Inside a Modal, Esc cancels the edit and does not close the Modal.
+      // Inside a Dialog, Esc cancels the edit and does not close the Dialog.
       event.stopPropagation();
       close(false, true);
     }

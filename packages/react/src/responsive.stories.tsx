@@ -29,14 +29,14 @@ import {
   Field,
   FieldLabel,
   Input,
-  Modal,
-  ModalBody,
-  ModalContent,
-  ModalDescription,
-  ModalFooter,
-  ModalHeader,
-  ModalMedia,
-  ModalTitle,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogMedia,
+  DialogTitle,
   PageHeader,
   PageHeaderActions,
   PageHeaderTitle,
@@ -267,29 +267,29 @@ export const OpenDrawer: Story = {
   },
 };
 
-/** On a phone held sideways, the whole modal scrolls, so that the picture does not hide the text. */
-export const ModalHeldSideways: Story = {
+/** On a phone held sideways, the whole dialog scrolls, so that the picture does not hide the text. */
+export const DialogHeldSideways: Story = {
   globals: { viewport: { value: "sideways", isRotated: false } },
   render: () => (
-    <Modal defaultOpen>
-      <ModalContent>
-        <ModalMedia className="h-50 bg-accent-strong" />
-        <ModalHeader>
-          <ModalTitle>New features for briflers</ModalTitle>
-        </ModalHeader>
-        <ModalBody>
-          <ModalDescription>{long}</ModalDescription>
-        </ModalBody>
-        <ModalFooter>
+    <Dialog defaultOpen>
+      <DialogContent>
+        <DialogMedia className="h-50 bg-accent-strong" />
+        <DialogHeader>
+          <DialogTitle>New features for briflers</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <DialogDescription>{long}</DialogDescription>
+        </DialogBody>
+        <DialogFooter>
           <Button variant="text">Skip</Button>
           <Button>Take tour</Button>
-        </ModalFooter>
-      </ModalContent>
-    </Modal>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   ),
   play: async () => {
-    const modal = await screen.findByRole("dialog");
-    await expectOnScreen(modal);
+    const dialog = await screen.findByRole("dialog");
+    await expectOnScreen(dialog);
     const body = screen.getByText(long).parentElement!;
     await expect(body.clientHeight).toBeGreaterThanOrEqual(body.scrollHeight);
     const start = screen.getByRole("button", { name: "Take tour" });

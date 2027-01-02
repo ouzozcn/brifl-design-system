@@ -1,6 +1,6 @@
 // Makes the image that apps show for a shared link, one for each page, in `public/og/`. Each has the real component.
 // Run it after `pnpm build:website`, when a page is new or its component looks different, and then build again.
-// For only some pages, name them: `pnpm --filter website build:images button modal`.
+// For only some pages, name them: `pnpm --filter website build:images button dialog`.
 // It also makes the pictures of open menus and dialogs in `public/open/`, for the component list on the home page.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
@@ -17,12 +17,12 @@ const button = "main button";
 const field = "main input, main button";
 const open = {
   autocomplete: { act: (page) => page.locator("main [role=combobox]").pressSequentially("a"), popup: "[role=listbox]" },
-  "create-modal": { act: click(button), popup: "[role=dialog]", alone: true },
+  "create-dialog": { act: click(button), popup: "[role=dialog]", alone: true },
   "date-picker": { act: click(field), popup: "[role=dialog]" },
+  dialog: { act: click(button), popup: "[role=dialog], [role=alertdialog]", alone: true },
   drawer: { act: click(button), popup: "[role=dialog]", alone: true },
   "dropdown-menu": { act: click(button), popup: "[role=menu]" },
   "inline-edit": { act: click(button) },
-  modal: { act: click(button), popup: "[role=dialog], [role=alertdialog]", alone: true },
   popover: { act: click(button), popup: "[role=dialog]" },
   select: { act: click("main [role=combobox], main button"), popup: "[role=listbox]" },
   "time-picker": { act: click(field), popup: "[role=dialog], [role=listbox]" },
@@ -33,9 +33,9 @@ const open = {
 const shownOpen = [
   "autocomplete",
   "date-picker",
+  "dialog",
   "drawer",
   "dropdown-menu",
-  "modal",
   "popover",
   "select",
   "time-picker",
@@ -43,7 +43,7 @@ const shownOpen = [
 ];
 
 /** Components that need more room than the others. */
-const wide = ["table", "page-header", "create-modal"];
+const wide = ["table", "page-header", "create-dialog"];
 
 /** What to show of the pages that are not about one component. */
 const guides = {

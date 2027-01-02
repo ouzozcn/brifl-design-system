@@ -9,7 +9,7 @@ import type { WithClassName } from "../../lib/types";
 
 export type SwitchProps = Omit<WithClassName<BaseSwitch.Root.Props>, "children">;
 
-/** The Toggle from Figma. Use it for settings that apply at once, and a Checkbox in forms. */
+/** Turns a setting on and off. Use it for settings that apply at once, and a Checkbox in forms. */
 export function Switch({ className, ...props }: SwitchProps): ReactElement {
   return (
     <BaseSwitch.Root

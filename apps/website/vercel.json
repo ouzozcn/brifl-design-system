@@ -3,5 +3,17 @@
   "framework": null,
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
   "buildCommand": "cd ../.. && pnpm build && pnpm check && pnpm --filter website build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/modal", "destination": "/dialog", "permanent": true },
+    { "source": "/modal.md", "destination": "/dialog.md", "permanent": true },
+    { "source": "/create-modal", "destination": "/create-dialog", "permanent": true },
+    { "source": "/create-modal.md", "destination": "/create-dialog.md", "permanent": true },
+    { "source": "/range", "destination": "/slider", "permanent": true },
+    { "source": "/range.md", "destination": "/slider.md", "permanent": true },
+    { "source": "/divider", "destination": "/separator", "permanent": true },
+    { "source": "/divider.md", "destination": "/separator.md", "permanent": true },
+    { "source": "/toggle", "destination": "/switch", "permanent": false },
+    { "source": "/toggle.md", "destination": "/switch.md", "permanent": false }
+  ]
 }

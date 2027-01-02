@@ -14,7 +14,7 @@ import {
   Checkbox,
   CheckboxGroup,
   type DateRange,
-  Divider,
+  Separator,
   Field,
   FieldItem,
   FieldLabel,
@@ -394,7 +394,7 @@ function Schedule() {
         <CardContent className="gap-4 p-5">
           <CardTitle>Launch dates</CardTitle>
           <Calendar mode="range" value={range} onValueChange={setRange} weekStartsOn={1} className="w-full text-center" />
-          <Divider className="mt-auto" />
+          <Separator className="mt-auto" />
           <dl className="grid grid-cols-[1fr_auto] gap-y-3 [&_dd]:justify-self-end">
             <dt className="text-muted-foreground">Kick-off</dt>
             <dd>{dayFormat.format(from)}</dd>

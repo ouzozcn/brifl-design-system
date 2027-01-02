@@ -245,7 +245,7 @@ export const generalComponents: ComponentPage[] = [
       {
         file: "risky",
         title: "Risky steps",
-        description: "`warning` and `destructive` confirm a risky step, usually in a [Modal](/modal).",
+        description: "`warning` and `destructive` confirm a risky step, usually in a [Dialog](/dialog).",
       },
       { file: "sizes", title: "Sizes" },
       { file: "icon", title: "With icon" },
@@ -291,7 +291,7 @@ export const generalComponents: ComponentPage[] = [
     description: "Lets people select one or more options from a list.",
     guidelines: [
       "Give every checkbox a label. Wrapping it in `FieldLabel` also makes the text clickable.",
-      "For a setting that applies at once, use a [Toggle](/toggle).",
+      "For a setting that applies at once, use a [Switch](/switch).",
     ],
     keyboard: [["Space", "Checks or clears the checkbox."]],
     yourPart: [
@@ -378,21 +378,48 @@ export const generalComponents: ComponentPage[] = [
     ],
   },
   {
-    slug: "divider",
-    title: "Divider",
-    description: "Separates content with a thin line.",
-    guidelines: ["A vertical divider takes the height of its container, so give that container a height."],
-    yourPart: [
-      "Do not use it as the only sign that a new part starts. Add a heading when the part has a topic.",
+    slug: "dialog",
+    title: "Dialog",
+    description: "Asks for attention before anything else on the page can be used.",
+    guidelines: [
+      "Always add a `DialogTitle`. Screen readers read it when the dialog opens.",
+      'Set `role="alertdialog"` on `DialogContent` for warnings, so screen readers announce them as such.',
+      "Set `disablePointerDismissal` when a click outside could lose what people typed.",
     ],
-    parts: [{ name: "Divider", description: "The line, with an optional label in the middle." }],
-    baseUi: "separator",
-    examples: [{ file: "orientation", title: "Orientation" }],
+    keyboard: [
+      ["Esc", "Closes the dialog."],
+      ["Tab", "Moves through the dialog. Focus stays inside it."],
+    ],
+    yourPart: [
+      "Always add a `DialogTitle`. Screen readers say it when the dialog opens.",
+      'Set `role="alertdialog"` on `DialogContent` for warnings.',
+      "Name the buttons after what they do, such as “Delete” instead of “Yes”.",
+      "Open it only when people ask for it, not by itself.",
+    ],
+    parts: [
+      "Dialog",
+      "DialogTrigger",
+      "DialogContent",
+      { name: "DialogHeader", description: "The area at the top that holds the title." },
+      "DialogTitle",
+      "DialogMedia",
+      "DialogBody",
+      "DialogDescription",
+      { name: "DialogFooter", description: "Holds the buttons." },
+      "DialogClose",
+    ],
+    baseUi: "dialog",
+    examples: [
+      { file: "warning", title: "Warning" },
+      { file: "danger", title: "Danger" },
+      { file: "form", title: "With form" },
+      { file: "media", title: "With picture" },
+    ],
   },
   {
     slug: "drawer",
     title: "Drawer",
-    description: "A side panel over the page, for tasks that need more room than a modal.",
+    description: "A side panel over the page, for tasks that need more room than a dialog.",
     guidelines: [
       "Always add a `DrawerTitle`. Screen readers read it when the drawer opens.",
       "It has no close button of its own. Put a `DrawerClose` in the header or footer, because not everyone finds the swipe or the Esc key.",
@@ -499,7 +526,7 @@ export const generalComponents: ComponentPage[] = [
     keyboard: [
       ["Tab", "Moves to the next control."],
       ["Enter", "Submits the form from a text field."],
-      ["Space", "Changes a checkbox, radio button or toggle."],
+      ["Space", "Changes a checkbox, radio button or switch."],
     ],
     yourPart: [
       "Put every control in a `Field` with a `FieldLabel`, so its name, help text and error are read together.",
@@ -522,7 +549,7 @@ export const generalComponents: ComponentPage[] = [
     examples: [
       { file: "states", title: "States" },
       { file: "validation", title: "Validation", description: "Submit the empty form to see the errors." },
-      { file: "choices", title: "With checkboxes, radios and a toggle" },
+      { file: "choices", title: "With checkboxes, radios and a switch" },
       { file: "boxed", title: "Boxed choices" },
       { file: "tags", title: "Tags" },
     ],
@@ -596,45 +623,6 @@ export const generalComponents: ComponentPage[] = [
       { file: "phone", title: "Phone number" },
       { file: "between", title: "Between two values" },
       { file: "code", title: "Code", description: "`highlight` colors the code. Without it, the code is white." },
-    ],
-  },
-  {
-    slug: "modal",
-    title: "Modal",
-    description: "Asks for attention before anything else on the page can be used.",
-    guidelines: [
-      "Always add a `ModalTitle`. Screen readers read it when the modal opens.",
-      'Set `role="alertdialog"` on `ModalContent` for warnings, so screen readers announce them as such.',
-      "Set `disablePointerDismissal` when a click outside could lose what people typed.",
-    ],
-    keyboard: [
-      ["Esc", "Closes the modal."],
-      ["Tab", "Moves through the modal. Focus stays inside it."],
-    ],
-    yourPart: [
-      "Always add a `ModalTitle`. Screen readers say it when the modal opens.",
-      'Set `role="alertdialog"` on `ModalContent` for warnings.',
-      "Name the buttons after what they do, such as “Delete” instead of “Yes”.",
-      "Open it only when people ask for it, not by itself.",
-    ],
-    parts: [
-      "Modal",
-      "ModalTrigger",
-      "ModalContent",
-      { name: "ModalHeader", description: "The area at the top that holds the title." },
-      "ModalTitle",
-      "ModalMedia",
-      "ModalBody",
-      "ModalDescription",
-      { name: "ModalFooter", description: "Holds the buttons." },
-      "ModalClose",
-    ],
-    baseUi: "dialog",
-    examples: [
-      { file: "warning", title: "Warning" },
-      { file: "danger", title: "Danger" },
-      { file: "form", title: "With form" },
-      { file: "media", title: "With picture" },
     ],
   },
   {
@@ -768,31 +756,6 @@ export const generalComponents: ComponentPage[] = [
     ],
   },
   {
-    slug: "range",
-    title: "Range",
-    description: "Lets people pick a number, or two, by moving a handle.",
-    guidelines: [
-      "Use it when a rough value is enough. For an exact one, use a [NumberInput](/input).",
-      "Show the value next to it when people need to know it.",
-    ],
-    keyboard: [
-      ["→ ←", "Changes the value by one step."],
-      ["Page Up, Page Down", "Changes it by a larger step."],
-      ["Home, End", "Goes to the lowest or highest value."],
-    ],
-    yourPart: [
-      "Name it with `aria-label`. With two handles, name each with `thumbLabels`.",
-      "Show the value as text next to it.",
-      "When people need an exact number, offer a [NumberInput](/input) too. A handle is hard to place.",
-    ],
-    parts: ["Range"],
-    baseUi: "slider",
-    examples: [
-      { file: "two", title: "Two handles", description: "`thumbLabels` names each handle." },
-      { file: "disabled", title: "Disabled" },
-    ],
-  },
-  {
     slug: "rating",
     title: "Rating",
     description: "Lets people say how much they like something.",
@@ -863,6 +826,18 @@ export const generalComponents: ComponentPage[] = [
     ],
   },
   {
+    slug: "separator",
+    title: "Separator",
+    description: "Separates content with a thin line.",
+    guidelines: ["A vertical separator takes the height of its container, so give that container a height."],
+    yourPart: [
+      "Do not use it as the only sign that a new part starts. Add a heading when the part has a topic.",
+    ],
+    parts: [{ name: "Separator", description: "The line, with an optional label in the middle." }],
+    baseUi: "separator",
+    examples: [{ file: "orientation", title: "Orientation" }],
+  },
+  {
     slug: "skeleton",
     title: "Skeleton",
     description: "Holds the place of content while it loads.",
@@ -876,6 +851,31 @@ export const generalComponents: ComponentPage[] = [
     ],
     parts: ["Skeleton"],
     examples: [{ file: "card", title: "Card" }],
+  },
+  {
+    slug: "slider",
+    title: "Slider",
+    description: "Lets people pick a number, or two, by moving a handle.",
+    guidelines: [
+      "Use it when a rough value is enough. For an exact one, use a [NumberInput](/input).",
+      "Show the value next to it when people need to know it.",
+    ],
+    keyboard: [
+      ["→ ←", "Changes the value by one step."],
+      ["Page Up, Page Down", "Changes it by a larger step."],
+      ["Home, End", "Goes to the lowest or highest value."],
+    ],
+    yourPart: [
+      "Name it with `aria-label`. With two handles, name each with `thumbLabels`.",
+      "Show the value as text next to it.",
+      "When people need an exact number, offer a [NumberInput](/input) too. A handle is hard to place.",
+    ],
+    parts: ["Slider"],
+    baseUi: "slider",
+    examples: [
+      { file: "two", title: "Two handles", description: "`thumbLabels` names each handle." },
+      { file: "disabled", title: "Disabled" },
+    ],
   },
   {
     slug: "spinner",
@@ -893,6 +893,27 @@ export const generalComponents: ComponentPage[] = [
     examples: [
       { file: "sizes", title: "Sizes" },
       { file: "color", title: "Color", description: "The spinner takes the text color." },
+    ],
+  },
+  {
+    slug: "switch",
+    title: "Switch",
+    description: "Switches one setting on or off. It is exported as `Switch`.",
+    guidelines: [
+      "Use it for settings that apply at once. In a form with a submit button, use a [Checkbox](/checkbox).",
+      "Give it a label that stays the same when it is on and off.",
+    ],
+    keyboard: [["Space", "Turns it on or off."], ["Enter", "Turns it on or off."]],
+    yourPart: [
+      "Give it a visible label. Wrap both in `FieldLabel`, so a click on the text works too.",
+      "Keep the label the same when it is on and off. Screen readers already say the state.",
+      "Say so when a change could not be saved, and turn it back.",
+    ],
+    parts: [{ name: "Switch", description: "The control." }],
+    baseUi: "switch",
+    examples: [
+      { file: "controlled", title: "Controlled" },
+      { file: "disabled", title: "Disabled" },
     ],
   },
   {
@@ -1017,27 +1038,6 @@ export const generalComponents: ComponentPage[] = [
     ],
   },
   {
-    slug: "toggle",
-    title: "Toggle",
-    description: "Switches one setting on or off. It is exported as `Switch`.",
-    guidelines: [
-      "Use it for settings that apply at once. In a form with a submit button, use a [Checkbox](/checkbox).",
-      "Give it a label that stays the same when it is on and off.",
-    ],
-    keyboard: [["Space", "Turns it on or off."], ["Enter", "Turns it on or off."]],
-    yourPart: [
-      "Give it a visible label. Wrap both in `FieldLabel`, so a click on the text works too.",
-      "Keep the label the same when it is on and off. Screen readers already say the state.",
-      "Say so when a change could not be saved, and turn it back.",
-    ],
-    parts: [{ name: "Switch", description: "The toggle." }],
-    baseUi: "switch",
-    examples: [
-      { file: "controlled", title: "Controlled" },
-      { file: "disabled", title: "Disabled" },
-    ],
-  },
-  {
     slug: "tooltip",
     title: "Tooltip",
     description: "Explains something in a few words on hover or keyboard focus.",
@@ -1099,7 +1099,7 @@ export const aiComponents: ComponentPage[] = [
       "Write the title as a question with real names and numbers, and say on the button what happens, such as “Send brief”.",
       "Show the values that the agent will use in `ApprovalDetails`, not a summary of them.",
       "The card only asks. Your server has to hold the step until the answer arrives, and check that this person may approve it.",
-      "For a question that your own app asks, use a [Modal](/modal).",
+      "For a question that your own app asks, use a [Dialog](/dialog).",
     ],
     keyboard: [["Tab", "Moves to the next button."], ["Enter", "Presses the button."], ["Space", "Does the same."]],
     yourPart: [
@@ -1328,7 +1328,7 @@ export const blocks: ComponentPage[] = [
     guidelines: [
       "Say in the description when to use the template, in one sentence.",
       "Put the cards in a grid. They get the same height, and their buttons line up.",
-      "To choose a template in a dialog, use a [Create Modal](/create-modal). It is made of these cards.",
+      "To choose a template in a dialog, use a [Create Dialog](/create-dialog). It is made of these cards.",
     ],
     keyboard: [
       ["Tab", "Moves to the next button."],
@@ -1343,25 +1343,25 @@ export const blocks: ComponentPage[] = [
     examples: [{ file: "gallery", title: "Gallery", description: "The cards share the width, and go under each other on a phone." }],
   },
   {
-    slug: "create-modal",
-    title: "Create Modal",
+    slug: "create-dialog",
+    title: "Create Dialog",
     description: "Starts something new, from scratch or from a template.",
     guidelines: [
       "Use it when people create the same kind of thing again and again, such as a form or a project.",
       "Keep the names of templates short, and say in the description when to use them.",
       "For a few templates, pass `categories={[]}` to hide the categories.",
-      "For any other dialog, use a [Modal](/modal).",
+      "For any other dialog, use a [Dialog](/dialog).",
     ],
     keyboard: [
       ["Tab", "Moves through the choices, the categories, the search field and the templates."],
       ["Enter", "Uses the button that has the focus."],
-      ["Esc", "Closes the modal."],
+      ["Esc", "Closes the dialog."],
     ],
     yourPart: [
       "After people choose, move the focus to what you created, or open its page.",
       "Translate the labels, such as `searchLabel` and `getResultsText`, when the app is not in English.",
     ],
-    parts: ["CreateModal"],
+    parts: ["CreateDialog"],
     otherProps: "none",
     examples: [{ file: "templates", title: "Only templates", description: "Without `onStartBlank` and `onPreview`, and with no categories." }],
   },

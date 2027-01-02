@@ -4,7 +4,7 @@ import { expect, fn, userEvent } from "storybook/test";
 import { Switch } from ".";
 
 const meta = {
-  title: "Components/Toggle",
+  title: "Components/Switch",
   component: Switch,
   args: { "aria-label": "Required", onCheckedChange: fn() },
 } satisfies Meta<typeof Switch>;
