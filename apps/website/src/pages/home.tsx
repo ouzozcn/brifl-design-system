@@ -20,7 +20,7 @@ import {
   RocketLaunchIcon,
   ShoppingBagIcon,
 } from "@phosphor-icons/react";
-import { Fragment, type ReactNode, useState } from "react";
+import { Fragment, type ReactNode, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link } from "react-router";
 
@@ -34,6 +34,7 @@ import { aiComponents, components, generalComponents } from "../lib/pages";
 // oxlint-disable-next-line import/default -- the snippet only has imports
 import noTailwind from "../snippets/no-tailwind.tsx?example-code";
 import setup from "../snippets/setup.css?example-code";
+import { useScrollEffect } from "../lib/scroll-effects";
 import { ComponentList } from "./component-list";
 import { Contribute, heading } from "./contribute";
 import { Showcase } from "./showcase";
@@ -47,13 +48,15 @@ const aiExamples = ["agent-steps", "approval", "suggested-edit"].map((slug) => {
 });
 
 export function HomePage() {
+  const page = useRef<HTMLDivElement>(null);
+  useScrollEffect(page, ({ startScrollEffects }, element) => startScrollEffects(element));
   const [accent, setAccent] = useState(accents[0]!);
   const reducedMotion = useReducedMotion();
   const [choice, setChoice] = useState<"play" | "pause">();
   const paused = choice ? choice === "pause" : reducedMotion;
 
   return (
-    <div className="mx-auto w-full max-w-360 px-2 pb-20 sm:px-4 md:pb-28 lg:px-8">
+    <div ref={page} className="mx-auto w-full max-w-360 overflow-x-clip px-2 pb-20 sm:px-4 md:pb-28 lg:px-8">
       <div
         style={getAccentStyle(accent)}
         className="rounded-3xl bg-primary px-3 pt-10 pb-3 text-white sm:px-6 sm:pb-6 md:pt-16"
@@ -99,7 +102,7 @@ export function HomePage() {
           <ComponentList />
         </section>
 
-        <div className="grid gap-x-16 gap-y-20 border-t border-line py-16 md:py-24 lg:grid-cols-2">
+        <div data-scroll="pair" className="grid gap-x-16 gap-y-20 border-t border-line py-16 md:py-24 lg:grid-cols-2">
           <Feature
             title="Change one color, and the rest follows"
             text="Components take their colors from CSS variables. This is the theme you picked at the top of the page. Use it for a whole app, or for one part of it."
@@ -134,7 +137,7 @@ export function HomePage() {
               Set up your assistant
             </Link>
           </div>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <ul data-scroll="cards" className="mt-10 grid gap-4 md:grid-cols-3">
             {aiExamples.map(({ slug, title, Demo }) => (
               <li key={slug} className="canvas flex min-w-0 flex-col rounded-2xl border border-line p-4">
                 <div className="flex flex-1 items-center justify-center py-4">
@@ -151,7 +154,7 @@ export function HomePage() {
           </ul>
         </section>
 
-        <div className="grid gap-x-16 gap-y-20 border-t border-line pt-16 md:pt-24 lg:grid-cols-2">
+        <div data-scroll="pair" className="grid gap-x-16 gap-y-20 border-t border-line pt-16 md:pt-24 lg:grid-cols-2">
           <Feature
             title="Works from the keyboard"
             text="Every component goes through automated accessibility checks, and each page lists its keys. Try them on this one."
@@ -305,10 +308,17 @@ const icons = [
 ];
 const weights: IconWeight[] = ["thin", "light", "regular", "bold", "fill", "duotone"];
 
+/** Scrolling takes the icons through their weights, until someone chooses one. */
 function IconSampler() {
-  const [weight, setWeight] = useState<IconWeight>("duotone");
+  const box = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState<IconWeight>("duotone");
+  const [chosen, setChosen] = useState<IconWeight>();
+  const weight = chosen ?? scrolled;
+  useScrollEffect(box, ({ watchProgress }, element) =>
+    watchProgress(element, (progress) => setScrolled(weights[Math.round(progress * (weights.length - 1))]!)),
+  );
   return (
-    <div className="flex flex-1 flex-col rounded-xl border border-line">
+    <div ref={box} className="flex flex-1 flex-col rounded-xl border border-line">
       <ul aria-hidden className="grid flex-1 grid-cols-5 place-items-center gap-y-8 px-4 py-8 text-brand">
         {icons.map((Icon, index) => (
           <li key={index}>
@@ -319,7 +329,7 @@ function IconSampler() {
       <RadioGroup
         aria-label="Icon weight"
         value={weight}
-        onValueChange={(next) => setWeight(next as IconWeight)}
+        onValueChange={(next) => setChosen(next as IconWeight)}
         className="flex flex-wrap gap-1 border-t border-line p-2"
       >
         {weights.map((name) => (
