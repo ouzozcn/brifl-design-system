@@ -5,7 +5,7 @@ import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar";
 import { cn } from "cn";
 import type { ReactElement } from "react";
 
-import { toggleButton } from "../../lib/styles";
+import { barBox, barButton, barItem, toggleButton } from "../../lib/styles";
 import type { WithClassName } from "../../lib/types";
 
 export type ToolbarProps = WithClassName<BaseToolbar.Root.Props>;
@@ -16,17 +16,10 @@ export function Toolbar({ className, ...props }: ToolbarProps): ReactElement {
     <BaseToolbar.Root
       data-slot="toolbar"
       {...props}
-      className={cn(
-        "flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border border-border bg-card p-[3px] font-brifl text-sm text-card-foreground",
-        "data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap",
-        className,
-      )}
+      className={cn(barBox, className)}
     />
   );
 }
-
-/** Every control in the bar has this height. */
-const item = "h-8 min-w-8 rounded-md px-2 -outline-offset-2 pointer-coarse:h-10 pointer-coarse:min-w-10";
 
 export type ToolbarButtonProps = WithClassName<BaseToolbar.Button.Props>;
 
@@ -36,7 +29,7 @@ export function ToolbarButton({ className, ...props }: ToolbarButtonProps): Reac
     <BaseToolbar.Button
       data-slot="toolbar-button"
       {...props}
-      className={cn(toggleButton, item, "data-popup-open:bg-muted", className)}
+      className={cn(barButton, barItem, "data-popup-open:bg-muted", className)}
     />
   );
 }
@@ -74,7 +67,7 @@ export function ToolbarToggle({
           onPressedChange={onPressedChange}
         />
       }
-      className={cn(toggleButton, item, className)}
+      className={cn(toggleButton, barItem, className)}
     />
   );
 }
@@ -96,7 +89,7 @@ export type ToolbarLinkProps = WithClassName<BaseToolbar.Link.Props>;
 
 /** A link to another page. */
 export function ToolbarLink({ className, ...props }: ToolbarLinkProps): ReactElement {
-  return <BaseToolbar.Link data-slot="toolbar-link" {...props} className={cn(toggleButton, item, className)} />;
+  return <BaseToolbar.Link data-slot="toolbar-link" {...props} className={cn(barButton, barItem, className)} />;
 }
 
 export type ToolbarInputProps = WithClassName<BaseToolbar.Input.Props>;

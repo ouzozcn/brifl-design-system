@@ -156,7 +156,7 @@ export const generalComponents: ComponentPage[] = [
     title: "Autocomplete",
     description: "A text field that suggests answers while people type.",
     guidelines: [
-      "People can also type something that is not in the list. When they have to choose from it, use a [Select](/select) with `searchable`.",
+      "People can also type something that is not in the list. When they have to choose from it, use a [Combobox](/combobox).",
       "Give it a label with [Field](/form), or an `aria-label` on `AutocompleteInput`.",
     ],
     keyboard: [
@@ -383,6 +383,41 @@ export const generalComponents: ComponentPage[] = [
     examples: [{ file: "button", title: "With a button" }],
   },
   {
+    slug: "combobox",
+    title: "Combobox",
+    description: "A text field that finds options in a long list while people type.",
+    guidelines: [
+      "People have to choose an option from the list. When they can also write their own, use an [Autocomplete](/autocomplete).",
+      "For a short list, use a [Select](/select). A `searchable` Select shows its search field only when it is open.",
+      "The options can be texts, or objects with a `value` and a `label`.",
+    ],
+    keyboard: [
+      ["↓ ↑", "Opens the list, and moves through it."],
+      ["Enter", "Chooses the option."],
+      ["Esc", "Closes the list."],
+      ["Backspace", "Removes the last choice in an empty field, with `multiple`."],
+      ["← →", "Moves between the choices, with `multiple`."],
+    ],
+    yourPart: [
+      "Name the field with a visible label in [Field](/form), or an `aria-label`. The placeholder is not a label.",
+      "Translate `clearLabel`, `openLabel` and `getRemoveLabel`. They name the buttons in the field.",
+      "Say in `emptyMessage` what people can do when nothing matches.",
+    ],
+    parts: [
+      "Combobox",
+      "ComboboxInput",
+      "ComboboxContent",
+      "ComboboxItem",
+      "ComboboxGroup",
+      "ComboboxGroupLabel",
+    ],
+    baseUi: "combobox",
+    examples: [
+      { file: "multiple", title: "Several choices", description: "Each choice becomes a tag in the field." },
+      { file: "groups", title: "Groups" },
+    ],
+  },
+  {
     slug: "comment",
     title: "Comment",
     description: "Feedback from one person, with likes and replies.",
@@ -414,6 +449,30 @@ export const generalComponents: ComponentPage[] = [
     examples: [
       { file: "reply", title: "With replies", description: "Write a reply to see it under the comment." },
     ],
+  },
+  {
+    slug: "context-menu",
+    title: "Context Menu",
+    description: "A list of actions that opens at the pointer on a right click.",
+    guidelines: [
+      "Offer the same actions somewhere else too, such as in a [Dropdown Menu](/dropdown-menu). Most people never find a context menu.",
+      "Its items are those of the Dropdown Menu, such as `DropdownMenuItem` and `DropdownMenuSeparator`.",
+      "Do not use it over text, because people expect to copy and look up words there.",
+    ],
+    keyboard: [
+      ["Shift + F10", "Opens the menu of what has the focus. The menu key does the same."],
+      ["↓ ↑", "Moves through the menu."],
+      ["→ ←", "Opens and closes a submenu."],
+      ["Enter", "Runs the action."],
+      ["Esc", "Closes the menu."],
+    ],
+    yourPart: [
+      "The area cannot get the focus by itself. Put something in it that can, such as a link or a button.",
+      "Say what happens in each item, such as “Delete brief”.",
+    ],
+    parts: ["ContextMenu", "ContextMenuTrigger", "ContextMenuContent"],
+    baseUi: "context-menu",
+    examples: [],
   },
   {
     slug: "date-picker",
@@ -702,6 +761,27 @@ export const generalComponents: ComponentPage[] = [
     ],
   },
   {
+    slug: "menubar",
+    title: "Menubar",
+    description: "A row of menus, like the one at the top of a desktop app.",
+    guidelines: [
+      "Use it in an editor or another app with many actions. For the links of a website, use a [Navigation Menu](/navigation-menu).",
+      "Put a [Dropdown Menu](/dropdown-menu) in it for each menu, with a `MenubarTrigger` as its button.",
+      "For actions that people need all the time, use a [Toolbar](/toolbar).",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the bar, and out of it."],
+      ["→ ←", "Moves between the menus. An open menu makes room for the next one."],
+      ["↓ ↑", "Opens a menu, and moves through it."],
+      ["Enter", "Runs the action."],
+      ["Esc", "Closes the menu."],
+    ],
+    yourPart: ["Name the bar with an `aria-label`.", "Use one word for each menu, such as “File” or “Edit”."],
+    parts: ["Menubar", "MenubarTrigger"],
+    baseUi: "menubar",
+    examples: [],
+  },
+  {
     slug: "meter",
     title: "Meter",
     description: "Shows how much of something is used or reached, such as storage.",
@@ -719,6 +799,35 @@ export const generalComponents: ComponentPage[] = [
       { file: "status", title: "Status" },
       { file: "plain", title: "Without a label" },
     ],
+  },
+  {
+    slug: "navigation-menu",
+    title: "Navigation Menu",
+    description: "The main links of a website, where some open a panel with more links.",
+    guidelines: [
+      "Use it for links to pages. For actions, use a [Menubar](/menubar) or a [Dropdown Menu](/dropdown-menu).",
+      "Panels open on hover and on a click. Set their width and columns with `className` on `NavigationMenuContent`.",
+      "On phones, put the links in a [Drawer](/drawer) when they do not fit in one row.",
+    ],
+    keyboard: [
+      ["Tab", "Moves to the next link, and into an open panel."],
+      ["Enter", "Opens the panel, or follows the link."],
+      ["→ ←", "Moves between the links in the bar."],
+      ["Esc", "Closes the panel."],
+    ],
+    yourPart: [
+      "Name it with an `aria-label`, such as “Main”. A page can have more than one navigation.",
+      "Set `active` on the link of the current page.",
+    ],
+    parts: [
+      "NavigationMenu",
+      "NavigationMenuItem",
+      "NavigationMenuTrigger",
+      "NavigationMenuContent",
+      "NavigationMenuLink",
+    ],
+    baseUi: "navigation-menu",
+    examples: [],
   },
   {
     slug: "page-header",
@@ -800,6 +909,28 @@ export const generalComponents: ComponentPage[] = [
     examples: [
       { file: "sides", title: "Sides" },
     ],
+  },
+  {
+    slug: "preview-card",
+    title: "Preview Card",
+    description: "Shows what is behind a link while people point at it.",
+    guidelines: [
+      "It does not open on touch screens, so show nothing in it that the linked page does not have.",
+      "For a few words about a button, use a [Tooltip](/tooltip). For buttons or fields in a panel, use a [Popover](/popover).",
+      "It waits 600 ms before it opens, so it does not get in the way. Change that with `delay` on `PreviewCardTrigger`.",
+    ],
+    keyboard: [
+      ["Tab", "Opens the card when its link gets the focus."],
+      ["Enter", "Follows the link."],
+      ["Esc", "Closes the card."],
+    ],
+    yourPart: [
+      "Write a link text that is clear without the card. Screen readers do not read the card.",
+      "Do not put links or buttons in the card, because the keyboard does not reach them.",
+    ],
+    parts: ["PreviewCard", "PreviewCardTrigger", "PreviewCardContent"],
+    baseUi: "preview-card",
+    examples: [],
   },
   {
     slug: "progress",
@@ -903,7 +1034,7 @@ export const generalComponents: ComponentPage[] = [
     guidelines: [
       "Give it a label with [Field](/form), or an `aria-label` on `SelectTrigger`.",
       "Pass `items` when values and labels differ, so the closed select shows the label.",
-      "Use `searchable` for long lists. It searches the text of the options. For two or three options, a [Radio](/radio) group is quicker.",
+      "Use `searchable` for long lists. It searches the text of the options. When people know what they look for, a [Combobox](/combobox) is quicker. For two or three options, a [Radio](/radio) group is quicker.",
       "It is as wide as the place it is in. Next to other controls, give `SelectTrigger` a width, such as `w-48`, or use `secondary`.",
     ],
     keyboard: [

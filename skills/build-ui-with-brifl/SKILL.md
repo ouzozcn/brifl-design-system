@@ -53,7 +53,11 @@ Components
 | Range input | `Slider` |
 | Divider | `Separator` |
 | Chip, or a badge with text | `Tag`, or `StatusTag` for a state. `Badge` is only for counts. |
-| Combobox | `Select` with `searchable`, or `Autocomplete` when people can type anything |
+| Multi-select, tag input, searchable select | `Combobox`, with `multiple` for several. `Autocomplete` when people can type anything |
+| Right click menu | `ContextMenu`, with the items of `DropdownMenu` in it |
+| Menu of a desktop app | `Menubar`, with a `DropdownMenu` and a `MenubarTrigger` for each menu |
+| Header links, mega menu | `NavigationMenu` |
+| Hover card, link preview | `PreviewCard` |
 | Data table | `DataTable` with `useDataTable` |
 | Button with only an icon | `IconButton`, with an `aria-label` |
 | Chat window, message list, scroll area for a chat | `Conversation`, with a `Message` for each message |

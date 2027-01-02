@@ -69,14 +69,27 @@ export const foldingPanel = [
   "data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
 ];
 
-/** A button that stays pressed, in a Toggle, ToggleGroup or Toolbar. */
-export const toggleButton = [
+/** A button in a Toolbar or Menubar. Open menus and pressed toggles each add their own look. */
+export const barButton = [
   "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-brifl text-sm leading-tight font-medium whitespace-nowrap text-foreground select-none",
   "transition-colors motion-reduce:transition-none",
   "not-data-disabled:hover:bg-muted",
-  "data-pressed:bg-accent-strong data-pressed:text-accent-foreground not-data-disabled:data-pressed:hover:bg-accent-active",
-  "forced-colors:data-pressed:bg-[Highlight] forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none",
   "data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
   "[&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   focusRing,
 ];
+
+/** A button that stays pressed, in a Toggle, ToggleGroup or Toolbar. */
+export const toggleButton = [
+  ...barButton,
+  "data-pressed:bg-accent-strong data-pressed:text-accent-foreground not-data-disabled:data-pressed:hover:bg-accent-active",
+  "forced-colors:data-pressed:bg-[Highlight] forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none",
+];
+
+/** The box of a Toolbar or Menubar. */
+export const barBox =
+  "flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border border-border bg-card p-[3px] font-brifl text-sm text-card-foreground data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap";
+
+/** Every control in such a bar has this height. */
+export const barItem =
+  "h-8 min-w-8 rounded-md px-2 -outline-offset-2 pointer-coarse:h-10 pointer-coarse:min-w-10";
