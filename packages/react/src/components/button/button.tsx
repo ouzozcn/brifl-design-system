@@ -72,7 +72,7 @@ const buttonVariants = cva(
 interface SharedProps extends Omit<ComponentProps<"button">, "children" | "className"> {
   /**
    * `primary` for the main action, `secondary` for others, `text` for the quietest.
-   * `warning` and `destructive` confirm a risky step, usually in a Dialog.
+   * `warning` and `destructive` confirm a risky step, usually in an AlertDialog.
    */
   variant?: ButtonVariant;
   /** `lg` is 48 px high, `md` is 40 px, `sm` is 32 px. */

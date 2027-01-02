@@ -92,6 +92,66 @@ export const gallery: PlainPage = {
 
 export const generalComponents: ComponentPage[] = [
   {
+    slug: "accordion",
+    title: "Accordion",
+    description: "A list of titles that open to show more, such as frequently asked questions.",
+    guidelines: [
+      "Use it when people need only some of the parts. When most people need all of them, show the text.",
+      "`value` identifies each item. Put the ones that start open in `defaultValue`, which is a list.",
+      "For one part that opens on its own, use a [Collapsible](/collapsible).",
+    ],
+    keyboard: [
+      ["Tab", "Moves between the titles."],
+      ["Enter, Space", "Opens or closes the part."],
+    ],
+    yourPart: [
+      "Set `headingLevel` to the level that follows the heading above it. It is 3 unless you change it.",
+      "Write titles that say what is inside. People decide by the title alone whether to open it.",
+    ],
+    parts: ["Accordion", "AccordionItem", "AccordionTrigger", "AccordionContent"],
+    baseUi: "accordion",
+    examples: [
+      { file: "multiple", title: "Several open" },
+      { file: "icons", title: "With icons", description: "The last item is disabled." },
+    ],
+  },
+  {
+    slug: "alert-dialog",
+    title: "Alert Dialog",
+    description: "Asks people to confirm something before it happens, such as deleting a file.",
+    guidelines: [
+      "Use it only for what is hard to undo. When people can undo it, do it at once and show a [Toast](/toast) with “Undo”.",
+      "A click outside does not close it. For forms and other content, use a [Dialog](/dialog).",
+      "`status` on `AlertDialogHeader` adds an orange or red icon.",
+    ],
+    keyboard: [
+      ["Esc", "Closes the dialog without an answer."],
+      ["Tab", "Moves through the dialog. Focus stays inside it."],
+      ["Enter", "Chooses the answer that has the focus."],
+    ],
+    yourPart: [
+      "Always add an `AlertDialogTitle` and an `AlertDialogDescription`. Screen readers say both when it opens.",
+      "Put the safe answer first, because it gets the focus.",
+      "Name the buttons after what they do, such as “Delete” instead of “Yes”.",
+    ],
+    parts: [
+      "AlertDialog",
+      "AlertDialogTrigger",
+      "AlertDialogContent",
+      "AlertDialogHeader",
+      "AlertDialogTitle",
+      "AlertDialogBody",
+      "AlertDialogDescription",
+      "AlertDialogFooter",
+      "AlertDialogClose",
+    ],
+    baseUi: "alert-dialog",
+    examples: [
+      { file: "warning", title: "Warning" },
+      { file: "controlled", title: "From a menu", description: "Without a trigger, set `open` yourself." },
+    ],
+  },
+  {
     slug: "autocomplete",
     title: "Autocomplete",
     description: "A text field that suggests answers while people type.",
@@ -245,7 +305,7 @@ export const generalComponents: ComponentPage[] = [
       {
         file: "risky",
         title: "Risky steps",
-        description: "`warning` and `destructive` confirm a risky step, usually in a [Dialog](/dialog).",
+        description: "`warning` and `destructive` confirm a risky step, usually in an [Alert Dialog](/alert-dialog).",
       },
       { file: "sizes", title: "Sizes" },
       { file: "icon", title: "With icon" },
@@ -304,6 +364,23 @@ export const generalComponents: ComponentPage[] = [
       { file: "states", title: "States" },
       { file: "group", title: "Select all", description: "A checkbox with `parent` checks and clears the others." },
     ],
+  },
+  {
+    slug: "collapsible",
+    title: "Collapsible",
+    description: "Hides one part of a page behind a button.",
+    guidelines: [
+      "Use it for what few people need, such as advanced settings. For several parts in a row, use an [Accordion](/accordion).",
+      "The trigger is a line of text with an arrow. Pass a [Button](/button) through `render` to change that.",
+    ],
+    keyboard: [["Enter, Space", "Opens or closes the part."]],
+    yourPart: [
+      "Say what the button shows, such as “Advanced settings” instead of “More”.",
+      "Do not hide fields that people have to fill in.",
+    ],
+    parts: ["Collapsible", "CollapsibleTrigger", "CollapsibleContent"],
+    baseUi: "collapsible",
+    examples: [{ file: "button", title: "With a button" }],
   },
   {
     slug: "comment",
@@ -383,7 +460,7 @@ export const generalComponents: ComponentPage[] = [
     description: "Asks for attention before anything else on the page can be used.",
     guidelines: [
       "Always add a `DialogTitle`. Screen readers read it when the dialog opens.",
-      'Set `role="alertdialog"` on `DialogContent` for warnings, so screen readers announce them as such.',
+      "To confirm something risky, use an [Alert Dialog](/alert-dialog).",
       "Set `disablePointerDismissal` when a click outside could lose what people typed.",
     ],
     keyboard: [
@@ -392,7 +469,6 @@ export const generalComponents: ComponentPage[] = [
     ],
     yourPart: [
       "Always add a `DialogTitle`. Screen readers say it when the dialog opens.",
-      'Set `role="alertdialog"` on `DialogContent` for warnings.',
       "Name the buttons after what they do, such as “Delete” instead of “Yes”.",
       "Open it only when people ask for it, not by itself.",
     ],
@@ -410,8 +486,6 @@ export const generalComponents: ComponentPage[] = [
     ],
     baseUi: "dialog",
     examples: [
-      { file: "warning", title: "Warning" },
-      { file: "danger", title: "Danger" },
       { file: "form", title: "With form" },
       { file: "media", title: "With picture" },
     ],
@@ -1038,6 +1112,42 @@ export const generalComponents: ComponentPage[] = [
     ],
   },
   {
+    slug: "toast",
+    title: "Toast",
+    description: "A short message in the corner that says what just happened.",
+    guidelines: [
+      "Put one `Toaster` in the app. Then call `toast` from anywhere, also outside React components.",
+      "`toast.success`, `toast.error`, `toast.warning` and `toast.info` add an icon. `toast.promise` follows a task until it is done.",
+      "A toast closes after 5 seconds, or 10 with an action. An error stays until people close it. Change that with `timeout`.",
+      "For something people have to read or act on, use a [Banner](/banner) or an [Alert Dialog](/alert-dialog).",
+    ],
+    keyboard: [
+      ["F6", "Moves to the messages and back."],
+      ["Tab", "Moves between the messages and their buttons."],
+      ["Esc", "Closes the message that has the focus."],
+    ],
+    yourPart: [
+      "Say what happened in the text. Screen readers do not read the icon.",
+      "Offer the action in another place too, because the message goes away.",
+      "Keep it to one short sentence. The time stops while people point at it, but not everyone does.",
+    ],
+    parts: [
+      "Toaster",
+      {
+        name: "toast",
+        description:
+          "Shows a message and returns its id. The first argument is the text. The second can have `description`, `action` with a `label` and `onClick`, `timeout` in milliseconds, `id` and `onClose`. `toast.close(id)` closes it.",
+      },
+    ],
+    baseUi: "toast",
+    otherProps: "none",
+    examples: [
+      { file: "status", title: "Status" },
+      { file: "action", title: "With action" },
+      { file: "promise", title: "Following a task", description: "The message changes when the promise is done." },
+    ],
+  },
+  {
     slug: "tooltip",
     title: "Tooltip",
     description: "Explains something in a few words on hover or keyboard focus.",
@@ -1099,7 +1209,7 @@ export const aiComponents: ComponentPage[] = [
       "Write the title as a question with real names and numbers, and say on the button what happens, such as “Send brief”.",
       "Show the values that the agent will use in `ApprovalDetails`, not a summary of them.",
       "The card only asks. Your server has to hold the step until the answer arrives, and check that this person may approve it.",
-      "For a question that your own app asks, use a [Dialog](/dialog).",
+      "For a question that your own app asks, use an [Alert Dialog](/alert-dialog).",
     ],
     keyboard: [["Tab", "Moves to the next button."], ["Enter", "Presses the button."], ["Space", "Does the same."]],
     yourPart: [

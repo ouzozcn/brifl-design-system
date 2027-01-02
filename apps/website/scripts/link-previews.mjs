@@ -16,21 +16,24 @@ const click = (selector) => (page) => page.locator(selector).first().click();
 const button = "main button";
 const field = "main input, main button";
 const open = {
+  "alert-dialog": { act: click(button), popup: "[role=alertdialog]", alone: true },
   autocomplete: { act: (page) => page.locator("main [role=combobox]").pressSequentially("a"), popup: "[role=listbox]" },
   "create-dialog": { act: click(button), popup: "[role=dialog]", alone: true },
   "date-picker": { act: click(field), popup: "[role=dialog]" },
-  dialog: { act: click(button), popup: "[role=dialog], [role=alertdialog]", alone: true },
+  dialog: { act: click(button), popup: "[role=dialog]", alone: true },
   drawer: { act: click(button), popup: "[role=dialog]", alone: true },
   "dropdown-menu": { act: click(button), popup: "[role=menu]" },
   "inline-edit": { act: click(button) },
   popover: { act: click(button), popup: "[role=dialog]" },
   select: { act: click("main [role=combobox], main button"), popup: "[role=listbox]" },
   "time-picker": { act: click(field), popup: "[role=dialog], [role=listbox]" },
+  toast: { act: click(button), popup: "[data-slot=toast]", alone: true },
   tooltip: { act: (page) => page.locator(button).first().hover(), popup: "[role=tooltip]" },
 };
 
 /** Components that the home page shows open. `src/pages/component-list.tsx` has the same list. */
 const shownOpen = [
+  "alert-dialog",
   "autocomplete",
   "date-picker",
   "dialog",
@@ -39,6 +42,7 @@ const shownOpen = [
   "popover",
   "select",
   "time-picker",
+  "toast",
   "tooltip",
 ];
 
