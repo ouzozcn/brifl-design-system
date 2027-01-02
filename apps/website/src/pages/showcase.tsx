@@ -74,6 +74,7 @@ function Tile({ order, className = "", ...props }: ComponentProps<"div"> & { ord
   return (
     <div
       {...props}
+      data-scroll="tile"
       style={{ animationDelay: `${order * 70}ms` }}
       className={`animate-pop-in min-w-0 *:h-full ${className}`}
     />

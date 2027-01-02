@@ -32,7 +32,10 @@ const preview = PreviewCard.createHandle<ComponentPage>();
 export function ComponentList() {
   return (
     <>
-      <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-1.5 font-brifl text-xl leading-snug sm:text-2xl md:gap-x-7 md:gap-y-3 md:text-3xl">
+      <ul
+        data-scroll="names"
+        className="mt-8 flex flex-wrap gap-x-5 gap-y-1.5 font-brifl text-xl leading-snug sm:text-2xl md:gap-x-7 md:gap-y-3 md:text-3xl"
+      >
         {generalComponents.map((page) => (
           <li key={page.slug}>
             <PreviewCard.Trigger

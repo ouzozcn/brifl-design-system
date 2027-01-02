@@ -41,7 +41,7 @@ export function Contribute() {
   return (
     <section
       aria-labelledby="contribute"
-      className="mt-20 rounded-3xl bg-brifl-secondary-10 px-5 py-10 text-brifl-ink sm:px-10 md:mt-28 md:py-14"
+      className="mt-20 overflow-x-clip rounded-3xl bg-brifl-secondary-10 px-5 py-10 text-brifl-ink sm:px-10 md:mt-28 md:py-14"
     >
       <div className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-2">
         <div>
@@ -53,28 +53,30 @@ export function Contribute() {
             write code to help.
           </p>
         </div>
-        <div aria-hidden className="flex justify-center -space-x-2 sm:-space-x-3 lg:justify-end">
+        <div aria-hidden data-scroll="crowd" className="flex justify-center -space-x-2 sm:-space-x-3 lg:justify-end">
+          {/* Each face has a box of its own, because the box rolls in and the face jumps. */}
           {crowd.map(({ color, mood }, index) => (
-            <span
-              key={index}
-              style={{ transitionDelay: `${(crowd.length - index) * 40}ms` }}
-              className={`${seat} ring-4 ring-brifl-secondary-10 transition-transform duration-500 ease-spring motion-reduce:transition-none ${color} ${joins ? "-translate-y-2" : ""}`}
-            >
-              <Face mood={joins ? 5 : mood} className={face} />
-            </span>
+            <div key={index}>
+              <span
+                style={{ transitionDelay: `${(crowd.length - index) * 40}ms` }}
+                className={`${seat} ${color} ${joins ? "-translate-y-2" : ""}`}
+              >
+                <Face mood={joins ? 5 : mood} className={face} />
+              </span>
+            </div>
           ))}
-          <span
-            className={`${seat} relative z-1 bg-brifl-secondary-10 ring-4 ring-brifl-secondary-10 transition-transform duration-500 ease-spring motion-reduce:transition-none ${joins ? "-translate-y-2" : ""}`}
-          >
-            <span className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-dashed border-brifl-ink font-brifl text-sm font-medium sm:text-lg">
-              You
+          <div>
+            <span className={`${seat} relative bg-brifl-secondary-10 ${joins ? "-translate-y-2" : ""}`}>
+              <span className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-dashed border-brifl-ink font-brifl text-sm font-medium sm:text-lg">
+                You
+              </span>
+              <span
+                className={`absolute inset-0 flex items-center justify-center rounded-full bg-brifl-ink text-white transition-[scale] duration-500 ease-spring motion-reduce:transition-none ${joins ? "scale-100" : "scale-0"}`}
+              >
+                <Face className={face} />
+              </span>
             </span>
-            <span
-              className={`absolute inset-0 flex items-center justify-center rounded-full bg-brifl-ink text-white transition-[scale] duration-500 ease-spring motion-reduce:transition-none ${joins ? "scale-100" : "scale-0"}`}
-            >
-              <Face className={face} />
-            </span>
-          </span>
+          </div>
         </div>
       </div>
       <ul className="mt-12 grid gap-4 md:grid-cols-3">
@@ -108,5 +110,6 @@ export function Contribute() {
   );
 }
 
-const seat = "flex size-15 shrink-0 items-center justify-center rounded-full sm:size-24";
+const seat =
+  "flex size-15 shrink-0 items-center justify-center rounded-full ring-4 ring-brifl-secondary-10 transition-transform duration-500 ease-spring motion-reduce:transition-none sm:size-24";
 const face = "h-3/5 w-auto";
