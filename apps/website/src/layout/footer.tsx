@@ -18,6 +18,8 @@ function Credit({ href, name, logo }: { href: string; name?: string; logo: React
   return (
     <a
       href={withUtm(href)}
+      target="_blank"
+      rel="noopener"
       className="focusable inline-flex items-center gap-1.5 rounded-xs font-medium whitespace-nowrap text-ink decoration-quiet/50 underline-offset-4 hover:underline"
     >
       {name}
