@@ -92,60 +92,6 @@ export const Default: Story = {
   },
 };
 
-export const Warning: Story = {
-  render: () => (
-    <Dialog defaultOpen>
-      <DialogContent role="alertdialog">
-        <DialogHeader status="warning">
-          <DialogTitle>Close this brief?</DialogTitle>
-        </DialogHeader>
-        <DialogBody>
-          <DialogDescription>People who have not answered yet will lose access to it.</DialogDescription>
-        </DialogBody>
-        <DialogFooter>
-          <DialogClose
-            render={
-              <Button variant="text">
-                Cancel
-              </Button>
-            }
-          />
-          <DialogClose render={<Button variant="warning">Proceed</Button>} />
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  ),
-  play: async () => {
-    const dialog = await screen.findByRole("alertdialog", { name: "Close this brief?" });
-    await waitFor(() => expect(dialog).toBeVisible());
-  },
-};
-
-export const Danger: Story = {
-  render: () => (
-    <Dialog defaultOpen>
-      <DialogContent role="alertdialog">
-        <DialogHeader status="danger">
-          <DialogTitle>Delete this brief?</DialogTitle>
-        </DialogHeader>
-        <DialogBody>
-          <DialogDescription>The brief and its answers are removed for everyone.</DialogDescription>
-        </DialogBody>
-        <DialogFooter>
-          <DialogClose
-            render={
-              <Button variant="text">
-                Cancel
-              </Button>
-            }
-          />
-          <DialogClose render={<Button variant="destructive">Delete</Button>} />
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  ),
-};
-
 const onCreate = fn();
 
 /** Wrap the body and footer in one form, so that Enter in a field submits it. */

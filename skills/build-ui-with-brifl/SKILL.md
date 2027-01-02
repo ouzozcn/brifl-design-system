@@ -23,7 +23,7 @@ Setup
 - brifl UI needs React 19. Install `@brifl/react` and `@phosphor-icons/react`.
 - With Tailwind CSS 4, import `@brifl/react/theme.css` after `tailwindcss` in the main stylesheet. Without Tailwind, import `@brifl/react/styles.css` once where the app starts. Never use both.
 - Without Tailwind, utility classes such as `max-w-sm` in `className` and in the examples do nothing. Write your own CSS for layout.
-- Wrap the app in one `TooltipProvider`.
+- Wrap the app in one `TooltipProvider`. If it shows toasts, put one `<Toaster />` inside it.
 - brifl UI does not style the page itself. Put `bg-background font-brifl text-foreground` on the body or the outermost element, and the content of the page in a `<main>`. Without Tailwind, use `var(--background)`, `var(--font-brifl)` and `var(--foreground)` in your CSS.
 
 Components
@@ -40,7 +40,9 @@ Components
 | You may look for | In brifl UI |
 | --- | --- |
 | Modal | `Dialog` |
-| AlertDialog | `Dialog`, with `role="alertdialog"` on `DialogContent` for a warning |
+| Sonner, useToast | `toast("Saved")`, with one `Toaster` in the app |
+| FAQ | `Accordion` |
+| Details, disclosure, “show more” | `Collapsible` |
 | Sheet | `Drawer` |
 | Alert | `Banner` |
 | Label, FormField | `Field` with `FieldLabel`, `FieldDescription` and `FieldError` |
@@ -64,7 +66,7 @@ Components
 | Template gallery | `TemplateCard`, one for each template |
 | New project dialog, template picker | `CreateDialog` |
 
-brifl UI has no toast, accordion, sidebar, chart or file upload. Build those with [Base UI](https://base-ui.com/llms.txt) or plain elements, and the colors of the theme. To choose a file, open an `<input type="file" hidden>` from a `Button`. Show the chosen files with `Attachment`. `Input` is not made for files.
+brifl UI has no sidebar, chart or file upload. Build those with [Base UI](https://base-ui.com/llms.txt) or plain elements, and the colors of the theme. To choose a file, open an `<input type="file" hidden>` from a `Button`. Show the chosen files with `Attachment`. `Input` is not made for files.
 
 Icons
 
@@ -84,7 +86,7 @@ Accessibility
 
 - Put every form control in a `Field` with a `FieldLabel`. A placeholder is not a label. A control outside a `Field` needs an `aria-label`.
 - `FieldLabel` and `FieldError` only work inside a `Field`. Outside one they crash the page, and the type check does not notice.
-- Every `Dialog` needs a `DialogTitle`, and every `Drawer` a `DrawerTitle`.
+- Every `Dialog` needs a `DialogTitle`, every `AlertDialog` an `AlertDialogTitle`, and every `Drawer` a `DrawerTitle`.
 - Do not skip heading levels. `PageHeaderTitle` is an `<h1>` and `CardTitle` an `<h3>`, so a card right under the page title needs `<CardTitle render={<h2 />}>`.
 - Follow “Accessibility: your part” on the page of each component you use.
 

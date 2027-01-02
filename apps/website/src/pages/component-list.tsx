@@ -11,6 +11,7 @@ import { type ComponentPage, generalComponents } from "../lib/pages";
  * `pnpm --filter website build:images` makes the pictures, and has the same list.
  */
 const shownOpen = new Set([
+  "alert-dialog",
   "autocomplete",
   "date-picker",
   "dialog",
@@ -19,10 +20,11 @@ const shownOpen = new Set([
   "popover",
   "select",
   "time-picker",
+  "toast",
   "tooltip",
 ]);
 /** Their pictures end at the edge of the dialog, so they need one here. */
-const dialogs = new Set(["dialog", "drawer"]);
+const dialogs = new Set(["alert-dialog", "dialog", "drawer", "toast"]);
 /** The one-file preview of the website has no pictures. */
 const hasPictures = import.meta.env.MODE !== "preview";
 

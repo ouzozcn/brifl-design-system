@@ -59,3 +59,12 @@ export const popupSeparator = "-mx-[3px] my-[3px] h-px shrink-0 bg-border";
 
 /** The dimmed page behind a Dialog or Drawer. */
 export const backdrop = "fixed inset-0 z-50 bg-overlay supports-[-webkit-touch-callout:none]:absolute";
+
+/**
+ * A panel that grows from nothing when it opens. It cuts off what sticks out, so it is a little wider than its content
+ * to leave room for focus rings. The component adds the height that Base UI measured.
+ */
+export const foldingPanel = [
+  "-mx-1 overflow-hidden px-1 transition-[height] duration-200 ease-out",
+  "data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
+];

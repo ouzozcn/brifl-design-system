@@ -34,7 +34,7 @@ export function DialogClose(props: DialogCloseProps): ReactElement {
 
 export type DialogContentProps = WithClassName<BaseDialog.Popup.Props>;
 
-/** Set `role="alertdialog"` when the dialog warns about something. Narrow it with a class such as `max-w-120`. */
+/** The box with the content. Narrow it with a class such as `max-w-120`. */
 export function DialogContent({ className, ...props }: DialogContentProps): ReactElement {
   return (
     <BaseDialog.Portal>

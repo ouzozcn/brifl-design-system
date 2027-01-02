@@ -1,4 +1,4 @@
-import { TooltipProvider } from "@brifl/react";
+import { Toaster, TooltipProvider } from "@brifl/react";
 import { Route, Routes } from "react-router";
 
 import { DocsLayout } from "./layout/docs-layout";
@@ -42,6 +42,7 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+      <Toaster />
     </TooltipProvider>
   );
 }
