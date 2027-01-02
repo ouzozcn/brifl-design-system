@@ -29,20 +29,8 @@ function Credit({ href, name, logo }: { href: string; name?: string; logo: React
 export function Footer({ links }: { links: { to: string; title: string }[] }) {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-360 flex-wrap items-end justify-between gap-x-10 gap-y-6 px-4 py-10 text-sm text-quiet lg:px-8">
-        <div className="flex flex-col items-start gap-5">
-          <Link to="/" aria-label="brifl UI, home" className="group/logo focusable rounded-sm">
-            <Logo />
-          </Link>
-          <p className="leading-7">
-            Designed by <Credit href="https://o10n.design" logo={<O10nLogo />} />, developed by{" "}
-            <Credit href="https://claude.com" name="Claude" logo={<ClaudeMark />} /> with{" "}
-            <Credit href="https://base-ui.com" name="Base UI" logo={<BaseUiMark />} /> and{" "}
-            <Credit href="https://tailwindcss.com" name="Tailwind CSS" logo={<TailwindMark />} /> for{" "}
-            <Credit href="https://react.dev" name="React" logo={<ReactMark />} />.
-          </p>
-        </div>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 leading-7">
+      <div className="mx-auto flex max-w-360 flex-col items-center gap-6 px-4 py-12 text-center text-sm text-quiet lg:px-8">
+        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           {links.map(({ to, title }) => (
             <li key={to}>
               <Link to={to} className={footerLink}>
@@ -56,6 +44,16 @@ export function Footer({ links }: { links: { to: string; title: string }[] }) {
             </a>
           </li>
         </ul>
+        <p className="leading-7 text-balance">
+          Designed by <Credit href="https://o10n.design" logo={<O10nLogo />} />, developed by{" "}
+          <Credit href="https://claude.com" name="Claude" logo={<ClaudeMark />} /> with{" "}
+          <Credit href="https://base-ui.com" name="Base UI" logo={<BaseUiMark />} /> and{" "}
+          <Credit href="https://tailwindcss.com" name="Tailwind CSS" logo={<TailwindMark />} /> for{" "}
+          <Credit href="https://react.dev" name="React" logo={<ReactMark />} />.
+        </p>
+        <Link to="/" aria-label="brifl UI, home" className="group/logo focusable rounded-sm">
+          <Logo />
+        </Link>
       </div>
     </footer>
   );
