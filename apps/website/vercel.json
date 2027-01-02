@@ -12,8 +12,6 @@
     { "source": "/range", "destination": "/slider", "permanent": true },
     { "source": "/range.md", "destination": "/slider.md", "permanent": true },
     { "source": "/divider", "destination": "/separator", "permanent": true },
-    { "source": "/divider.md", "destination": "/separator.md", "permanent": true },
-    { "source": "/toggle", "destination": "/switch", "permanent": false },
-    { "source": "/toggle.md", "destination": "/switch.md", "permanent": false }
+    { "source": "/divider.md", "destination": "/separator.md", "permanent": true }
   ]
 }
