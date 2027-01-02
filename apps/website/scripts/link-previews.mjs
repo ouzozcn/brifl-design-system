@@ -87,7 +87,7 @@ async function getBox(locators) {
   return { x, y, width: right - x, height: bottom - y };
 }
 
-async function takePicture(stage, slug, theme = "light") {
+async function takePicture(stage, slug, theme = "light", room = 6) {
   const viewport = { width: wide.includes(slug) ? 660 : 480, height: slug === "drawer" ? 400 : 760 };
   await stage.setViewportSize(viewport);
   const guide = guides[slug];
@@ -119,7 +119,7 @@ async function takePicture(stage, slug, theme = "light") {
   await stage.waitForTimeout(400);
   const box = await getBox(targets);
   // Room for shadows and focus outlines. A dialog has the dimmed page around it, so it gets none.
-  const margin = open[slug]?.alone ? 0 : 6;
+  const margin = open[slug]?.alone ? 0 : room;
   const x = Math.max(0, box.x - margin);
   const y = Math.max(0, box.y - margin);
   const clip = {
@@ -138,7 +138,7 @@ async function takePicture(stage, slug, theme = "light") {
 async function makeImage(stage, canvas, slug) {
   if (shownOpen.includes(slug)) {
     for (const theme of ["light", "dark"]) {
-      const { image } = await takePicture(stage, slug, theme);
+      const { image } = await takePicture(stage, slug, theme, 24);
       await writeFile(new URL(`${slug}-${theme}.png`, openOutput), image);
     }
   }

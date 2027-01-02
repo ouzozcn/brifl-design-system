@@ -91,7 +91,7 @@ function Picture({ page }: { page: ComponentPage }) {
         src={`/open/${page.slug}-${theme}.png`}
         alt=""
         loading="lazy"
-        className={`max-h-40 max-w-76 ${dialogs.has(page.slug) ? "rounded-lg shadow-soft ring-1 ring-border" : ""} ${theme === "dark" ? "not-dark:hidden" : "dark:hidden"}`}
+        className={`${dialogs.has(page.slug) ? "max-h-40 max-w-76 rounded-lg shadow-soft ring-1 ring-border" : "max-h-full max-w-full"} ${theme === "dark" ? "not-dark:hidden" : "dark:hidden"}`}
       />
     ));
   }
