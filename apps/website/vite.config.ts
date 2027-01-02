@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
+import { builtPages } from "./plugins/built-pages";
 import { exampleCode } from "./plugins/example-code";
 import { componentProps } from "./plugins/component-props";
 import { phosphorIcons } from "./plugins/phosphor-icons";
@@ -15,6 +16,7 @@ const summary =
 // `--mode preview` makes one HTML file that can be shared without a server.
 export default defineConfig(async ({ mode }) => ({
   plugins: [
+    builtPages(),
     exampleCode(),
     componentProps(),
     phosphorIcons(),
