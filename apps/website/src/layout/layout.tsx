@@ -67,7 +67,7 @@ export function Layout() {
         className={`sticky top-0 z-20 border-b bg-page/85 backdrop-blur-lg ${slug ? "border-line" : "border-transparent"}`}
       >
         <div className="mx-auto flex h-16 max-w-360 items-center gap-2 px-4 sm:gap-4 lg:gap-6 lg:px-8">
-          <Link to="/" aria-label="brifl UI, home" className="focusable rounded-sm">
+          <Link to="/" aria-label="brifl UI, home" className="group/logo focusable rounded-sm">
             <Logo />
           </Link>
           <nav aria-label="Main" className="flex items-center gap-0.5 max-md:hidden">
