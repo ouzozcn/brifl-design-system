@@ -58,12 +58,12 @@ export function Showcase({ paused }: { paused: boolean }) {
         </h2>
         <Assistant />
         <FriendlyFace />
-        <Brief />
+        <NewBrief />
         <Files />
         <Responses />
         <Schedule />
         <Team />
-        <NewBrief />
+        <Brief />
       </section>
     </PlayingContext>
   );
@@ -227,7 +227,7 @@ function Brief() {
   const { status, label, progress, comments } = stages[step % stages.length]!;
   const done = status === "success";
   return (
-    <Tile order={2} className="md:col-span-2" {...autoplay}>
+    <Tile order={7} className="md:col-span-2" {...autoplay}>
       <Card className="sm:flex-row">
         <CardMedia className="relative h-28 bg-brifl-secondary-6 text-brifl-ink sm:h-auto sm:w-2/5 [&>svg]:size-16">
           {done ? <CheckIcon weight="bold" className="animate-pop-in" /> : <DeviceMobileIcon />}
@@ -487,7 +487,7 @@ function NewBrief() {
   }
 
   return (
-    <Tile order={7} className="max-md:hidden md:col-span-2" {...autoplay}>
+    <Tile order={2} className="max-md:hidden md:col-span-2" {...autoplay}>
       <Card>
         <CardContent className="grid grid-cols-[1fr_auto] gap-x-8 gap-y-4 p-5">
           <CardTitle className="col-span-full">New brief</CardTitle>
